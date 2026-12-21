@@ -18,12 +18,11 @@ body{
   padding-bottom:calc(12px + env(safe-area-inset-bottom,0px));
 }
 .container{max-width:2200px;margin:0 auto}
-/* ===== LAYOUT: chart penuh di atas, terminal kiri + AI kanan ===== */
+
 .layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(340px,1fr);gap:14px;align-items:stretch}
 .col-main{min-width:0}
 .col-ai{position:relative;min-width:0;min-height:520px}
 
-/* ===== AI ANALIS ===== */
 .ai-card{position:absolute;inset:0 0 14px 0;display:flex;flex-direction:column;margin-bottom:0}
 .ai-head{position:sticky;top:0;z-index:5;background:var(--panel);padding:2px 0 6px}
 .ai-bottom{position:sticky;bottom:0;z-index:5;background:var(--panel);padding-top:4px}
@@ -66,7 +65,6 @@ body{
 
 .card{background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:16px 18px;margin-bottom:14px}
 
-/* ===== CHART ===== */
 .chart-toolbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding-bottom:10px;border-bottom:1px solid var(--border);margin-bottom:10px}
 .chart-title-wrap{display:flex;align-items:center;gap:10px;min-width:0}
 .chart-title{font-size:1rem;font-weight:bold;color:var(--gold);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -95,7 +93,6 @@ body{
 #domOv{position:absolute;left:0;top:0;pointer-events:none;z-index:3}
 #domMsg{position:absolute;left:0;right:0;top:4px;text-align:center;font-size:.72rem;color:var(--gold);pointer-events:none;z-index:4}
 
-/* ===== DEX FLOW: tabel + modal tape ===== */
 #dexHeadRow th{background:rgba(0,0,0,.3);color:var(--muted);text-transform:uppercase;font-size:.62rem;letter-spacing:.03em;padding:6px 8px;text-align:left;cursor:pointer;white-space:nowrap}
 #dexHeadRow th:hover{color:var(--text)}
 #dexTbody td{padding:6px 8px;border-bottom:1px solid var(--border);white-space:nowrap}
@@ -104,7 +101,6 @@ body{
 .dex-modal-bg.open{display:flex}
 .dex-modal{background:var(--panel);border:1px solid var(--border);border-radius:10px;max-width:640px;width:100%;max-height:80vh;overflow-y:auto;padding:16px}
 
-/* ===== NATIVE L1 & MEMPOOL FLOW ===== */
 .pill{font-size:.68rem;padding:3px 8px;border-radius:999px;background:#1f2937;border:1px solid #374151;color:#d1d5db}
 .pill.live{border-color:var(--green);color:var(--green)}
 .pill.warn{border-color:var(--gold);color:var(--gold)}
@@ -114,25 +110,33 @@ body{
 #l1Tbody a{color:#93c5fd;text-decoration:none;font-family:monospace}
 #l1Tbody a:hover{text-decoration:underline}
 
-/* ===== ASSET / MARKET CAP ===== */
 .asset-header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding-bottom:12px;border-bottom:1px dashed var(--border);margin-bottom:12px}
 .asset-title-group{display:flex;align-items:center;gap:8px;font-size:1.1rem;font-weight:bold;color:var(--gold)}
 select.asset-select{background:var(--bg);color:var(--text);border:1px solid var(--gold);border-radius:6px;padding:6px 10px;font:inherit;font-size:.92rem;font-weight:bold;cursor:pointer;outline:none;max-width:260px}
 .metric-row{display:flex;justify-content:space-between;padding:6px 0;font-size:.95rem}
 .metric-label{color:var(--muted)}
 .metric-val{font-weight:bold;text-align:right}
-.frac2{padding:6px 0}
+.frac2{padding:6px 0;display:flex;flex-direction:column;align-items:flex-start;text-align:left;width:50%}
 .frac2-label{color:var(--muted);font-size:.8rem}
-.frac2-num{padding-left:10px;margin:3px 0}
-.frac2-den{padding-left:30px;margin:3px 0}
+.frac2-num,.frac2-den{padding:0;margin:3px 0;text-align:right;width:100%}
 .frac2-val{font-size:1.08rem;font-weight:bold;color:var(--text)}
-.frac2-bar{display:flex;align-items:center;gap:12px;margin:5px 0}
-.frac2-line{flex:1;border-top:2px solid var(--gold)}
+.frac2-bar{position:relative;width:100%;margin:5px 0;display:flex;justify-content:flex-start;align-items:center;min-height:1.5em}
+.frac2-line{width:100%;border-top:2px solid var(--gold)}
+.frac2-bar .frac2-eq{position:absolute;left:calc(100% + 10px)}
 .frac2-eq{font-weight:bold;font-size:1.08rem;color:var(--text);white-space:nowrap;transition:color .3s}
 .frac2-eq.pos{color:var(--green)}
 .frac2-eq.neg{color:var(--red)}
 
-/* ===== NETFLOW ===== */
+.scrolltbl{height:380px;max-height:60vh}
+.scrolltbl thead th{position:sticky;top:0;z-index:2;background:var(--panel)!important}
+@media(max-width:700px){.scrolltbl{height:320px}.frac2-bar .frac2-eq{left:calc(100% + 6px);font-size:.95rem}}
+.gf-src{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:8px}
+.gf-src>div{border:1px solid var(--border);border-radius:6px;padding:5px 7px;font-size:.62rem;background:rgba(0,0,0,.2);min-width:0}
+.gf-src b{display:block;font-size:.66rem;margin-bottom:1px}
+.gf-src .n{font-variant-numeric:tabular-nums;font-size:.74rem;font-weight:bold}
+.gf-src small{display:block;color:var(--muted);white-space:normal}
+.gf-seg{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:4px}
+
 .section-title{font-size:.92rem;font-weight:bold;color:var(--gold);margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:10px}
 .netflow-grid{display:flex;flex-direction:column;gap:3px}
 .nf-row{display:flex;justify-content:space-between;padding:3px 8px;background:rgba(0,0,0,.25);border-radius:4px;font-size:.78rem}
@@ -140,7 +144,6 @@ select.asset-select{background:var(--bg);color:var(--text);border:1px solid var(
 .neg{color:var(--red);font-weight:bold}
 .flat{color:var(--muted);font-weight:bold}
 
-/* ===== CALENDAR ===== */
 .cal-list{display:flex;flex-direction:column;gap:7px;max-height:420px;overflow-y:auto}
 .cal-row{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:rgba(0,0,0,.28);border-left:3px solid var(--border);border-radius:4px;font-size:.84rem;gap:16px}
 .cal-row.high{border-left-color:var(--red)}
@@ -155,7 +158,6 @@ select.asset-select{background:var(--bg);color:var(--text);border:1px solid var(
 .cal-metric span{color:var(--muted);font-size:.7rem;margin-right:3px}
 .cal-empty{color:var(--muted);font-size:.85rem;padding:6px 0}
 
-/* ===== BERITA CRYPTO ===== */
 .news-list{display:flex;flex-direction:column;gap:7px}
 .news-group-title{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;color:var(--gold);font-size:.8rem;font-weight:bold;margin-top:8px;padding-bottom:4px;border-bottom:1px dashed var(--border)}
 .news-group-title:first-child{margin-top:0}
@@ -164,7 +166,6 @@ select.asset-select{background:var(--bg);color:var(--text);border:1px solid var(
 @keyframes flash{0%{background:rgba(14,203,129,.28)}100%{background:rgba(0,0,0,.28)}}
 .new-badge{background:var(--green);color:#0b0e11;font-size:.62rem;font-weight:bold;padding:1px 5px;border-radius:3px;margin-right:6px}
 
-/* ===== EXCHANGE VOLUME ===== */
 .ex-block{background:rgba(0,0,0,.25);border-radius:6px;padding:12px 14px;margin-bottom:10px}
 .ex-block:last-child{margin-bottom:0}
 .ex-name{font-weight:bold;color:var(--gold);font-size:.95rem;margin-bottom:8px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
@@ -184,7 +185,6 @@ select.asset-select{background:var(--bg);color:var(--text);border:1px solid var(
 .src-link:hover{opacity:.8}
 @media (max-width:680px){.ex-grid{grid-template-columns:repeat(2,1fr)}}
 
-/* ===== FLOW MARKET: versi ringkas (±50%) + Global Flow ===== */
 .ex-wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
 #exMore{display:contents}
 .ex-block{padding:6px 8px;margin-bottom:0;border-radius:5px;border-left:3px solid var(--c,var(--border))}
@@ -220,7 +220,6 @@ select.asset-select{background:var(--bg);color:var(--text);border:1px solid var(
 @media (max-width:560px){.ex-wrap{grid-template-columns:minmax(0,1fr)}.gf-legend{grid-template-columns:minmax(0,1fr)}}
 .ai-cfg select.asset-select{max-width:none;width:100%}
 
-/* ===== NETFLOW + GLOBAL FLOW: market cap = 100%, abu-abu = belum terlacak ===== */
 :root{--gray:#596170}
 .nf-item{display:grid;grid-template-columns:30px minmax(0,1.25fr) minmax(70px,1fr) minmax(0,1.1fr);gap:8px;align-items:center;padding:3px 8px;background:rgba(0,0,0,.25);border-radius:4px;font-size:.76rem}
 .nf-v{text-align:right;font-weight:bold;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -250,7 +249,7 @@ select.asset-select{background:var(--bg);color:var(--text);border:1px solid var(
 <body>
 <div class="container">
 
-  <!-- 1. CHART -->
+
   <div class="card">
     <div class="chart-toolbar">
       <div class="chart-title-wrap">
@@ -277,7 +276,7 @@ select.asset-select{background:var(--bg);color:var(--text);border:1px solid var(
   <div class="layout">
   <div class="col-main">
 
-  <!-- 2. ASSET & MARKET CAP -->
+
   <div class="card">
     <div class="asset-header">
       <div class="asset-title-group">
@@ -294,7 +293,7 @@ select.asset-select{background:var(--bg);color:var(--text);border:1px solid var(
       <div class="frac2-label">Circulation supply</div>
     </div>
 
-    <!-- NETFLOW (digabung ke kartu asset, 1 ranah) -->
+
     <div class="section-title" style="margin-top:14px;padding-top:12px;border-top:1px dashed var(--border)"><span>Netflow · Δ market cap</span><span class="status-badge">= 100% global</span></div>
     <div class="netflow-grid">
       <div class="nf-item"><span class="metric-label">1h</span><span id="nf-1h" class="flat nf-v">Menghitung...</span><div class="nf-bar"><div class="stack mini" id="nfb-1h"></div></div><span class="nf-t" id="nft-1h"></span></div>
@@ -303,39 +302,41 @@ select.asset-select{background:var(--bg);color:var(--text);border:1px solid var(
       <div class="nf-item"><span class="metric-label">12h</span><span id="nf-12h" class="flat nf-v">Menghitung...</span><div class="nf-bar"><div class="stack mini" id="nfb-12h"></div></div><span class="nf-t" id="nft-12h"></span></div>
       <div class="nf-item"><span class="metric-label">24h</span><span id="nf-24h" class="flat nf-v">Menghitung...</span><div class="nf-bar"><div class="stack mini" id="nfb-24h"></div></div><span class="nf-t" id="nft-24h"></span></div>
     </div>
-    <div class="nf-legend"><span><i style="background:var(--green)"></i><i style="background:var(--red)"></i>Terlacak: net flow 6 exchange yang searah market cap</span><span><i class="gray-dot"></i>Abu-abu: exchange lain / DEX / wallet flow (belum dilacak, menyusul)</span></div>
+    <div class="nf-legend"><span><i style="background:var(--green)"></i><i style="background:var(--red)"></i>Terlacak: net flow CEX + DEX + Native L1 yang searah market cap</span><span><i class="gray-dot"></i>Abu-abu: exchange lain / DEX lain / wallet (belum dilacak)</span></div>
 
-    <!-- EXCHANGE FLOW: 3 tab -- CEX (exchange sentral), DEX (pool multi-chain), Lainnya (menyusul) -->
+    <div class="gf" id="gf">
+      <div class="gf-title"><b>Global Flow · Δ market cap <span id="gf-win">1h</span> = 100%</b><span class="tf-group" id="exWinBtns"></span><span id="gf-n">menunggu data...</span></div>
+      <div class="gf-kpi">
+        <div class="ex-cell"><span class="k" id="gf-gk">Global Δ market cap</span><span class="v flat" id="gf-g">-</span></div>
+        <div class="ex-cell"><span class="k">Terlacak (CEX+DEX+L1)</span><span class="v flat" id="gf-t">-</span></div>
+        <div class="ex-cell"><span class="k">Net flow terlacak</span><span class="v flat" id="gf-nt">-</span></div>
+        <div class="ex-cell"><span class="k">Belum terlacak</span><span class="v" id="gf-u" style="color:#9aa3b2">-</span></div>
+      </div>
+      <div class="gf-bar-lbl"><span>Pressure vs global · CEX + DEX + Native L1</span><span id="gf-pl"></span></div>
+      <div class="stack" id="gf-press"></div>
+      <div class="gf-src" id="gf-src"></div>
+      <div class="gf-bar-lbl"><span>Zoom: komposisi CEX per exchange</span></div>
+      <div class="stack" id="gf-comp"></div>
+      <div class="gf-legend" id="gf-leg"></div>
+      <div class="gf-warn" id="gf-warn"></div>
+    </div>
+
+
     <div class="section-title" style="margin-top:14px;padding-top:12px;border-top:1px dashed var(--border)">
       <span>Exchange Flow</span>
       <span class="tf-group" id="flowTabs">
         <button class="tf-btn active" data-tab="cex">CEX</button>
         <button class="tf-btn" data-tab="dex">DEX</button>
-        <button class="tf-btn" data-tab="other" title="Native L1 & Mempool Flow (BTC, BCH, LTC, DOGE, DASH, ZEC, ETH, ETC, BNB, SOL, TON, POL, AVAX)">Native L1</button>
+        <button class="tf-btn" data-tab="other" title="Native L1 & Mempool Flow (BTC, BCH, LTC, DOGE, DASH, ZEC, ETH, ETC, BNB, SOL, GRAM, POL, AVAX)">Native L1</button>
       </span>
     </div>
 
     <div id="flowCex">
     <div class="section-title" style="margin:0 0 8px">
       <span>CEX · <span id="exSym">BTC</span></span>
-      <span class="tf-group" id="exWinBtns"></span>
+      <span class="status-badge">pressure bar global tampil permanen di atas</span>
     </div>
 
-    <div class="gf" id="gf">
-      <div class="gf-title"><b>Global Flow · Δ market cap <span id="gf-win">1h</span> = 100%</b><span id="gf-n">menunggu data...</span></div>
-      <div class="gf-kpi">
-        <div class="ex-cell"><span class="k" id="gf-gk">Global Δ market cap</span><span class="v flat" id="gf-g">-</span></div>
-        <div class="ex-cell"><span class="k">Terlacak (6 exchange)</span><span class="v flat" id="gf-t">-</span></div>
-        <div class="ex-cell"><span class="k">Net flow terlacak</span><span class="v flat" id="gf-nt">-</span></div>
-        <div class="ex-cell"><span class="k">Belum terlacak</span><span class="v" id="gf-u" style="color:#9aa3b2">-</span></div>
-      </div>
-      <div class="gf-bar-lbl"><span>Pressure vs global</span><span id="gf-pl"></span></div>
-      <div class="stack" id="gf-press"></div>
-      <div class="gf-bar-lbl"><span>Zoom: komposisi bagian terlacak per exchange</span></div>
-      <div class="stack" id="gf-comp"></div>
-      <div class="gf-legend" id="gf-leg"></div>
-      <div class="gf-warn" id="gf-warn"></div>
-    </div>
     <div class="ex-wrap">
     <div class="ex-block" style="--c:#f0b90b">
       <div class="ex-name"><span>Binance</span><small id="bnStatus">Memuat...</small></div>
@@ -366,10 +367,10 @@ select.asset-select{background:var(--bg);color:var(--text);border:1px solid var(
     </div>
 
     <div id="exMore"></div>
-    </div><!-- /ex-wrap -->
+    </div>
     <button class="tf-btn" id="exNoteBtn" style="margin-top:10px">ⓘ Catatan ▸</button>
-    <div class="ex-note" id="exNote">In = volume taker BUY (USDT), Out = volume taker SELL, Net = In − Out. Revenue = estimasi fee taker 0.1% × total volume (bukan angka resmi exchange). Binance dihitung dari kline 1h (jendela termasuk jam berjalan). Bybit, OKX, Kraken, Coinbase, dan Gate.io tidak menyediakan split buy/sell historis lewat API publik, jadi dihitung dari trade live (WebSocket) sejak halaman dibuka, ditambah trade terakhir bila tersedia; makin lama dibuka makin penuh jendelanya. Kraken & Coinbase memakai pair USD (bukan USDT), nilainya mendekati. Di Coinbase arah taker = kebalikan sisi maker. GLOBAL = pergerakan market cap pada jendela yang sama (angka di Netflow) dianggap 100%. Bagian exchange = net flow (In − Out) tiap exchange ÷ Δ market cap; hanya yang searah dengan arah market cap dihitung sebagai bagian terlacak, yang berlawanan ditandai ↔. Abu-abu = flow exchange lain, DEX, dan wallet yang belum dilacak (menyusul). USD dan USDT dianggap setara. Karena exchange selain Binance baru terkumpul sejak halaman dibuka, untuk jendela panjang (12h/24h) porsi terlacak cenderung terlalu kecil.</div>
-    </div><!-- /flowCex -->
+    <div class="ex-note" id="exNote">In = volume taker BUY (USDT), Out = volume taker SELL, Net = In − Out. Revenue = estimasi fee taker 0.1% × total volume (bukan angka resmi exchange). Binance dihitung dari kline 1h (jendela termasuk jam berjalan). Bybit, OKX, Kraken, Coinbase, dan Gate.io tidak menyediakan split buy/sell historis lewat API publik, jadi dihitung dari trade live (WebSocket) sejak halaman dibuka, ditambah trade terakhir bila tersedia; makin lama dibuka makin penuh jendelanya. MEXC, KuCoin, Bitget, dan Tokocrypto dihitung dari POLLING REST publik tiap 4-5 detik yang hanya mengambil 100-1000 trade terakhir; pada pasar ramai trade di antara dua poll bisa terlewat, jadi angkanya cenderung lebih kecil dari volume sebenarnya (sampel, bukan total). Endpoint & dukungan CORS browser tiap exchange belum bisa diuji dari sini; bila status menunjukkan 'Tidak terjangkau', exchange itu otomatis dikeluarkan dari hitungan. Kraken & Coinbase memakai pair USD (bukan USDT), nilainya mendekati. Di Coinbase arah taker = kebalikan sisi maker. GLOBAL = pergerakan market cap pada jendela yang sama (angka di Netflow) dianggap 100%. Bagian exchange = net flow (In − Out) tiap exchange ÷ Δ market cap; hanya yang searah dengan arah market cap dihitung sebagai bagian terlacak, yang berlawanan ditandai ↔. Pressure bar global di atas menggabungkan CEX + DEX (pool Wrapped BTC, hanya saat aset BTC) + Native L1 (net = penarikan − setoran CEX, 13 coin); abu-abu = flow lain yang belum dilacak. USD dan USDT dianggap setara. Karena exchange selain Binance baru terkumpul sejak halaman dibuka, untuk jendela panjang (12h/24h) porsi terlacak cenderung terlalu kecil.</div>
+    </div>
 
     <div id="flowDex" style="display:none">
       <div class="status-badge" id="dexStatus" style="margin-bottom:8px">Klik tab DEX untuk mulai memindai pool...</div>
@@ -408,7 +409,7 @@ select.asset-select{background:var(--bg);color:var(--text);border:1px solid var(
         <button class="tf-btn" id="dexRefreshBtn">Refresh</button>
         <button class="tf-btn" id="dexCsvBtn">Export CSV</button>
       </div>
-      <div class="table-wrap" style="overflow-x:auto;border:1px solid var(--border);border-radius:6px">
+      <div class="table-wrap scrolltbl" style="overflow:auto;border:1px solid var(--border);border-radius:6px">
         <table style="width:100%;border-collapse:collapse;min-width:760px;font-size:.78rem">
           <thead><tr id="dexHeadRow"></tr></thead>
           <tbody id="dexTbody"><tr><td class="cal-empty" style="padding:10px">Klik tab DEX untuk mulai memindai pool.</td></tr></tbody>
@@ -416,7 +417,7 @@ select.asset-select{background:var(--bg);color:var(--text);border:1px solid var(
       </div>
       <button class="tf-btn" id="dexNoteBtn" style="margin-top:10px">ⓘ Catatan ▸</button>
       <div class="ex-note" id="dexNote">Mencakup pool Wrapped BTC (WBTC, cbBTC, BTCB, tBTC, LBTC, SolvBTC) lintas Ethereum, Base, Arbitrum, BNB Chain, dan Solana — jadi beda cakupan dari tab CEX (yang melacak Δ market cap aset manapun yang sedang dipilih di atas). Daftar pool: DexScreener (endpoint token-pairs/v1, publik, tanpa API key). Tape transaksi per pool: GeckoTerminal (publik, tanpa API key). Inflow/Outflow = jumlah transaksi buy/sell dari DexScreener; Est. Net Flow = Volume × (Buy−Sell)/(Buy+Sell) — estimasi tekanan dari rasio transaksi, BUKAN netflow on-chain presisi (DexScreener tidak memberi split volume beli/jual per pool). Sumber data ini baru, jadi anggap sebagai indikasi awal dan verifikasi sendiri sebelum dipakai mengambil keputusan.</div>
-    </div><!-- /flowDex -->
+    </div>
 
     <div id="flowOther" style="display:none">
       <div class="status-badge" id="l1Status" style="margin-bottom:6px">Klik tab ini untuk mulai live Native L1 & Mempool flow...</div>
@@ -443,7 +444,7 @@ select.asset-select{background:var(--bg);color:var(--text);border:1px solid var(
             <option value="ETC">Ethereum Classic (ETC)</option>
             <option value="BNB">BNB Chain (BNB)</option>
             <option value="SOL">Solana (SOL)</option>
-            <option value="TON">TON (TON)</option>
+            <option value="GRAM">Gram (GRAM)</option>
             <option value="POL">Polygon (POL)</option>
             <option value="AVAX">Avalanche (AVAX)</option>
           </optgroup>
@@ -466,7 +467,7 @@ select.asset-select{background:var(--bg);color:var(--text);border:1px solid var(
         <button class="tf-btn" id="l1ClearBtn">Bersihkan log</button>
         <button class="tf-btn" id="l1CsvBtn">Export CSV</button>
       </div>
-      <div class="table-wrap" style="overflow-x:auto;border:1px solid var(--border);border-radius:6px">
+      <div class="table-wrap scrolltbl" style="overflow:auto;border:1px solid var(--border);border-radius:6px">
         <table style="width:100%;border-collapse:collapse;min-width:860px;font-size:.76rem">
           <thead><tr>
             <th style="background:rgba(0,0,0,.3);color:var(--muted);text-transform:uppercase;font-size:.62rem;padding:6px 8px;text-align:left">Waktu</th>
@@ -483,11 +484,11 @@ select.asset-select{background:var(--bg);color:var(--text);border:1px solid var(
         </table>
       </div>
       <button class="tf-btn" id="l1NoteBtn" style="margin-top:10px">ⓘ Catatan ▸</button>
-      <div class="ex-note" id="l1Note">Beda cakupan dari tab DEX: ini memantau transfer NATIVE COIN langsung di layer-1 masing-masing jaringan (bukan token wrapped/ERC-20), dicocokkan ke daftar alamat hot wallet bursa yang diketahui (contoh kecil, tidak lengkap/bisa berubah sewaktu-waktu) untuk menandai CEX Inflow/Outflow; transfer besar yang tidak cocok alamat manapun ditandai Whale/On-chain Transfer. Sumber per jaringan: BTC via mempool.space (alamat diketahui); BCH/LTC/DOGE/DASH/ZEC via Blockchair (hanya transaksi bernilai besar di seluruh jaringan dipantau — TIDAK ada daftar alamat bursa untuk 5 koin ini, jadi tidak bisa ditandai CEX in/out, hanya Whale Transfer, dan kolom Dari/Ke tidak selalu terisi); ETH/ETC/BNB/POL/AVAX via RPC publik (pemindaian setiap block terbaru, hanya transfer native coin, bukan token ERC-20); SOL & TON via RPC/API publik masing-masing (hanya untuk alamat bursa yang diketahui). Harga USD dari Binance (update ~30 detik), kalau pair tidak ada di Binance dipakai harga acuan statis. Semua endpoint publik tanpa API key, jadi ada batas rate limit — status tiap jaringan terlihat di pill di atas; "Error" berarti sumber data jaringan itu sedang bermasalah/limit.</div>
-    </div><!-- /flowOther -->
+      <div class="ex-note" id="l1Note">Beda cakupan dari tab DEX: ini memantau transfer NATIVE COIN langsung di layer-1 masing-masing jaringan (bukan token wrapped/ERC-20), dicocokkan ke daftar alamat hot wallet bursa yang diketahui (contoh kecil, tidak lengkap/bisa berubah sewaktu-waktu) untuk menandai CEX Inflow/Outflow; transfer besar yang tidak cocok alamat manapun ditandai Whale/On-chain Transfer. Sumber per jaringan: BTC via mempool.space (alamat diketahui); BCH/LTC/DOGE/DASH/ZEC via Blockchair (hanya transaksi bernilai besar di seluruh jaringan dipantau — TIDAK ada daftar alamat bursa untuk 5 koin ini, jadi tidak bisa ditandai CEX in/out, hanya Whale Transfer, dan kolom Dari/Ke tidak selalu terisi); ETH/ETC/BNB/POL/AVAX via RPC publik (pemindaian setiap block terbaru, hanya transfer native coin, bukan token ERC-20); SOL & GRAM via RPC/API publik masing-masing (hanya untuk alamat bursa yang diketahui). Harga USD dari Binance (update ~30 detik), kalau pair tidak ada di Binance dipakai harga acuan statis. Semua endpoint publik tanpa API key, jadi ada batas rate limit — status tiap jaringan terlihat di pill di atas; "Error" berarti sumber data jaringan itu sedang bermasalah/limit.</div>
+    </div>
   </div>
 
-  <!-- 4. EKONOMI KALENDER (independen dari asset) -->
+
   <div class="card">
     <div class="section-title">
       <span>Ekonomi kalender <a class="src-link" href="https://id.investing.com/economic-calendar" target="_blank" rel="noopener">Sumber: id.investing.com ↗</a></span>
@@ -496,7 +497,7 @@ select.asset-select{background:var(--bg);color:var(--text);border:1px solid var(
     <div id="calendarContainer" class="cal-list"><div class="cal-empty">Memuat jadwal kalender ekonomi...</div></div>
   </div>
 
-  <!-- 5. BERITA CRYPTO (free, tanpa API key) -->
+
   <div class="card">
     <div class="section-title">
       <span>Berita Crypto</span>
@@ -505,9 +506,9 @@ select.asset-select{background:var(--bg);color:var(--text);border:1px solid var(
     <div id="newsContainer" class="news-list"><div class="cal-empty">Memuat berita...</div></div>
   </div>
 
-  </div><!-- /col-main -->
+  </div>
 
-  <!-- 6. AI ANALIS (pengaturan sumber/model tersembunyi di tombol ⚙) -->
+
   <aside class="col-ai">
     <div class="card ai-card">
       <div class="ai-head">
@@ -538,7 +539,7 @@ select.asset-select{background:var(--bg);color:var(--text);border:1px solid var(
         <button class="tf-btn" data-q="Tentukan level support dan resistance terdekat beserta alasannya dari data candle dan EMA.">Support / Resist</button>
         <button class="tf-btn" data-q="Apa risiko dari kalender ekonomi dan berita terbaru terhadap posisi saya dalam 24 jam ke depan?">Kalender & berita</button>
       </div>
-      </div><!-- /ai-head -->
+      </div>
       <div class="ai-log" id="aiLog"></div>
       <div class="ai-bottom">
       <div class="ai-input">
@@ -546,12 +547,12 @@ select.asset-select{background:var(--bg);color:var(--text);border:1px solid var(
         <button id="aiSend">Kirim</button>
       </div>
       <div class="ai-foot">Analisis edukasi berbasis data terminal, bukan nasihat keuangan. Selalu verifikasi sebelum trading.</div>
-      </div><!-- /ai-bottom -->
+      </div>
     </div>
   </aside>
-  </div><!-- /layout -->
+  </div>
 
-  <!-- Modal swap tape untuk tab DEX -->
+
   <div class="dex-modal-bg" id="dexModalBg">
     <div class="dex-modal">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
@@ -566,44 +567,35 @@ select.asset-select{background:var(--bg);color:var(--text);border:1px solid var(
 
 <script src="https://cdn.jsdelivr.net/npm/lightweight-charts@5.0.0/dist/lightweight-charts.standalone.production.js"></script>
 <script>
-/* =======================================================================
-   SEMUA DATA DI FILE INI DIAMBIL LANGSUNG DARI BROWSER (client-side):
-     - Chart & harga realtime  : Binance public REST + WebSocket
-     - Market cap & supply     : CoinGecko public REST (poll per jam)
-     - Kalender ekonomi        : feed publik Forex Factory (nfs.faireconomy.media)
-   Tidak ada server.py / backend lokal yang dibutuhkan. Cukup buka file ini
-   langsung di browser (boleh dobel-klik / file://, atau host statis apa saja).
-   ======================================================================= */
+
 
 const $ = id => document.getElementById(id);
 const BINANCE_REST = 'https://api.binance.com/api/v3';
 const BINANCE_WS   = 'wss://stream.binance.com:9443/ws';
 const COINGECKO    = 'https://api.coingecko.com/api/v3';
 const CALENDAR_URL = 'https://nfs.faireconomy.media/ff_calendar_thisweek.json';
-// nfs.faireconomy.media tidak mengirim header CORS (memang didesain utk EA/server, bukan browser),
-// jadi fetch langsung HAMPIR PASTI gagal di browser -- karena itu dicoba lewat beberapa proxy CORS publik
-// berurutan, yang pertama berhasil dipakai. Kalau semuanya down bersamaan, panel akan bilang jujur kenapa.
+
+
+
 const CALENDAR_SOURCES = [
   CALENDAR_URL,
   'https://api.allorigins.win/raw?url=' + encodeURIComponent(CALENDAR_URL),
   'https://corsproxy.io/?url=' + encodeURIComponent(CALENDAR_URL),
   'https://api.codetabs.com/v1/proxy?quest=' + encodeURIComponent(CALENDAR_URL)
 ];
-// Berita crypto gratis, tanpa API key, CORS-enabled (cryptocurrency.cv / free-crypto-news)
+
 const NEWS_COUNT = 12;
-const NEWS_PER_GROUP = 3;      // 4 platform x 3 berita = 12
+const NEWS_PER_GROUP = 3;      
 const NEWS_URL = 'https://cryptocurrency.cv/api/news?limit=' + NEWS_COUNT;
-const NEWS_POLL_MS = 30 * 1000;   // polling berita tiap 30 detik
-// Sumber utama: CryptoCompare (gratis tanpa API key, khusus berita crypto, CORS-enabled, isinya banyak)
-const NEWS_CC = 'https://min-api.cryptocompare.com/data/v2/news/?lang=EN';
+const NEWS_POLL_MS = 30 * 1000;   
 const BYBIT_REST = 'https://api.bybit.com/v5/market';
 const BYBIT_WS = 'wss://stream.bybit.com/v5/public/spot';
-const FEE_RATE = 0.001;           // estimasi fee taker 0.1% (dipakai utk "Revenue")
+const FEE_RATE = 0.001;           
 
 const TFS = { '1m':'1m','5m':'5m','15m':'15m','1h':'1h','4h':'4h','1d':'1d' };
 const UP = '#0ecb81', DN = '#f6465d';
 
-// Dikecualikan dari daftar toggle asset: stablecoin & memecoin utama
+
 const EXCLUDED = new Set([
   'USDT','USDC','FDUSD','USDE','DAI','TUSD','BUSD','PYUSD','USDD','FRAX','USD1','RLUSD',
   'DOGE','SHIB','PEPE','WIF','BONK','FLOKI','BRETT','POPCAT','MEME','BOME','NEIRO',
@@ -616,14 +608,14 @@ const FIAT_FLAGS = {
 };
 
 let sym = 'BTC', tf = '15m';
-let assetData = {};           // { SYM: {id, circulating_supply, name} }
+let assetData = {};           
 let klineWs = null, tickerWs = null;
 let livePrice = 0;
-let hourlyCloses = [];        // candle close per jam, index 0 = sekarang mundur ke belakang
+let hourlyCloses = [];        
 let reqSeq = 0;
-let calRows = [];             // jadwal kalender ekonomi terakhir (dipakai AI analis)
+let calRows = [];             
 
-/* ---------------- CHART (Binance REST + WS, tanpa server lokal) ---------------- */
+
 const chart = LightweightCharts.createChart($('chartBox'), {
   autoSize: true,
   layout: { background:{ type:'solid', color:'#0b0e11' }, textColor:'#848e9c', fontSize:11, attributionLogo:false,
@@ -635,35 +627,35 @@ const chart = LightweightCharts.createChart($('chartBox'), {
   handleScroll: { mouseWheel:true, pressedMouseMove:true, horzTouchDrag:true, vertTouchDrag:true },
   handleScale: { mouseWheel:true, pinch:true }
 });
-// pane 0: candle + EMA + volume (overlay di bawah, skala sendiri "vol")
+
 const candleSeries = chart.addSeries(LightweightCharts.CandlestickSeries,
   { upColor:UP, downColor:DN, wickUpColor:UP, wickDownColor:DN, borderVisible:false }, 0);
 const EMAS = [[13,'#38bdf8'],[100,'#e879f9'],[200,'#e5e7eb']];
 const emaSeries = EMAS.map(([n,col]) => chart.addSeries(LightweightCharts.LineSeries,
   { color:col, lineWidth:1, priceLineVisible:false, lastValueVisible:false, crosshairMarkerVisible:false }, 0));
-// vol = total (selalu merah, mewakili sisa "sell" yang kelihatan di atas hijau), volBuy = porsi buy (hijau, ditumpuk di atas)
+
 const volSeries = chart.addSeries(LightweightCharts.HistogramSeries,
   { priceFormat:{ type:'volume' }, priceScaleId:'vol', priceLineVisible:false, lastValueVisible:false });
 const volBuySeries = chart.addSeries(LightweightCharts.HistogramSeries,
   { priceFormat:{ type:'volume' }, priceScaleId:'vol', priceLineVisible:false, lastValueVisible:false });
 volSeries.priceScale().applyOptions({ scaleMargins:{ top:0.82, bottom:0 } });
-// pane 1: MACD (DIF/DEA)
+
 const difSeries = chart.addSeries(LightweightCharts.LineSeries, { color:'#f0b90b', lineWidth:1, priceLineVisible:false, lastValueVisible:false }, 1);
 const deaSeries = chart.addSeries(LightweightCharts.LineSeries, { color:'#f6465d', lineWidth:1, priceLineVisible:false, lastValueVisible:false }, 1);
 difSeries.createPriceLine({ price:0, color:'#2b3139', lineWidth:1, lineStyle:2, axisLabelVisible:false });
-// pane 2: RSI 14
+
 const rsiSeries = chart.addSeries(LightweightCharts.LineSeries,
   { color:'#f0b90b', lineWidth:2, priceLineVisible:false, lastValueVisible:true,
     autoscaleInfoProvider: () => ({ priceRange:{ minValue:0, maxValue:100 } }) }, 2);
 [70,30].forEach(p => rsiSeries.createPriceLine({ price:p, color:'#2b3139', lineWidth:1, lineStyle:2, axisLabelVisible:false }));
-// pane 3: A/D line
+
 const adSeries = chart.addSeries(LightweightCharts.LineSeries, { color:'#9d6bff', lineWidth:2, priceLineVisible:false }, 3);
 try { const p = chart.panes(); p[1].setHeight(80); p[2].setHeight(80); p[3].setHeight(70); } catch (e) {}
 
-let candles = [];   // {time,open,high,low,close,volume,buy}
-let last = {};      // nilai indikator terakhir, untuk legend
+let candles = [];   
+let last = {};      
 
-/* ---------------- indikator (persis rumus dari chart.html lama) ---------------- */
+
 function calcEMA(cs, n) {
   const out = [], k = 2 / (n + 1); let e = null, sum = 0;
   cs.forEach((c, i) => {
@@ -713,7 +705,7 @@ function recalcIndicators(fit) {
   showLegend(candles[candles.length-1], last);
 }
 
-/* ---------------- legend OHLCV + indikator ---------------- */
+
 const prec = p => p >= 100 ? 2 : p >= 10 ? 3 : p >= 1 ? 4 : 6;
 const fp = v => (v == null || isNaN(v)) ? '-' : v.toLocaleString('en-US', { minimumFractionDigits:prec(v), maximumFractionDigits:prec(v) });
 const fk = v => v == null ? '-' : Math.abs(v) >= 1e9 ? (v/1e9).toFixed(2)+'B' : Math.abs(v) >= 1e6 ? (v/1e6).toFixed(2)+'M' : Math.abs(v) >= 1e3 ? (v/1e3).toFixed(1)+'K' : (+v).toFixed(1);
@@ -753,7 +745,7 @@ async function loadHistory(symbol, interval) {
     const j = await r.json();
     if (id !== reqSeq) return;
     if (!Array.isArray(j) || !j.length) throw new Error('tidak ada data');
-    // k = [openTime,open,high,low,close,volume,closeTime,quoteVol,trades,takerBuyBase,...]
+    
     candles = j.map(k => ({ time:Math.floor(k[0]/1000), open:+k[1], high:+k[2], low:+k[3], close:+k[4], volume:+k[5], buy:+k[9] }));
     candleSeries.setData(candles.map(({time,open,high,low,close}) => ({time,open,high,low,close})));
     volSeries.setData(candles.map(volPoint));
@@ -780,7 +772,7 @@ function connectKlineWs(symbol, interval) {
   klineWs.onerror = () => setStatus('Error WS', false);
   klineWs.onmessage = ev => {
     const k = JSON.parse(ev.data).k;
-    // field 'V' di stream kline = taker buy base asset volume (persis seperti indeks 9 di REST klines)
+    
     const c = { time:Math.floor(k.t/1000), open:+k.o, high:+k.h, low:+k.l, close:+k.c, volume:+k.v, buy:+k.V };
     const lc = candles[candles.length-1];
     if (lc && c.time === lc.time) candles[candles.length-1] = c;
@@ -803,14 +795,14 @@ function connectTickerWs(symbol) {
   };
 }
 
-/* ---------------- toggle EMA ---------------- */
+
 $('tEma').onclick = () => {
   const on = !$('tEma').classList.contains('active');
   $('tEma').classList.toggle('active', on);
   emaSeries.forEach(sr => sr.applyOptions({ visible:on }));
 };
 
-/* ---------------- DOM / order book (Binance REST /depth langsung, polling 2 detik, tanpa server) ---------------- */
+
 let domOn = false, domTimer = null, domData = null, domErr = '', domReq = 0;
 const domCanvas = document.createElement('canvas'); domCanvas.id = 'domOv'; $('chartBox').appendChild(domCanvas);
 const domCx = domCanvas.getContext('2d');
@@ -907,7 +899,7 @@ Object.keys(TFS).forEach(t => {
   $('tfButtons').appendChild(b);
 });
 
-/* ---------------- ASSET TOGGLE (top 50 market cap, CoinGecko x Binance USDT) ---------------- */
+
 async function loadBinanceUsdtSet() {
   const r = await fetch(`${BINANCE_REST}/ticker/price`);
   const arr = await r.json();
@@ -923,7 +915,9 @@ async function loadTopAssets() {
     const arr = await r.json();
     const picked = [];
     for (const c of arr) {
-      const s = (c.symbol || '').toUpperCase();
+      let s = (c.symbol || '').toUpperCase();
+      if (s === 'TON' && !binSet.has('TON') && binSet.has('GRAM')) s = 'GRAM';   
+      if (s === 'GRAM' && !binSet.has('GRAM') && binSet.has('TON')) s = 'TON';
       if (!s || EXCLUDED.has(s) || !binSet.has(s)) continue;
       picked.push({ sym:s, id:c.id, name:c.name, circulating_supply:c.circulating_supply });
       if (picked.length >= 50) break;
@@ -963,7 +957,7 @@ function updatePriceVal() {
     el.classList.remove('pos', 'neg');
     el.classList.add(livePrice > prevShownPrice ? 'pos' : 'neg');
     clearTimeout(priceFlashTimer);
-    priceFlashTimer = setTimeout(() => el.classList.remove('pos', 'neg'), 900); // kembali putih/netral saat idle
+    priceFlashTimer = setTimeout(() => el.classList.remove('pos', 'neg'), 900); 
   }
   prevShownPrice = livePrice;
   updateMarketCapVal();
@@ -982,15 +976,15 @@ function fmtUsd(v) {
   return '$' + v.toPrecision(4);
 }
 
-/* ---------------- NETFLOW (perubahan market cap vs N jam lalu, dari klines 1h) ---------------- */
+
 async function loadHourlyCloses(symbol) {
   hourlyCloses = [];
   try {
     const r = await fetch(`${BINANCE_REST}/klines?symbol=${symbol}USDT&interval=1h&limit=25`);
     const j = await r.json();
-    if (Array.isArray(j)) hourlyCloses = j.map(k => +k[4]); // index 0 = 24 jam lalu ... terakhir = jam berjalan
+    if (Array.isArray(j)) hourlyCloses = j.map(k => +k[4]); 
     updateNetflow();
-  } catch (e) { /* biarkan kosong, netflow akan tampil '-' */ }
+  } catch (e) {  }
 }
 function netflowRow(id, hoursAgo) {
   const el = $(id);
@@ -1013,8 +1007,8 @@ function updateNetflow() {
   scheduleFlow();
 }
 
-/* ---------------- EKONOMI KALENDER (permanen, independen dari asset yang dipilih) ---------------- */
-// Tanpa AbortController: di beberapa viewer/sandbox, fetch(signal) gagal ("AbortSignal object could not be cloned")
+
+
 function fetchWithTimeout(url, ms, opts) {
   return new Promise((resolve, reject) => {
     const t = setTimeout(() => reject(new Error('timeout')), ms);
@@ -1075,24 +1069,27 @@ async function loadCalendar() {
   }).join('');
 }
 
-/* ---------------- BERITA CRYPTO (gratis, tanpa API key, CORS-enabled) ---------------- */
-// cryptocurrency.cv (a.k.a. free-crypto-news): agregator berita crypto publik, tidak butuh
-// signup/API key, dan memang didesain untuk dipanggil langsung dari browser (CORS enabled).
-// Ini layanan komunitas kecil (bukan provider besar), jadi kalau suatu saat domainnya down/berubah,
-// panel akan menunjukkan pesan gagal yang jelas alih-alih diam saja.
+
+
+
+
+
 const escH = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
 const parseUtc = s => { s = String(s || ''); return /[zZ]|[+-]\d\d:?\d\d$/.test(s) ? Date.parse(s) : Date.parse(s.replace(' ', 'T') + 'Z'); };
 
-// RSS media utama, dikonversi ke JSON lewat RSS2JSON (gratis, tanpa API key, CORS-enabled; limit gratis ±10rb request/hari)
+
 const RSS2JSON = 'https://api.rss2json.com/v1/api.json?rss_url=';
 const PM_API = 'https://gamma-api.polymarket.com';
 const RSS_FEEDS = [
   ['CoinDesk', 'https://www.coindesk.com/arc/outboundfeeds/rss/'],
   ['Cointelegraph', 'https://cointelegraph.com/rss'],
-  ['Decrypt', 'https://decrypt.co/feed']
+  ['Decrypt', 'https://decrypt.co/feed'],
+  ['The Block', 'https://www.theblock.co/rss.xml'],
+  ['CryptoSlate', 'https://cryptoslate.com/feed/'],
+  ['Bitcoin Magazine', 'https://bitcoinmagazine.com/feed/']
 ];
 
-// 3 platform x 3 berita = 9 berita. Tiap platform punya fetcher, interval polling, dan status sendiri.
+
 const NEWS_GROUPS = [
   { id:'rss', title:'RSS Media Utama · via RSS2JSON', every:120000, fetch: async () => {
       const res = await Promise.allSettled(RSS_FEEDS.map(async ([name, url]) => {
@@ -1106,20 +1103,13 @@ const NEWS_GROUPS = [
       if (!all.length) throw new Error(res.map(x => x.reason && x.reason.message).filter(Boolean).join('; ') || 'respons kosong');
       return all;
   } },
-  { id:'cc', title:'CryptoCompare News API', every:30000, fetch: async () => {
-      const r = await fetchWithTimeout(NEWS_CC + '&_=' + Date.now(), 8000);
-      if (!r.ok) throw new Error('HTTP ' + r.status);
-      const j = await r.json();
-      return (Array.isArray(j.Data) ? j.Data : []).map(d => ({
-        title:d.title, link:d.url, source:(d.source_info && d.source_info.name) || d.source || '', ts:(d.published_on || 0) * 1000 }));
-  } },
   { id:'cv', title:'cryptocurrency.cv', every:30000, fetch: async () => {
       const r = await fetchWithTimeout(NEWS_URL + '&_=' + Date.now(), 8000);
       if (!r.ok) throw new Error('HTTP ' + r.status);
       const j = await r.json();
       return (Array.isArray(j.articles) ? j.articles : []).map(n => ({ title:n.title, link:n.link, source:n.source || '', ts:Date.parse(n.pubDate) }));
   } },
-  // Polymarket: pasar prediksi crypto paling ramai (Gamma API publik, tanpa API key), diurutkan volume 24 jam
+  
   { id:'pm', title:'Polymarket · Pasar Prediksi Crypto', every:60000, byRank:true, fetch: async () => {
       const r = await fetchWithTimeout(PM_API + '/events?active=true&closed=false&tag_slug=crypto&order=volume24hr&ascending=false&limit=15', 10000);
       if (!r.ok) throw new Error('HTTP ' + r.status);
@@ -1190,11 +1180,11 @@ async function loadNews() {
   $('newsStatus').textContent = '● Live · ' + new Date().toLocaleTimeString('id-ID');
 }
 
-/* ---------------- EXCHANGE VOLUME (Binance & Bybit) ---------------- */
-let exWin = 1; // jam
+
+let exWin = 1; 
 const fUsd = v => (v == null || isNaN(v)) ? '-' : '$' + (Math.abs(v) >= 1e9 ? (v/1e9).toFixed(2)+'B' : Math.abs(v) >= 1e6 ? (v/1e6).toFixed(2)+'M' : Math.abs(v) >= 1e3 ? (v/1e3).toFixed(1)+'K' : v.toFixed(0));
 const fBase = v => (v == null || isNaN(v)) ? '-' : (Math.abs(v) >= 1e6 ? (v/1e6).toFixed(2)+'M' : Math.abs(v) >= 1e3 ? (v/1e3).toFixed(2)+'K' : v.toFixed(v >= 1 ? 2 : 4)) + ' ' + sym;
-const EXN = [['bn','Binance','#f0b90b'],['by','Bybit','#ff8a3d'],['ok','OKX','#e5e7eb'],['kr','Kraken','#9d6bff'],['cb','Coinbase','#38bdf8'],['gt','Gate.io','#e879f9']];
+const EXN = [['bn','Binance','#f0b90b'],['by','Bybit','#ff8a3d'],['ok','OKX','#e5e7eb'],['kr','Kraken','#9d6bff'],['cb','Coinbase','#38bdf8'],['gt','Gate.io','#e879f9'],['mx','MEXC','#6366f1'],['kc','KuCoin','#14b8a6'],['bg','Bitget','#06b6d4'],['tk','Tokocrypto','#84cc16']];
 const GRAY = '#596170';
 const fPct = x => { if (x == null || isNaN(x)) return '-'; const v = x * 100, a = Math.abs(v); const t = a === 0 ? '0%' : a < 0.01 ? '<0.01%' : a < 10 ? a.toFixed(2) + '%' : a.toFixed(1) + '%'; return (v < 0 ? '-' : '') + t; };
 const fSgn = v => (v > 0 ? '+' : v < 0 ? '-' : '') + fUsd(Math.abs(v));
@@ -1217,7 +1207,7 @@ function exWinGet(p, h) {
   const st = LIVE.find(x => x.p === p);
   return st && !st.bad ? bucketSum(st.buckets, h) : null;
 }
-// GLOBAL = |Δ market cap| selama h jam (angka Netflow) = 100%. Bagian exchange = net flow (In-Out) / Δ market cap.
+
 function flowCalc(h) {
   const a = assetData[sym];
   if (!a || !a.circulating_supply || !livePrice || hourlyCloses.length < 2) return null;
@@ -1228,11 +1218,40 @@ function flowCalc(h) {
   const act = rows.filter(r => r.active);
   const aligned = act.reduce((x, r) => x + Math.max(0, r.pct), 0);
   const counter = act.reduce((x, r) => x + Math.min(0, r.pct), 0);
-  return { h, dmc, up:dmc > 0, rows, nAct:act.length, aligned, counter, netPct:aligned + counter, netUsd:act.reduce((x, r) => x + r.net, 0), gray:Math.max(0, 1 - aligned), over:aligned > 1 };
+  const cexNet = act.reduce((x, r) => x + r.net, 0);
+  const dn = dexNetWin(h), ln = l1NetWin(h);
+  const src = [
+    { k:'cex', nm:'CEX', op:1, net:act.length ? cexNet : null, contrib:aligned, why:act.length ? act.length + '/' + (EXN.length) + ' exchange' : 'menunggu data' },
+    { k:'dex', nm:'DEX', op:.68, net:dn.v, contrib:dn.v == null ? 0 : Math.max(0, dn.v / dmc), why:dn.why },
+    { k:'l1', nm:'Native L1', op:.42, net:ln.v, contrib:ln.v == null ? 0 : Math.max(0, ln.v / dmc), why:ln.why }
+  ];
+  src.forEach(x => { x.pct = x.net == null ? null : (x.k === 'cex' ? (aligned + counter) : x.net / dmc); });
+  const total = src.reduce((x, r) => x + r.contrib, 0);
+  const anyAct = src.some(x => x.net != null);
+  const netAll = src.reduce((x, r) => x + (r.net || 0), 0);
+  return { h, dmc, up:dmc > 0, rows, nAct:act.length, anyAct, src, cexAligned:aligned, cexCounter:counter, aligned:total, counter, netPct:src.reduce((x, r) => x + (r.pct || 0), 0), netUsd:netAll, cexNet, gray:Math.max(0, 1 - total), over:total > 1 };
 }
-function pressBar(F) {   // [terlacak (warna arah) | abu-abu belum terlacak]
-  const tr = Math.min(1, F.aligned) * 100;
-  return `<i style="flex:0 0 auto;width:${tr}%;min-width:${F.aligned > 0 ? 2 : 0}px;background:${dirCol(F.up)}"></i>` + (tr < 100 ? '<i class="gray" style="flex:1 1 0;min-width:0"></i>' : '');
+
+function dexNetWin(h) {
+  if (sym !== 'BTC') return { v:null, why:'hanya BTC (wrapped)' };
+  if (!dexLoaded || !dexPoolsAll.length) return { v:null, why:'memuat pool...' };
+  const m = { 1:['h1', 1], 4:['h6', 4/6], 6:['h6', 1], 12:['h24', .5], 24:['h24', 1] }[h];
+  let v = 0; dexPoolsAll.forEach(p => { v += dexRowStats(p, m[0]).estNetUsd; });
+  return { v:v * m[1], why:dexPoolsAll.length + ' pool' + (m[1] !== 1 ? ' · skala' : '') };
+}
+
+function l1NetWin(h) {
+  const coin = sym === 'TON' ? 'GRAM' : sym;
+  if (!(coin in l1NetStatus)) return { v:null, why:'coin di luar 13 L1' };
+  if (!l1Loaded) return { v:null, why:'memuat...' };
+  const cut = Date.now() - h * 3600000; let v = 0, n = 0;
+  l1Feed.forEach(x => { if (x.coin === coin && x.time >= cut) { if (x.flow === 'CEX_OUTFLOW') { v += x.usd; n++; } else if (x.flow === 'CEX_INFLOW') { v -= x.usd; n++; } } });
+  return { v, why:n + ' transfer CEX' };
+}
+function pressBar(F) {   
+  const den = Math.max(1, F.aligned), tr = Math.min(1, F.aligned) * 100;
+  let h = F.src.filter(x => x.contrib > 0).map(x => `<i title="${x.nm} ${fPct(x.contrib / den)}" style="flex:0 0 auto;width:${x.contrib / den * 100}%;min-width:2px;background:${dirCol(F.up)};opacity:${x.op};box-shadow:inset -1px 0 0 rgba(0,0,0,.5)"></i>`).join('');
+  return h + (tr < 100 ? '<i class="gray" style="flex:1 1 0;min-width:0"></i>' : '');
 }
 let flowT = null, lastFlow = null;
 function scheduleFlow() { if (flowT) return; flowT = setTimeout(() => { flowT = null; renderFlow(); }, 400); }
@@ -1241,7 +1260,7 @@ function renderFlow() {
     const bar = $('nfb-' + h + 'h'), t = $('nft-' + h + 'h'); if (!bar) return;
     const F = flowCalc(h);
     if (!F) { bar.innerHTML = '<i class="gray" style="flex:1 1 0"></i>'; t.textContent = ''; return; }
-    if (!F.nAct) { bar.innerHTML = '<i class="gray" style="flex:1 1 0"></i>'; t.textContent = 'menunggu data exchange'; return; }
+    if (!F.anyAct) { bar.innerHTML = '<i class="gray" style="flex:1 1 0"></i>'; t.textContent = 'menunggu data'; return; }
     bar.innerHTML = pressBar(F);
     t.innerHTML = `<b style="color:${dirCol(F.up)}">${fPct(F.aligned)}</b> terlacak · <span class="gtxt">${fPct(F.gray)}</span> lain`;
   });
@@ -1263,28 +1282,33 @@ function renderFlow() {
     EXN.forEach(([k]) => setBars(k, null, '', null));
     return;
   }
-  $('gf-n').textContent = F.nAct + '/' + EXN.length + ' exchange aktif';
+  $('gf-n').textContent = F.nAct + '/' + (EXN.length) + ' CEX aktif';
   $('gf-gk').textContent = 'Global Δ market cap · ' + (F.up ? '▲ inflow' : '▼ outflow');
   const g = $('gf-g'); g.textContent = fSgn(F.dmc); g.className = 'v ' + (F.up ? 'pos' : 'neg');
   const t = $('gf-t'); t.textContent = fPct(F.aligned); t.className = 'v ' + (F.aligned > 0 ? (F.up ? 'pos' : 'neg') : 'flat');
-  const nt = $('gf-nt'); nt.textContent = F.nAct ? fSgn(F.netUsd) + ' (' + fPct(F.netPct) + ')' : '-'; nt.className = 'v ' + (F.netUsd > 0 ? 'pos' : F.netUsd < 0 ? 'neg' : 'flat');
-  $('gf-u').textContent = F.nAct ? fPct(F.gray) : '-';
-  $('gf-press').innerHTML = F.nAct ? pressBar(F) : '<i class="gray" style="flex:1 1 0"></i>';
-  $('gf-pl').textContent = F.nAct ? `Terlacak ${fPct(F.aligned)} · Belum terlacak ${fPct(F.gray)}` : '';
+  const nt = $('gf-nt'); nt.textContent = F.anyAct ? fSgn(F.netUsd) + ' (' + fPct(F.netPct) + ')' : '-'; nt.className = 'v ' + (F.netUsd > 0 ? 'pos' : F.netUsd < 0 ? 'neg' : 'flat');
+  $('gf-u').textContent = F.anyAct ? fPct(F.gray) : '-';
+  $('gf-press').innerHTML = F.anyAct ? pressBar(F) : '<i class="gray" style="flex:1 1 0"></i>';
+  $('gf-pl').textContent = F.anyAct ? `Terlacak ${fPct(F.aligned)} · Belum terlacak ${fPct(F.gray)}` : '';
+  $('gf-src').innerHTML = F.src.map(x => {
+    const on = x.net != null, ali = on && x.contrib > 0, cnt = on && x.net !== 0 && !ali;
+    return `<div><b><i class="gf-seg" style="background:${dirCol(F.up)};opacity:${x.op}"></i>${x.nm}</b><span class="n" style="color:${!on ? 'var(--muted)' : ali ? dirCol(F.up) : dirCol(!F.up)}">${on ? fSgn(x.net) : '-'}</span><small>${on ? fPct(x.pct) + (x.k === 'cex' ? '' : (cnt ? ' ↔ berlawanan' : '')) + ' · ' : ''}${x.why}</small></div>`;
+  }).join('');
   const al = F.rows.filter(r => r.active && r.pct > 0);
   $('gf-comp').innerHTML = al.length
-    ? al.map(r => `<i style="width:${r.pct / F.aligned * 100}%;min-width:2px;background:${r.c}" title="${r.nm} ${fPct(r.pct / F.aligned)}"></i>`).join('')
+    ? al.map(r => `<i style="width:${r.pct / F.cexAligned * 100}%;min-width:2px;background:${r.c}" title="${r.nm} ${fPct(r.pct / F.aligned)}"></i>`).join('')
     : '<i class="gray" style="flex:1 1 0" title="Tidak ada flow exchange yang searah market cap"></i>';
   let leg = '';
   F.rows.forEach(r => {
     const counter = r.active && r.pct < 0, col = !r.active ? '' : counter ? dirCol(!F.up) : dirCol(F.up);
     leg += `<div class="lg"><i style="background:${r.c}"></i><b>${r.nm}</b><span style="color:var(--muted)">${r.active ? fSgn(r.net) : '-'}</span><span style="color:${col}">${r.active ? fPct(r.pct) + (counter ? ' ↔' : '') : '-'}</span></div>`;
-    setBars(r.k, r.active ? r.pct : null, counter ? dirCol(!F.up) : '', r.active && r.pct > 0 && F.aligned > 0 ? r.pct / F.aligned : (r.active ? 0 : null));
+    setBars(r.k, r.active ? r.pct : null, counter ? dirCol(!F.up) : '', r.active && r.pct > 0 && F.cexAligned > 0 ? r.pct / F.cexAligned : (r.active ? 0 : null));
   });
-  leg += `<div class="lg"><i class="gray-dot"></i><b>Lainnya (belum dilacak)</b><span style="color:var(--muted)">CEX/DEX/wallet</span><span style="color:#9aa3b2">${F.nAct ? fPct(F.gray) : '-'}</span></div>`;
+  leg += `<div class="lg"><i class="gray-dot"></i><b>Lainnya (belum dilacak)</b><span style="color:var(--muted)">CEX/DEX lain/wallet</span><span style="color:#9aa3b2">${F.anyAct ? fPct(F.gray) : '-'}</span></div>`;
   $('gf-leg').innerHTML = leg;
   const w = [];
-  if (F.over) w.push('⚠ Net flow searah exchange melebihi Δ market cap (' + fPct(F.aligned) + '); bar dinormalisasi ke 100%.');
+  if (F.over) w.push('⚠ Net flow searah CEX+DEX+L1 melebihi Δ market cap (' + fPct(F.aligned) + '); bar dinormalisasi ke 100%.');
+  if (F.src[1].net == null || F.src[2].net == null) w.push('ℹ DEX hanya terisi saat aset = BTC (pool Wrapped BTC); Native L1 hanya untuk 13 coin L1 dan hanya transfer CEX yang tertangkap sejak halaman dibuka.');
   const nc = F.rows.filter(r => r.active && r.pct < 0).length;
   if (nc) w.push('↔ ' + nc + ' exchange net-nya berlawanan arah dengan market cap (tidak dihitung sebagai bagian terlacak).');
   $('gf-warn').textContent = w.join(' ');
@@ -1293,7 +1317,7 @@ function renderEx(p, d) {
   renderExCore(p, d); scheduleFlow();
 }
 function renderExCore(p, d) {
-  // d = {inUsd,outUsd,inBase,outBase} atau null
+  
   const set = (k, t, cls) => { const el = $(p + '-' + k); el.textContent = t; if (cls) el.className = 'v ' + cls; };
   if (!d) {
     ['rev','in','out','net'].forEach(k => $(p + '-' + k).textContent = '-');
@@ -1310,7 +1334,7 @@ function renderExCore(p, d) {
   $(p + '-pbl').textContent = bp.toFixed(1) + '%'; $(p + '-psl').textContent = (100 - bp).toFixed(1) + '%';
   $(p + '-vin').textContent = fBase(d.inBase); $(p + '-vout').textContent = fBase(d.outBase);
 }
-/* Binance: kline 1h, taker buy quote vol = k[10], total quote vol = k[7], base: k[9] / k[5] */
+
 let bnCandles = [];
 async function loadBinanceVol() {
   const s = sym;
@@ -1331,7 +1355,7 @@ function updateBinanceVol() {
   arr.forEach(c => { d.inUsd += c.bq; d.outUsd += c.qv - c.bq; d.inBase += c.bb; d.outBase += c.vb - c.bb; });
   renderEx('bn', d);
 }
-/* Bybit: trade live (WS publicTrade) dikumpulkan per menit; di-seed dari REST recent-trade */
+
 let byWs = null, byPing = null, byBuckets = new Map(), byIds = new Set(), byStart = 0, byRetry = null, bySym = '';
 function byAdd(ts, side, size, price, id) {
   if (id) { if (byIds.has(id)) return; byIds.add(id); if (byIds.size > 5000) byIds.delete(byIds.values().next().value); }
@@ -1357,7 +1381,7 @@ async function startBybit(s) {
   clearInterval(byPing);
   renderEx('by', null);
   $('byStatus').textContent = 'Menyambung...';
-  // seed dari trade terakhir (kalau CORS REST diizinkan)
+  
   try {
     const r = await fetch(`${BYBIT_REST}/recent-trade?category=spot&symbol=${s}USDT&limit=1000`);
     const j = await r.json();
@@ -1369,7 +1393,7 @@ async function startBybit(s) {
       const oldest = Math.min(...list.map(t => +t.time));
       byStart = Math.min(byStart, oldest);
     }
-  } catch (e) { /* lanjut hanya WS */ }
+  } catch (e) {  }
   if (s !== bySym) return;
   const ws = new WebSocket(BYBIT_WS); byWs = ws;
   ws.onopen = () => {
@@ -1392,7 +1416,7 @@ function switchExchangeVol() {
   startBybit(sym);
   LIVE.forEach(x => x.begin(sym));
 }
-/* ---- Exchange tambahan: OKX, Kraken, Coinbase, Gate.io (trade live via WebSocket publik) ---- */
+
 const LIVE = [];
 function exBlockHTML(p, name) {
   return `<div class="ex-block" style="--c:${(EXN.find(x => x[0] === p) || [])[2] || '#888'}">
@@ -1447,7 +1471,7 @@ function makeLiveEx(cfg) {
         if (s !== st.sym) return;
         list.forEach(add);
         if (list.length) st.startTs = Math.min(st.startTs, ...list.map(t => t.ts).filter(x => !isNaN(x)));
-      } catch (e) { /* lanjut hanya WS */ }
+      } catch (e) {  }
     }
     if (s !== st.sym) return;
     const ws = new WebSocket(cfg.ws); st.ws = ws;
@@ -1500,7 +1524,7 @@ makeLiveEx({
   p:'cb', name:'Coinbase (USD)', pair: s => s + '-USD',
   ws:'wss://ws-feed.exchange.coinbase.com',
   sub: pair => ({ type:'subscribe', product_ids:[pair], channels:['matches'] }),
-  // di Coinbase "side" = sisi order maker, jadi taker = kebalikannya
+  
   seed: async pair => {
     const arr = await (await fetch(`https://api.exchange.coinbase.com/products/${pair}/trades?limit=1000`)).json();
     if (!Array.isArray(arr)) throw new Error('gagal');
@@ -1529,6 +1553,89 @@ makeLiveEx({
   }
 });
 
+
+function pollTrades(j) {
+  let a = Array.isArray(j) ? j : null;
+  if (!a && j) { const d = j.data !== undefined ? j.data : j; a = Array.isArray(d) ? d : (d && (d.list || d.fills || d.rows || d.trades || d.items)) || null; }
+  if (!Array.isArray(a)) throw new Error('format tak dikenal');
+  return a.map(t => {
+    let ts = +(t.ts != null ? t.ts : t.time != null ? t.time : t.T != null ? t.T : t.timestamp != null ? t.timestamp : t.createTime);
+    if (ts > 1e17) ts = Math.floor(ts / 1e6); else if (ts > 1e14) ts = Math.floor(ts / 1e3); else if (ts < 1e11) ts *= 1000;
+    const sd = t.side != null ? String(t.side).toLowerCase() : null;
+    const bm = t.isBuyerMaker != null ? t.isBuyerMaker : t.buyerMaker != null ? t.buyerMaker : t.m;
+    const side = sd ? (sd === 'buy' ? 'Buy' : 'Sell') : (bm === true || bm === 'true' ? 'Sell' : 'Buy');
+    const id = t.id != null ? t.id : t.execId != null ? t.execId : t.tradeId != null ? t.tradeId : t.sequence != null ? t.sequence : null;
+    return { ts, side, size:+(t.size != null ? t.size : t.qty != null ? t.qty : t.amount != null ? t.amount : t.quantity), price:+t.price, id:id == null ? null : String(id) };
+  });
+}
+function makePollEx(cfg) {
+  const p = cfg.p;
+  const st = { p, buckets:new Map(), seen:new Set(), startTs:0, timer:null, sym:'', bad:false, ok:false, fails:0, ui:0, n:0 };
+  const stat = t => { $(p + 'Status').textContent = t; };
+  $('exMore').insertAdjacentHTML('beforeend', exBlockHTML(p, cfg.name));
+  const add = t => {
+    if (!t || !(t.size > 0) || !(t.price > 0) || isNaN(t.ts)) return false;
+    const id = t.id || (t.ts + '|' + t.price + '|' + t.size);
+    if (st.seen.has(id)) return false; st.seen.add(id); if (st.seen.size > 8000) st.seen.delete(st.seen.values().next().value);
+    const key = Math.floor(t.ts / 60000);
+    let b = st.buckets.get(key); if (!b) { b = { bu:0, su:0, bb:0, sb:0 }; st.buckets.set(key, b); }
+    const usd = t.size * t.price;
+    if (t.side === 'Buy') { b.bu += usd; b.bb += t.size; } else { b.su += usd; b.sb += t.size; }
+    return true;
+  };
+  st.update = () => {
+    if (st.bad) return;
+    if (!st.buckets.size) { renderEx(p, null); return; }
+    const d = bucketSum(st.buckets, exWin);
+    renderEx(p, d);
+    if (st.ok) {
+      const mins = Math.max(1, Math.round((Date.now() - st.startTs) / 60000));
+      stat(`REST ${Math.round((cfg.ms || 4000) / 1000)}s · ${mins >= exWin * 60 ? 'jendela penuh' : 'terkumpul ' + (mins >= 60 ? (mins / 60).toFixed(1) + ' jam' : mins + ' mnt') + ' dari ' + exWin + 'h'} · sampel ${st.n} trade/poll`);
+    }
+  };
+  const poll = async s => {
+    const pair = cfg.pair(s);
+    for (let k = 0; k < cfg.urls.length; k++) {
+      const ui = (st.ui + k) % cfg.urls.length;
+      try {
+        const r = await fetchWithTimeout(cfg.urls[ui](pair), 7000);
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        const j = await r.json();
+        if (j && (j.code !== undefined && !['0', '00000', '200', 0, 200].includes(j.code) && j.data == null)) throw new Error(j.msg || 'ditolak');
+        const list = pollTrades(j);
+        if (s !== st.sym) return;
+        if (!list.length) throw new Error('kosong');
+        if (!st.ok) st.startTs = Math.min(Date.now(), ...list.map(t => t.ts).filter(x => !isNaN(x)));
+        st.n = list.length; list.forEach(add);
+        st.ui = ui; st.ok = true; st.fails = 0; st.bad = false; st.update();
+        return;
+      } catch (e) {  }
+    }
+    if (s !== st.sym) return;
+    st.fails++;
+    if (!st.ok && st.fails >= 2) { st.bad = true; stat('Tidak terjangkau (CORS/diblokir/pair tak ada)'); renderEx(p, null); }
+    else if (st.ok) stat('Poll gagal, mencoba lagi...');
+  };
+  st.begin = s => {
+    st.sym = s; st.bad = false; st.ok = false; st.fails = 0; st.buckets = new Map(); st.seen = new Set(); st.startTs = Date.now(); st.n = 0;
+    clearInterval(st.timer);
+    renderEx(p, null); stat('Polling REST...');
+    poll(s); st.timer = setInterval(() => poll(s), cfg.ms || 4000);
+  };
+  LIVE.push(st);
+  return st;
+}
+makePollEx({ p:'mx', name:'MEXC', pair: s => s + 'USDT', ms:4000,
+  urls:[ pr => `https://api.mexc.com/api/v3/trades?symbol=${pr}&limit=1000` ] });
+makePollEx({ p:'kc', name:'KuCoin', pair: s => s + '-USDT', ms:4000,
+  urls:[ pr => `https://api.kucoin.com/api/v1/market/histories?symbol=${pr}` ] });
+makePollEx({ p:'bg', name:'Bitget', pair: s => s + 'USDT', ms:4000,
+  urls:[ pr => `https://api.bitget.com/api/v3/market/fills?category=SPOT&symbol=${pr}&limit=100`,
+         pr => `https://api.bitget.com/api/v2/spot/market/fills?symbol=${pr}&limit=100` ] });
+makePollEx({ p:'tk', name:'Tokocrypto', pair: s => s, ms:5000,
+  urls:[ pr => `https://www.tokocrypto.com/open/v1/market/trades?symbol=${pr}_USDT&limit=500`,
+         pr => `https://www.tokocrypto.site/api/v3/trades?symbol=${pr}USDT&limit=500` ] });
+
 $('exNoteBtn').onclick = () => {
   const on = !$('exNote').classList.contains('show');
   $('exNote').classList.toggle('show', on);
@@ -1545,7 +1652,7 @@ $('exNoteBtn').onclick = () => {
   $('exWinBtns').appendChild(b);
 });
 
-/* ---------------- TAB EXCHANGE FLOW: CEX / DEX / Lainnya ---------------- */
+
 document.querySelectorAll('#flowTabs .tf-btn').forEach(b => {
   b.onclick = () => {
     document.querySelectorAll('#flowTabs .tf-btn').forEach(x => x.classList.toggle('active', x === b));
@@ -1557,9 +1664,7 @@ document.querySelectorAll('#flowTabs .tf-btn').forEach(b => {
   };
 });
 
-/* ---------------- DEX FLOW: Wrapped BTC lintas chain (DexScreener + GeckoTerminal, tanpa API key) ----------------
-   Cakupannya beda dari tab CEX: ini khusus memantau pool Wrapped BTC (WBTC/cbBTC/BTCB/tBTC/LBTC/SolvBTC)
-   di berbagai chain & DEX, bukan mengikuti aset yang sedang dipilih di atas. */
+
 const WRAPPED_BTC_TOKENS = [
   { group:'WBTC', chain:'ethereum', address:'0x2260FAC5E5542a773Aa44fBCfeDf7C193bc2C599' },
   { group:'WBTC', chain:'arbitrum', address:'0x2f2a2543B76A4166549F7aaB2e75Bef0aefC5B0f' },
@@ -1604,7 +1709,7 @@ async function fetchAllDexPools() {
       const arr = await r.json();
       if (!Array.isArray(arr)) return;
       arr.forEach(p => { if (p && p.pairAddress) poolMap.set(p.chainId + ':' + p.pairAddress, { ...p, assetGroup:item.group }); });
-    } catch (e) { /* lewati token ini kalau gagal, lanjut yang lain */ }
+    } catch (e) {  }
   }));
   if (id !== dexSeq) return;
   dexPoolsAll = Array.from(poolMap.values());
@@ -1731,16 +1836,14 @@ async function openDexTape(key) {
 }
 $('dexModalClose').onclick = () => $('dexModalBg').classList.remove('open');
 $('dexModalBg').addEventListener('click', e => { if (e.target === $('dexModalBg')) $('dexModalBg').classList.remove('open'); });
-setInterval(() => { if (dexLoaded) fetchAllDexPools(); }, 5 * 60 * 1000); // auto-refresh pool DEX tiap 5 menit, hanya kalau tab DEX sudah pernah dibuka
+setInterval(() => { if (dexLoaded) fetchAllDexPools(); }, 5 * 60 * 1000); 
 
-/* ---------------- NATIVE L1 & MEMPOOL FLOW (BTC/BCH/LTC/DOGE/DASH/ZEC/ETH/ETC/BNB/SOL/TON/POL/AVAX) ----------------
-   Beda cakupan dari DEX: ini transfer NATIVE COIN di layer-1, dicocokkan ke daftar alamat hot wallet bursa
-   yang diketahui (contoh kecil, lihat catatan di panel). Semua endpoint publik, tanpa API key. */
-const L1_PRICES = { BTC:95000, BCH:450, LTC:105, DOGE:0.35, DASH:38, ZEC:55, ETH:3400, ETC:28, BNB:650, SOL:190, TON:5.5, POL:0.5, AVAX:38 };
-const L1_PRICE_SYMS = { BTC:'BTCUSDT', BCH:'BCHUSDT', LTC:'LTCUSDT', DOGE:'DOGEUSDT', DASH:'DASHUSDT', ZEC:'ZECUSDT', ETH:'ETHUSDT', ETC:'ETCUSDT', BNB:'BNBUSDT', SOL:'SOLUSDT', TON:'TONUSDT', POL:'POLUSDT', AVAX:'AVAXUSDT' };
+
+const L1_PRICES = { BTC:95000, BCH:450, LTC:105, DOGE:0.35, DASH:38, ZEC:55, ETH:3400, ETC:28, BNB:650, SOL:190, GRAM:5.5, POL:0.5, AVAX:38 };
+const L1_PRICE_SYMS = { BTC:'BTCUSDT', BCH:'BCHUSDT', LTC:'LTCUSDT', DOGE:'DOGEUSDT', DASH:'DASHUSDT', ZEC:'ZECUSDT', ETH:'ETHUSDT', ETC:'ETCUSDT', BNB:'BNBUSDT', SOL:'SOLUSDT', GRAM:'TONUSDT', POL:'POLUSDT', AVAX:'AVAXUSDT' };
 const L1_KNOWN_LABELS = {
-  // BTC & SOL & TON: key HARUS persis sama (case-sensitive) dengan string di L1_BTC_ADDRS/L1_SOL_ADDRS/L1_TON_ADDRS,
-  // karena dicocokkan langsung tanpa lower-casing (alamat bc1.../base58/base64 memang case-sensitive).
+  
+  
   '34xp4vRoCGJym3xR7yCVPFHoCNxv4Twseo': 'Binance BTC',
   'bc1qm34lsc65zpw79lxes69zkqmk6ee3ewf0j77s3h': 'Binance Hot',
   '1NDyJtNTjmwk5xPNhjgAMu4HDHigtobu1s': 'Binance Hot 2',
@@ -1750,10 +1853,10 @@ const L1_KNOWN_LABELS = {
   '9WzDXwBbmkg8ZTbNMqUxvQRAyrZzDsGYdLVL9zYtAWWM': 'Binance SOL 2',
   'H8sMJSCQxfKiFTCfDR3DUMLPwcRbM61LGFJ8N4dK3WjS': 'Coinbase SOL',
   'AC5RDfQFmDS1deWZos921JfqscXdByf8BKHs5ACWjtW2': 'Bybit SOL',
-  'EQCjk1hh952vWaE9bRguFkAhDAL5jj3xj9p0uPWrFBq_GEMS': 'Binance TON',
-  'EQBfAN7LfaUYgXZNw5Wc7GBgkEX2yhuJ5ka95J1JJwXXf4a8': 'OKX TON',
-  'EQDD8dqOzaj4zUK6XkMnRjNn3JLgzuKPmXQswAg4hY8_35_8': 'Bybit TON',
-  // EVM: selalu lowercase, dicocokkan lewat l1Label() yang me-lowercase alamat dari RPC juga.
+  'EQCjk1hh952vWaE9bRguFkAhDAL5jj3xj9p0uPWrFBq_GEMS': 'Binance GRAM',
+  'EQBfAN7LfaUYgXZNw5Wc7GBgkEX2yhuJ5ka95J1JJwXXf4a8': 'OKX GRAM',
+  'EQDD8dqOzaj4zUK6XkMnRjNn3JLgzuKPmXQswAg4hY8_35_8': 'Bybit GRAM',
+  
   '0x28c6c06298d514db089934071355e5743bf21d60': 'Binance 14',
   '0x21a31ee1afc51d94c2efccaa2092ad1028285549': 'Binance 15',
   '0xdfd5293d8e347dfe59e90efd55b2956a1343963d': 'Binance 16',
@@ -1764,7 +1867,7 @@ const L1_KNOWN_LABELS = {
   '0x6cc5f688a315f3dc28a7781717a9a798a59fda7b': 'OKX',
   '0xf89d7b9c864f589bbf53a82105107622b35eaa40': 'Bybit'
 };
-// NB: RPC untuk BNB/POL/AVAX di draf sumber hanya ditulis "https://publicnode.com" (tidak valid, kurang subdomain) -- dibetulkan ke endpoint publicnode yang benar.
+
 const L1_EVM_CHAINS = [
   { symbol:'ETH',  rpc:'https://ethereum-rpc.publicnode.com',         explorer:'https://etherscan.io',    txPath:'tx', addrPath:'address' },
   { symbol:'ETC',  rpc:'https://etc.rivet.link',                      explorer:'https://etc.blockscout.com', txPath:'tx', addrPath:'address' },
@@ -1786,7 +1889,7 @@ const L1_TON_ADDRS = ['EQCjk1hh952vWaE9bRguFkAhDAL5jj3xj9p0uPWrFBq_GEMS','EQBfAN
 let l1Feed = [], l1SeenHashes = new Set(), l1Paused = false, l1Loaded = false, l1Timers = [];
 let l1BtcPrimed = false, l1UtxoPrimed = {}, l1SolSeen = {}, l1TonSeen = {}, l1LastBlock = {};
 const l1NetStatus = {};
-['BTC','BCH','LTC','DOGE','DASH','ZEC','ETH','ETC','BNB','SOL','TON','POL','AVAX'].forEach(s => l1NetStatus[s] = 'Init');
+['BTC','BCH','LTC','DOGE','DASH','ZEC','ETH','ETC','BNB','SOL','GRAM','POL','AVAX'].forEach(s => l1NetStatus[s] = 'Init');
 
 function l1Pills() {
   $('l1Pills').innerHTML = Object.keys(l1NetStatus).map(s => {
@@ -1801,7 +1904,8 @@ async function l1UpdatePrices() {
     const arr = await r.json();
     const map = {}; arr.forEach(t => map[t.symbol] = +t.price);
     Object.keys(L1_PRICE_SYMS).forEach(sym => { const p = map[L1_PRICE_SYMS[sym]]; if (p) L1_PRICES[sym] = p; });
-  } catch (e) { /* biarkan harga acuan statis kalau gagal */ }
+    if (!map.GRAMUSDT && map.TONUSDT) L1_PRICES.GRAM = map.TONUSDT; 
+  } catch (e) {  }
 }
 function l1Push(item) {
   l1Feed.unshift(item);
@@ -1814,7 +1918,7 @@ function l1Label(addr) {
   return L1_KNOWN_LABELS[addr] || L1_KNOWN_LABELS[addr.toLowerCase()] || null;
 }
 
-/* ---- BTC via mempool.space (alamat diketahui) ---- */
+
 async function l1PollBtc() {
   if (l1Paused) return;
   try {
@@ -1827,7 +1931,7 @@ async function l1PollBtc() {
         const key = 'BTC:' + tx.txid;
         if (l1SeenHashes.has(key)) return;
         l1SeenHashes.add(key);
-        if (!l1BtcPrimed) return; // poll pertama cuma baseline, tidak membanjiri feed dgn histori lama
+        if (!l1BtcPrimed) return; 
         const isInput = (tx.vin || []).some(v => v.prevout && v.prevout.scriptpubkey_address === addr);
         const outSum = (tx.vout || []).filter(o => o.scriptpubkey_address === addr).reduce((s, o) => s + (o.value || 0), 0);
         const totalOut = (tx.vout || []).reduce((s, o) => s + (o.value || 0), 0);
@@ -1846,7 +1950,7 @@ async function l1PollBtc() {
   } catch (e) { l1NetStatus.BTC = 'Error'; l1Pills(); }
 }
 
-/* ---- BCH/LTC/DOGE/DASH/ZEC via Blockchair: TIDAK ada daftar alamat bursa -> hanya whale scan seluruh jaringan ---- */
+
 async function l1PollUtxoWhale() {
   if (l1Paused) return;
   for (const c of L1_UTXO_CHAINS) {
@@ -1863,7 +1967,7 @@ async function l1PollUtxoWhale() {
         l1SeenHashes.add(key);
         if (!l1UtxoPrimed[c.symbol]) return;
         const usd = +tx.output_total_usd || 0;
-        if (usd < 500) return; // ambang bawah longgar, filter nilai utama diatur di tabel
+        if (usd < 500) return; 
         const coins = +tx.output_total / 1e8 || 0;
         l1Push({
           time: Date.now(), coin:c.symbol, source:'Blockchair', flow:'WHALE_TRANSFER',
@@ -1878,7 +1982,7 @@ async function l1PollUtxoWhale() {
   l1Pills();
 }
 
-/* ---- ETH/ETC/BNB/POL/AVAX via RPC publik: scan block terbaru, native coin transfer saja ---- */
+
 async function l1PollEvm(c) {
   if (l1Paused) return;
   try {
@@ -1887,7 +1991,7 @@ async function l1PollEvm(c) {
     const j = await rr.json();
     const block = j && j.result; if (!block) throw new Error('blok kosong');
     const bn = parseInt(block.number, 16);
-    if (l1LastBlock[c.symbol] == null) { l1LastBlock[c.symbol] = bn; l1NetStatus[c.symbol] = 'Live'; l1Pills(); return; } // baseline
+    if (l1LastBlock[c.symbol] == null) { l1LastBlock[c.symbol] = bn; l1NetStatus[c.symbol] = 'Live'; l1Pills(); return; } 
     if (bn <= l1LastBlock[c.symbol]) { l1NetStatus[c.symbol] = 'Live'; l1Pills(); return; }
     l1LastBlock[c.symbol] = bn;
     (block.transactions || []).forEach(tx => {
@@ -1900,7 +2004,7 @@ async function l1PollEvm(c) {
       const fromLbl = l1Label(tx.from), toLbl = l1Label(tx.to);
       let flow = 'WHALE_TRANSFER';
       if (fromLbl && !toLbl) flow = 'CEX_OUTFLOW'; else if (toLbl && !fromLbl) flow = 'CEX_INFLOW';
-      if (flow === 'WHALE_TRANSFER' && usd < 25000) return; // whale generik: ambang lebih tinggi biar tidak banjir
+      if (flow === 'WHALE_TRANSFER' && usd < 25000) return; 
       l1Push({
         time: Date.now(), coin:c.symbol, source: c.symbol + ' RPC', flow, coins, usd,
         from: fromLbl || l1ShortAddr(tx.from), to: toLbl || l1ShortAddr(tx.to),
@@ -1911,7 +2015,7 @@ async function l1PollEvm(c) {
   } catch (e) { l1NetStatus[c.symbol] = 'Error'; l1Pills(); }
 }
 
-/* ---- SOL via RPC publik, hanya utk alamat bursa yang diketahui ---- */
+
 async function l1PollSol() {
   if (l1Paused) return;
   for (const addr of L1_SOL_ADDRS) {
@@ -1924,7 +2028,7 @@ async function l1PollSol() {
         const key = 'SOL:' + s.signature;
         if (l1SeenHashes.has(key)) continue;
         l1SeenHashes.add(key);
-        if (!l1SolSeen[addr]) continue; // baseline poll pertama per alamat
+        if (!l1SolSeen[addr]) continue; 
         const tr = await fetchWithTimeout('https://api.mainnet-beta.solana.com', 10000, { method:'POST', headers:{'Content-Type':'application/json'},
           body: JSON.stringify({ jsonrpc:'2.0', id:1, method:'getTransaction', params:[s.signature, { maxSupportedTransactionVersion:0 }] }) });
         const tj = await tr.json();
@@ -1948,7 +2052,7 @@ async function l1PollSol() {
   l1NetStatus.SOL = 'Live'; l1Pills();
 }
 
-/* ---- TON via toncenter.com publik, hanya utk alamat bursa yang diketahui ---- */
+
 async function l1PollTon() {
   if (l1Paused) return;
   for (const addr of L1_TON_ADDRS) {
@@ -1958,27 +2062,27 @@ async function l1PollTon() {
       const txs = (j && j.result) || [];
       for (const tx of txs) {
         const hash = tx.transaction_id && tx.transaction_id.hash; if (!hash) continue;
-        const key = 'TON:' + hash;
+        const key = 'GRAM:' + hash;
         if (l1SeenHashes.has(key)) continue;
         l1SeenHashes.add(key);
         if (!l1TonSeen[addr]) continue;
         const inMsg = tx.in_msg, outMsgs = tx.out_msgs || [];
         const inVal = inMsg && +inMsg.value ? (+inMsg.value) / 1e9 : 0;
         const outVal = outMsgs.reduce((s, m) => s + ((+m.value || 0) / 1e9), 0);
-        const coins = inVal > 0 ? inVal : outVal, usd = coins * L1_PRICES.TON;
+        const coins = inVal > 0 ? inVal : outVal, usd = coins * L1_PRICES.GRAM;
         if (usd < 300) continue;
         const label = L1_KNOWN_LABELS[addr] || 'Exchange';
         l1Push({
-          time: Date.now(), coin:'TON', source:'toncenter', flow: inVal > 0 ? 'CEX_INFLOW' : 'CEX_OUTFLOW',
+          time: Date.now(), coin:'GRAM', source:'toncenter', flow: inVal > 0 ? 'CEX_INFLOW' : 'CEX_OUTFLOW',
           coins, usd, from: inVal > 0 ? ((inMsg.source) || 'Alamat luar') : label,
           to: inVal > 0 ? label : ((outMsgs[0] && outMsgs[0].destination) || 'Alamat luar'),
           hash, link: `https://tonscan.org/tx/${hash}`
         });
       }
       l1TonSeen[addr] = true;
-    } catch (e) { l1NetStatus.TON = 'Error'; l1Pills(); continue; }
+    } catch (e) { l1NetStatus.GRAM = 'Error'; l1Pills(); continue; }
   }
-  l1NetStatus.TON = 'Live'; l1Pills();
+  l1NetStatus.GRAM = 'Live'; l1Pills();
 }
 
 function renderL1Table() {
@@ -2055,9 +2159,9 @@ function l1Start() {
   $('l1Status').textContent = 'Live · memantau 13 jaringan (lihat status per-jaringan di atas).';
 }
 
-/* ---------------- AI ANALIS (MixRoute, OpenAI-compatible) ---------------- */
-// API key TIDAK ditulis di kode: diisi user di panel ⚙ dan disimpan di localStorage browser ini saja.
-// Sumber AI yang bisa dipilih user (semua format OpenAI-compatible: POST {base}/chat/completions)
+
+
+
 const AI_PROVIDERS = {
   mixroute:   { name:'MixRoute',                      base:'https://api.mixroute.ai/v1', model:'glm-4-flash',
     free:['glm-4-flash','deepseek-v4-flash','deepseek-v4-pro','gemini-2.5-flash-image','gemini-3.5-flash-lite',
@@ -2110,10 +2214,11 @@ function terminalSnapshot() {
   L.push(`Exchange volume (jendela ${exWin}h; In = taker buy, Out = taker sell, dalam USD):`);
   if (lastFlow) {
     const F = lastFlow;
-    L.push(`GLOBAL FLOW (100% = pergerakan market cap ${exWin}h: ${fSgn(F.dmc)}, ${F.up ? 'naik/inflow' : 'turun/outflow'}). Bagian terlacak 6 exchange searah: ${fPct(F.aligned)}, berlawanan: ${fPct(F.counter)}, belum terlacak (exchange lain/DEX/wallet): ${fPct(F.gray)}. Net flow terlacak ${fSgn(F.netUsd)}.`);
+    L.push(`GLOBAL FLOW (100% = pergerakan market cap ${exWin}h: ${fSgn(F.dmc)}, ${F.up ? 'naik/inflow' : 'turun/outflow'}). Bagian terlacak (CEX+DEX+Native L1) searah: ${fPct(F.aligned)}, berlawanan: ${fPct(F.counter)}, belum terlacak (exchange lain/DEX/wallet): ${fPct(F.gray)}. Net flow terlacak ${fSgn(F.netUsd)}.`);
+    F.src.forEach(x => L.push(`  * Sumber ${x.nm}: ${x.net == null ? 'belum ada data (' + x.why + ')' : 'net ' + fSgn(x.net) + ' = ' + fPct(x.pct) + ' dari global (' + x.why + ')'}`));
     F.rows.forEach(r => { if (r.active) L.push(`  - ${r.nm}: net ${fSgn(r.net)} = ${fPct(r.pct)} dari global`); });
   } else L.push('Global flow (porsi exchange vs market cap): belum tersedia');
-  [['bn','Binance'],['by','Bybit'],['ok','OKX'],['kr','Kraken(USD)'],['cb','Coinbase(USD)'],['gt','Gate.io']].forEach(([p, nm]) =>
+  [['bn','Binance'],['by','Bybit'],['ok','OKX'],['kr','Kraken(USD)'],['cb','Coinbase(USD)'],['gt','Gate.io'],['mx','MEXC'],['kc','KuCoin'],['bg','Bitget'],['tk','Tokocrypto']].forEach(([p, nm]) =>
     L.push(`- ${nm}: In ${T(p+'-in')}, Out ${T(p+'-out')}, Net ${T(p+'-net')}, Buy ${T(p+'-pbl')} / Sell ${T(p+'-psl')}, Revenue(est) ${T(p+'-rev')}`));
   const ev = (calRows || []).filter(e => /high|medium/i.test(e.impact || '')).slice(0, 10);
   L.push('Kalender ekonomi (impact high/medium, 2 hari ke depan):');
@@ -2224,7 +2329,7 @@ function renderModelChips(list, current) {
   load();
   sel.onchange = () => { store.set('ai_prov', sel.value); load(); cfgMsg(''); };
   $('aiCtx').onchange = () => store.set('ai_ctx', $('aiCtx').checked ? '1' : '0');
-  addMsg('assistant', 'Halo! Saya analis terminal ini. Saya bisa membaca chart, indikator, netflow, tekanan buy/sell 6 exchange (termasuk porsi global), kalender ekonomi, dan berita yang sedang tampil. Tanya apa saja atau minta strategi. Klik ⚙ untuk memilih sumber AI, API key, dan model.');
+  addMsg('assistant', 'Halo! Saya analis terminal ini. Saya bisa membaca chart, indikator, netflow, tekanan buy/sell 11 exchange (termasuk porsi global), kalender ekonomi, dan berita yang sedang tampil. Tanya apa saja atau minta strategi. Klik ⚙ untuk memilih sumber AI, API key, dan model.');
   $('aiCfgBtn').onclick = () => $('aiCfg').classList.toggle('open');
   $('aiSaveBtn').onclick = () => {
     const p = sel.value, d = AI_PROVIDERS[p];
@@ -2263,18 +2368,19 @@ function renderModelChips(list, current) {
   document.querySelectorAll('#aiQuick button').forEach(b => { b.onclick = () => aiSend(b.dataset.q); });
 })();
 
-/* ---------------- INIT ---------------- */
+
 (async function init() {
   await loadTopAssets();
   switchSymbol(sym);
   loadCalendar();
   loadNews();
-  setInterval(loadTopAssets, 60 * 60 * 1000);   // supply & daftar top-50: tiap 1 jam
-  setInterval(() => loadHourlyCloses(sym), 5 * 60 * 1000); // netflow base: refresh tiap 5 menit
-  setInterval(loadCalendar, 30 * 60 * 1000);    // kalender: refresh tiap 30 menit
-  setInterval(loadNews, 10 * 1000);             // cek tiap 10 dtk; tiap platform punya interval polling sendiri (RSS 2 mnt, lainnya 30 dtk)
-  setInterval(loadBinanceVol, 15 * 1000);       // volume Binance: refresh tiap 15 detik
-  setInterval(() => { updateBybitVol(); LIVE.forEach(x => x.update()); }, 5 * 1000); // exchange live: geser jendela waktu tiap 5 detik
+  setInterval(loadTopAssets, 60 * 60 * 1000);   
+  setInterval(() => loadHourlyCloses(sym), 5 * 60 * 1000); 
+  setInterval(loadCalendar, 30 * 60 * 1000);    
+  setInterval(loadNews, 10 * 1000);             
+  setInterval(loadBinanceVol, 15 * 1000);       
+  setInterval(() => { updateBybitVol(); LIVE.forEach(x => x.update()); scheduleFlow(); }, 5 * 1000);
+  fetchAllDexPools(); l1Start();   
 })();
 </script>
 </body>
