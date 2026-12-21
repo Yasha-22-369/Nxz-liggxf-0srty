@@ -142,10 +142,11 @@ select.asset-select{background:var(--bg);color:var(--text);border:1px solid var(
 .metric-row{display:flex;justify-content:space-between;padding:6px 0;font-size:.95rem}
 .metric-label{color:var(--muted)}
 .metric-val{font-weight:bold;text-align:right}
-.frac2{--sh:16%;padding:6px 0;display:flex;flex-direction:column;align-items:flex-start;text-align:left;width:fit-content;max-width:100%}
+.frac2{--sh:26px;padding:6px 0;display:grid;grid-template-columns:1fr auto;align-items:center;width:fit-content;max-width:100%}
+.frac2>.lm,.frac2>.ls{grid-column:2;white-space:nowrap;text-align:left;position:relative;left:var(--sh)}
+.frac2>.frac2-num,.frac2>.frac2-den,.frac2>.frac2-bar{grid-column:1 / -1}
 .frac2-label{color:var(--muted);font-size:.8rem}
-.frac2-num,.frac2-den{padding:0;margin:3px 0;text-align:center;width:100%;position:relative;left:var(--sh)}
-.frac2-label.r{width:100%;text-align:right;position:relative;left:var(--sh)}
+.frac2-num,.frac2-den{padding:0;margin:3px 0;text-align:right;position:relative;left:var(--sh)}
 .frac2-wrap{display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px 12px}
 .frac2-wrap .frac2{margin-right:175px}
 .ohlc{margin-left:auto;display:grid;grid-template-columns:auto auto;gap:2px 10px;font-size:.76rem;font-variant-numeric:tabular-nums;padding-top:6px;min-width:120px}
@@ -322,11 +323,11 @@ select.asset-select{background:var(--bg);color:var(--text);border:1px solid var(
     </div>
     <div class="frac2-wrap">
     <div class="frac2">
-      <div class="frac2-label">Market cap</div>
+      <div class="frac2-label lm">Market cap</div>
       <div class="frac2-num"><span id="marketCapVal" class="frac2-val">-</span></div>
       <div class="frac2-bar"><div class="frac2-line"></div><span class="frac2-eq" id="priceVal">-</span></div>
       <div class="frac2-den"><span id="supplyVal" class="frac2-val">-</span></div>
-      <div class="frac2-label r">Circulation supply</div>
+      <div class="frac2-label ls">Circulation supply</div>
     </div>
     <div class="ohlc" id="ohlcBox">
       <span class="k">O</span><span class="v" id="oO">-</span>
@@ -940,8 +941,7 @@ function drawDom() {
 
 
 // ===== Volume Profile (VPVR) dari candle Binance: REST untuk riwayat, WebSocket kline untuk update live =====
-let vpOn = true, vpKey = '', vpBlocks = [];
-const VP_BLOCK = 4 * 3600;   // detik
+let vpOn = true, vpKey = '', vp = null;
 const vpCanvas = document.createElement('canvas'); vpCanvas.id = 'vpOv'; $('chartBox').appendChild(vpCanvas);
 const vpCx = vpCanvas.getContext('2d');
 $('tVp').onclick = () => { vpOn = !vpOn; $('tVp').classList.toggle('active', vpOn); };
@@ -979,7 +979,7 @@ function drawVp() {
     setTxt('oO', fp(lc.open)); setTxt('oH', fp(lc.high)); setTxt('oL', fp(lc.low));
     setTxt('oC', fp(lc.close), lc.close >= lc.open ? 'up' : 'dn');
   }
-  if (!lc) { vpBlocks = []; setTxt('oPoc', '-'); return; }
+  if (!lc) { vp = null; setTxt('oPoc', '-'); return; }
   let ph = h; try { ph = chart.panes()[0].getHeight(); } catch (e) {}
   const lr = chart.timeScale().getVisibleLogicalRange(); if (!lr) return;
   const from = Math.max(0, Math.floor(lr.from)), to = Math.min(candles.length-1, Math.ceil(lr.to));
@@ -989,41 +989,29 @@ function drawVp() {
   const pxPer = Math.abs(y1-y2) / (mid*.001);
   const bin = DOM_STEPS.find(v => v*pxPer >= 6) || DOM_STEPS[DOM_STEPS.length-1];
   const key = [from, to, candles.length, lc.close, lc.volume, lc.high, lc.low, bin].join('|');
-  if (key !== vpKey) {
-    vpKey = key;
-    const groups = new Map();                       // blok 4 jam (selaras candle 4h Binance)
-    candles.forEach((c, i) => { const t0 = Math.floor(c.time / VP_BLOCK) * VP_BLOCK; const g = groups.get(t0); if (g) g.i1 = i; else groups.set(t0, { t0, i0:i, i1:i }); });
-    vpBlocks = [];
-    groups.forEach(g => { if (g.i1 >= from && g.i0 <= to) { const v = vpCompute(g.i0, g.i1, bin); if (v) vpBlocks.push({ i0:g.i0, i1:g.i1, t0:g.t0, vp:v }); } });
-  }
-  const cur = vpBlocks[vpBlocks.length-1];
-  if (!cur) { setTxt('oPoc', '-'); return; }
-  setTxt('oPoc', fp((cur.vp.pk + 0.5) * cur.vp.bin));
+  if (key !== vpKey) { vpKey = key; vp = vpCompute(from, to, bin); }
+  if (!vp) { setTxt('oPoc', '-'); return; }
+  const pocP = (vp.pk + 0.5) * vp.bin;
+  setTxt('oPoc', fp(pocP));
   if (!vpOn) return;
   let pw = 56; try { pw = candleSeries.priceScale().width(); } catch (e) {}
-  const R = w - pw - 2, ts = chart.timeScale(), y = p => candleSeries.priceToCoordinate(p);
-  vpCx.save(); vpCx.beginPath(); vpCx.rect(0, 0, R, ph); vpCx.clip();
-  vpBlocks.forEach(B => {
-    const xa = ts.logicalToCoordinate(B.i0 - 0.5), xb = ts.logicalToCoordinate(B.i1 + 0.5);
-    if (xa == null || xb == null || xb < 0 || xa > R) return;
-    const bw = xb - xa; if (bw < 3) return;
-    const V = B.vp, maxW = bw * 0.92;
-    V.m.forEach((o, k) => {
-      const yt = y((k+1)*V.bin), yb = y(k*V.bin); if (yt == null || yb == null || yb < -10 || yt > ph + 10) return;
-      const hh = Math.max(1, yb - yt - 1), inVA = k >= V.lo && k <= V.hi, a = inVA ? .5 : .24;
-      const lb = o[0]/V.pv*maxW, ls = o[1]/V.pv*maxW;
-      vpCx.fillStyle = `rgba(14,203,129,${a})`; vpCx.fillRect(xa, yt, lb, hh);
-      vpCx.fillStyle = `rgba(246,70,93,${a})`; vpCx.fillRect(xa + lb, yt, ls, hh);
-    });
-    const pocP = (V.pk + 0.5) * V.bin, yp = y(pocP);
-    if (yp != null) {
-      vpCx.strokeStyle = 'rgba(240,185,11,.95)'; vpCx.lineWidth = 1.2;
-      vpCx.beginPath(); vpCx.moveTo(xa, yp); vpCx.lineTo(xb, yp); vpCx.stroke();
-      if (bw > 62) { vpCx.font = '10px system-ui, sans-serif'; vpCx.textAlign = 'right'; vpCx.textBaseline = 'bottom'; vpCx.fillStyle = '#f0b90b'; vpCx.fillText('POC ' + fp(pocP), xb - 3, yp - 2); }
-    }
-    vpCx.strokeStyle = 'rgba(132,142,156,.35)'; vpCx.lineWidth = 1; vpCx.setLineDash([2,3]);
-    vpCx.beginPath(); vpCx.moveTo(xa, 0); vpCx.lineTo(xa, ph); vpCx.stroke(); vpCx.setLineDash([]);
+  const R = w - pw - 2, maxW = Math.min(R*.28, 170), y = p => candleSeries.priceToCoordinate(p);
+  vpCx.save(); vpCx.beginPath(); vpCx.rect(0, 0, w, ph); vpCx.clip();
+  vp.m.forEach((o, k) => {
+    const yt = y((k+1)*vp.bin), yb = y(k*vp.bin); if (yt == null || yb == null || yb < -10 || yt > ph + 10) return;
+    const hh = Math.max(1, yb - yt - 1), inVA = k >= vp.lo && k <= vp.hi, a = inVA ? .5 : .24;
+    const lb = o[0]/vp.pv*maxW, ls = o[1]/vp.pv*maxW;
+    vpCx.fillStyle = `rgba(14,203,129,${a})`; vpCx.fillRect(0, yt, lb, hh);
+    vpCx.fillStyle = `rgba(246,70,93,${a})`; vpCx.fillRect(lb, yt, ls, hh);
+    if (k === vp.pk) { vpCx.strokeStyle = 'rgba(240,185,11,.9)'; vpCx.lineWidth = 1; vpCx.strokeRect(.5, yt + .5, lb + ls, hh); }
   });
+  const yp = y(pocP);
+  if (yp != null) {
+    vpCx.strokeStyle = 'rgba(240,185,11,.85)'; vpCx.lineWidth = 1; vpCx.setLineDash([5,4]);
+    vpCx.beginPath(); vpCx.moveTo(0, yp); vpCx.lineTo(R, yp); vpCx.stroke(); vpCx.setLineDash([]);
+    vpCx.font = '10px system-ui, sans-serif'; vpCx.textAlign = 'right'; vpCx.textBaseline = 'bottom'; vpCx.fillStyle = '#f0b90b';
+    vpCx.fillText('POC ' + fp(pocP), R - 4, yp - 2);
+  }
   vpCx.restore();
 }
 (function vpLoop() { try { drawVp(); } catch (e) {} requestAnimationFrame(vpLoop); })();
