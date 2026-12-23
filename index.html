@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<title>Crypto Terminal & Macro Calendar</title>
+<title>Deep Cycle Terminal</title>
 <style>
 :root{
   --bg:#0b0e11;--panel:#181a20;--border:#2b3139;--text:#eaecef;--muted:#848e9c;
@@ -30,7 +30,7 @@ body{
 .ai-head{position:sticky;top:0;z-index:5;background:var(--cl-bg);padding:10px 14px 6px}
 .ai-bottom{position:sticky;bottom:0;z-index:5;background:var(--cl-bg);padding:4px 14px 12px}
 .ai-topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:2px}
-.ai-topbar::before{content:'✦ Analis';font-weight:bold;color:var(--cl-accent-dark);font-size:.86rem}
+.ai-topbar::before{content:'Deep Cycle';font-weight:bold;color:var(--cl-accent-dark);font-size:.86rem}
 .ai-gear{background:transparent;border:1px solid var(--cl-border);color:var(--cl-muted);border-radius:8px;width:28px;height:28px;cursor:pointer;font-size:.9rem;line-height:1;display:flex;align-items:center;justify-content:center}
 .ai-gear:hover{color:var(--cl-text);border-color:var(--cl-accent)}
 .ai-cfg{display:none;flex-direction:column;gap:6px;background:var(--cl-panel);border:1px solid var(--cl-border);border-radius:10px;padding:10px;margin-bottom:8px;font-size:.74rem}
@@ -81,6 +81,93 @@ body{
 .ai-msg .msg-att{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
 .ai-msg .msg-att img{max-width:140px;max-height:120px;border-radius:8px;border:1px solid var(--cl-border)}
 .ai-msg .msg-att .fchip{font-size:.7rem;color:var(--cl-muted);border:1px solid var(--cl-border);border-radius:8px;padding:2px 8px}
+
+.ai-tb{display:flex;gap:6px}
+.ai-tools{position:relative}
+.mode-menu{display:none;position:absolute;left:0;bottom:30px;z-index:20;background:var(--cl-panel);border:1px solid var(--cl-border);border-radius:10px;padding:4px;min-width:220px;box-shadow:0 6px 20px rgba(0,0,0,.5)}
+.mode-menu.open{display:block}
+.mode-menu button{display:block;width:100%;text-align:left;background:none;border:0;color:var(--cl-text);font:inherit;font-size:.78rem;padding:7px 10px;border-radius:7px;cursor:pointer}
+.mode-menu button small{display:block;color:var(--cl-muted);font-size:.66rem}
+.mode-menu button:hover{background:var(--cl-border)}
+.mode-menu button.on{background:rgba(240,185,11,.14)}
+.mode-menu button.on b{color:var(--cl-accent-dark)}
+.cfg-src{font-size:.74rem;color:var(--cl-muted)}.cfg-src b{color:var(--cl-text)}
+.cfg-slot{display:flex;flex-direction:column;gap:6px;padding:8px 10px;border:1px solid var(--cl-border);border-left-width:3px;border-radius:8px}
+.cfg-slot.s1{border-left-color:var(--cl-accent)}.cfg-slot.s2{border-left-color:#4b5320}
+.cfg-slot .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--cl-muted)}
+.cfg-slot.s1 .dot{background:var(--cl-accent)}.cfg-slot.s2 .dot{background:#6b7f2a}
+.cfg-slot .mut{color:var(--cl-muted);font-weight:normal}
+.model-chips.m2 .model-chip:hover{border-color:#6b7f2a}
+.model-chips.m2 .model-chip.active{background:#4b5320;border-color:#6b7f2a;color:#eef3d2}
+.ai-avatar:not(.b){background:none!important;font-size:1.15rem}
+.ai-avatar:not(.b) span{filter:grayscale(1) sepia(1) saturate(7) brightness(1.15)}
+.ai-avatar.b{background:#4b5320;color:#eef3d2}
+.ai-msg .ai-bubble[data-who^="B"]::before{color:#8fa84a}
+.ai-bubble.md .cp-exec{display:none}
+.ai-tools .tool-chip{padding:3px 12px}
+.ai-bubble[data-who]::before{content:attr(data-who);display:block;font-size:.66rem;color:var(--cl-accent-dark);font-weight:bold;margin-bottom:4px;letter-spacing:.02em}
+.ai-hist{display:none;flex-direction:column;gap:4px;background:var(--cl-panel);border:1px solid var(--cl-border);border-radius:10px;padding:6px;margin-bottom:8px;max-height:220px;overflow-y:auto;font-size:.74rem}
+.ai-hist.open{display:flex}
+.ai-hist .hi{display:flex;align-items:center;gap:6px;padding:5px 8px;border-radius:8px;cursor:pointer;color:var(--cl-text)}
+.ai-hist .hi:hover,.ai-hist .hi.cur{background:var(--cl-border)}
+.ai-hist .hi span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ai-hist .hi small{color:var(--cl-muted)}
+.ai-hist .hi button{background:none;border:0;color:var(--cl-muted);cursor:pointer;font-size:.9rem}
+.ai-hist .hi button:hover{color:#f6465d}
+.ai-opt{border-top:1px dashed var(--cl-border);padding-top:6px;display:flex;flex-direction:column;gap:6px}
+.ai-opt summary{cursor:pointer;color:var(--cl-accent-dark);font-weight:bold}
+.ai-opt[open] summary{margin-bottom:6px}
+.ai-tools{display:flex;gap:6px;margin-top:8px}
+.tool-chip{background:var(--cl-panel);color:var(--cl-muted);border:1px solid var(--cl-border);border-radius:999px;padding:3px 11px;font:inherit;font-size:.7rem;cursor:pointer}
+.tool-chip.on{background:var(--cl-accent);color:#0b0e11;border-color:var(--cl-accent);font-weight:bold}
+.ai-toast{position:absolute;left:50%;bottom:92px;transform:translateX(-50%);background:var(--cl-panel);border:1px solid var(--cl-border);color:var(--cl-text);padding:5px 14px;border-radius:999px;font-size:.72rem;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9;max-width:90%;text-align:center}
+.ai-toast.show{opacity:1}.ai-toast.err{border-color:#f6465d;color:#f6465d}.ai-toast.ok{border-color:#0ecb81}
+.ai-bubble.md{white-space:normal;width:100%;min-width:0}
+.ai-bubble.md>:first-child{margin-top:0}
+.ai-bubble.md p{margin:0 0 8px}
+.ai-bubble.md ul,.ai-bubble.md ol{margin:2px 0 8px;padding-left:20px}
+.ai-bubble.md li{margin:2px 0}
+.ai-bubble.md h5{margin:10px 0 4px;font-size:.9rem;color:var(--cl-accent-dark)}
+.ai-bubble.md .codebox{margin:6px 0 8px;border:1px solid var(--cl-border);border-radius:10px;overflow:hidden;background:#111418}
+.ai-bubble.md .codehd{display:flex;align-items:center;justify-content:space-between;padding:5px 10px;background:#181c22;border-bottom:1px solid var(--cl-border)}
+.ai-bubble.md .codelang{font-size:.64rem;color:var(--cl-muted);text-transform:uppercase;letter-spacing:.5px}
+.ai-bubble.md .codehd-btns{display:flex;gap:6px}
+.ai-bubble.md .cp{font:inherit;font-size:.66rem;color:var(--cl-muted);padding:2px 9px;border-radius:999px;border:1px solid var(--cl-border);background:none;cursor:pointer}
+.ai-bubble.md .cp:hover{color:var(--cl-text);border-color:var(--cl-accent)}
+.ai-bubble.md .cp-exec{border-color:#8a5a00;color:#e0a63a}
+.ai-bubble.md .cp-acc{border-color:#1e6b3a;color:#5fd58a}
+.ai-bubble.md .codebox pre{margin:0;padding:10px;border:0;border-radius:0;background:none;overflow-x:auto;white-space:pre}
+.ai-bubble.md .codebox pre code{background:none;padding:0;white-space:pre;display:block;font-size:.74rem}
+.ai-bubble.md .tbl-wrap{overflow-x:auto;margin:6px 0 8px}
+.ai-bubble.md .tbl-wrap table{border-collapse:collapse;width:100%;font-size:.76rem}
+.ai-bubble.md .tbl-wrap th,.ai-bubble.md .tbl-wrap td{border:1px solid var(--cl-border);padding:5px 8px;text-align:left}
+.ai-bubble.md .tbl-wrap th{background:var(--cl-panel);font-weight:600}
+.ai-bubble.md .mermaid-wrap{margin:6px 0 8px;padding:10px;border:1px solid var(--cl-border);border-radius:10px;background:#111418;overflow-x:auto;text-align:center}
+.ai-bubble.md .mermaid-wrap .mermaid svg{max-width:100%}
+.ai-bubble.md .exec-wrap,.ai-bubble.md .pv-wrap{border-top:1px solid var(--cl-border)}
+.ai-bubble.md .exec-wrap.hidden,.ai-bubble.md .pv-wrap.hidden{display:none}
+.ai-bubble.md .exec-confirm{padding:10px;font-size:.74rem;color:var(--cl-muted);background:#231c0f;border-top:1px solid #4a3a12}
+.ai-bubble.md .exec-confirm-btns{display:flex;gap:8px;margin-top:8px}
+.ai-bubble.md .exec-out{padding:6px 10px;font-size:.72rem;font-family:ui-monospace,Menlo,Consolas,monospace}
+.ai-bubble.md .exec-ok{color:#5fd58a}.ai-bubble.md .exec-err{color:#ff8080}
+.ai-bubble.md .exec-pre{margin:0 10px 10px;padding:8px 10px;background:#0b0c0d;border:0;border-radius:8px;font-size:.7rem;white-space:pre-wrap;word-break:break-word;max-height:260px;overflow-y:auto}
+.ai-bubble.md .exec-stderr{color:#ff9a9a}
+.ai-bubble.md .pv-frame{display:block;width:100%;height:280px;border:0;background:#fff}
+.ai-bubble.md .tk-kw{color:#7aa7ff;font-weight:600}.ai-bubble.md .tk-str{color:#9ad17a}.ai-bubble.md .tk-num{color:#e0a85e}.ai-bubble.md .tk-cm{color:#6c7078;font-style:italic}
+.ai-bubble.md .tk-crucial{display:block;background:rgba(255,179,71,.14);border-left:3px solid #ffb347;margin:0 -10px;padding:0 10px 0 7px}
+.ai-bubble.md .callout{margin:0 0 8px;padding:8px 11px;border-radius:10px;border:1px solid var(--cl-border)}
+.ai-bubble.md .callout-warn{background:rgba(255,179,71,.1);border-color:rgba(255,179,71,.35);color:#ffd49e}
+.ai-bubble.md .callout-danger{background:rgba(255,99,99,.1);border-color:rgba(255,99,99,.35);color:#ffb3b3}
+.ai-bubble.md .callout-note{background:rgba(122,167,255,.1);border-color:rgba(122,167,255,.35);color:#bcd3ff}
+.ai-bubble.md .dls{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.ai-bubble.md .dl{display:inline-flex;align-items:center;gap:5px;padding:4px 11px;border-radius:999px;background:var(--cl-panel);border:1px solid var(--cl-border);color:var(--cl-text);font-size:.7rem;text-decoration:none}
+.ai-bubble.md .dl:hover{border-color:var(--cl-accent)}
+.ai-bubble.md .dldate{color:var(--cl-muted)}
+.ai-bubble.md .srcs{margin-top:8px;font-size:.68rem;color:var(--cl-muted)}
+.ai-bubble.md .srcs a{color:var(--cl-accent-dark);display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ai-acts{display:flex;gap:6px;margin-top:6px}
+.ai-acts button{background:none;border:1px solid var(--cl-border);color:var(--cl-muted);border-radius:999px;font:inherit;font-size:.66rem;padding:2px 10px;cursor:pointer}
+.ai-acts button:hover{color:var(--cl-text);border-color:var(--cl-accent)}
 @media (max-width:980px){.ai-input textarea{font-size:16px}}
 @media (max-width:980px){
   .layout{grid-template-columns:minmax(0,1fr)}
@@ -97,6 +184,10 @@ body{
 .status-badge{font-size:.72rem;color:var(--muted);white-space:nowrap}
 .live-dot{display:inline-block;width:7px;height:7px;background:var(--muted);border-radius:50%;margin-right:5px}
 .live-dot.on{background:var(--green);animation:pulse 1.5s infinite}
+.refresh-btn{padding:1px 6px;font-size:.68rem;line-height:1.2;margin-left:2px}
+.refresh-btn .ri{display:inline-block}
+.refresh-btn.spin .ri{animation:rspin .9s linear infinite}
+@keyframes rspin{to{transform:rotate(360deg)}}
 @keyframes pulse{0%{opacity:1}50%{opacity:.3}100%{opacity:1}}
 .tf-group{display:flex;gap:6px;flex-wrap:wrap}
 .tf-btn{background:var(--bg);color:var(--muted);border:1px solid var(--border);border-radius:4px;padding:4px 10px;font:inherit;font-size:.78rem;font-weight:bold;cursor:pointer}
@@ -185,6 +276,12 @@ select.asset-select{background:var(--bg);color:var(--text);border:1px solid var(
 .cal-row.medium{border-left-color:var(--gold)}
 .cal-row.low{border-left-color:var(--muted)}
 .cal-row.holiday{border-left-color:var(--green)}
+.cal-row.high{background:rgba(246,70,93,.09)}
+.cal-imp{flex:0 0 auto;display:flex;align-items:center;justify-content:center;gap:1px;min-width:62px;font-size:.95rem;line-height:1;letter-spacing:1px;white-space:nowrap}
+.cal-imp .on{color:var(--muted)}.cal-imp .off{color:#363d47}
+.cal-row.high .cal-imp .on{color:var(--red);text-shadow:0 0 6px rgba(246,70,93,.55)}
+.cal-row.medium .cal-imp .on{color:var(--gold)}
+.cal-imp.hol{font-size:.66rem;color:var(--green);letter-spacing:0}
 .cal-left{display:flex;align-items:center;gap:9px;flex:1;min-width:0}
 .cal-time{color:var(--muted);white-space:nowrap;font-size:.78rem}
 .cal-fiat{background:#2b3139;padding:2px 6px;border-radius:4px;font-weight:bold;white-space:nowrap;font-size:.78rem}
@@ -289,7 +386,7 @@ select.asset-select{background:var(--bg);color:var(--text);border:1px solid var(
     <div class="chart-toolbar">
       <div class="chart-title-wrap">
         <span class="chart-title" id="chartTitle">BTC/USDT · 15m</span>
-        <span class="status-badge"><span class="live-dot" id="liveDot"></span><span id="wsStatus">Menyambung...</span></span>
+        <span class="status-badge" id="liveInd"><span class="live-dot" id="liveDot"></span><span id="wsStatus">Menyambung...</span></span>
       </div>
       <div class="tf-group" id="tfButtons"></div>
     </div>
@@ -318,6 +415,7 @@ select.asset-select{background:var(--bg);color:var(--text);border:1px solid var(
       <div class="asset-title-group">
         <span>⟩</span>
         <select id="assetSelect" class="asset-select"><option>Memuat top 50 asset...</option></select>
+        <button class="tf-btn refresh-btn" id="refreshBtn" title="Refresh data tanpa memuat ulang halaman (data CEX / DEX / Native L1 yang sudah terkumpul tetap aman)" aria-label="Refresh data"><span class="ri">📍</span></button>
       </div>
       <span id="supplyTimer" class="status-badge">Supply: memuat...</span>
     </div>
@@ -372,7 +470,7 @@ select.asset-select{background:var(--bg);color:var(--text);border:1px solid var(
       <span class="tf-group" id="flowTabs">
         <button class="tf-btn active" data-tab="cex">CEX</button>
         <button class="tf-btn" data-tab="dex">DEX</button>
-        <button class="tf-btn" data-tab="other" title="Native L1 & Mempool Flow (BTC, BCH, LTC, DOGE, DASH, ZEC, ETH, ETC, BNB, SOL, GRAM, POL, AVAX)">Native L1</button>
+        <button class="tf-btn" data-tab="other" title="Native L1 & Mempool Flow (BTC, BCH, LTC, DOGE, DASH, ZEC, ETH, TRX, BNB, SOL, GRAM, POL, AVAX)">Native L1</button>
       </span>
     </div>
 
@@ -439,6 +537,13 @@ select.asset-select{background:var(--bg);color:var(--text);border:1px solid var(
           <option value="arbitrum">Arbitrum</option>
           <option value="bsc">BNB Chain</option>
           <option value="solana">Solana</option>
+          <option value="sui">Sui</option>
+          <option value="tron">Tron</option>
+        </select>
+        <select id="dexCoin" class="asset-select" style="max-width:150px">
+          <option value="ALL">Semua Koin</option>
+          <option value="BTC">BTC</option><option value="ETH">ETH</option><option value="BNB">BNB</option><option value="SOL">SOL</option>
+          <option value="TRX">TRX</option><option value="XRP">XRP</option><option value="ZEC">ZEC</option><option value="SUI">SUI</option>
         </select>
         <select id="dexAsset" class="asset-select" style="max-width:180px">
           <option value="ALL">Semua Wrapped BTC</option>
@@ -486,7 +591,7 @@ select.asset-select{background:var(--bg);color:var(--text);border:1px solid var(
           </optgroup>
           <optgroup label="Smart Contract L1">
             <option value="ETH">Ethereum (ETH)</option>
-            <option value="ETC">Ethereum Classic (ETC)</option>
+            <option value="TRX">Tron (TRX)</option>
             <option value="BNB">BNB Chain (BNB)</option>
             <option value="SOL">Solana (SOL)</option>
             <option value="GRAM">Gram (GRAM)</option>
@@ -499,6 +604,9 @@ select.asset-select{background:var(--bg);color:var(--text);border:1px solid var(
           <option value="CEX_INFLOW">CEX Inflow (Masuk Bursa)</option>
           <option value="CEX_OUTFLOW">CEX Outflow (Keluar Bursa)</option>
           <option value="WHALE_TRANSFER">Whale / On-chain Transfer</option>
+          <option value="MM_INFLOW">MM → CEX (setor)</option>
+          <option value="MM_OUTFLOW">CEX → MM (tarik)</option>
+          <option value="MM_TRANSFER">MM Transfer lain</option>
         </select>
         <select id="l1Min" class="asset-select" style="max-width:170px">
           <option value="500">Min $500+</option>
@@ -510,6 +618,7 @@ select.asset-select{background:var(--bg);color:var(--text);border:1px solid var(
         <input type="text" id="l1Search" placeholder="Cari koin/alamat/label/hash..." style="flex:1;min-width:140px;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:6px 10px;font:inherit;font-size:.82rem" />
         <button class="tf-btn" id="l1PauseBtn">Pause</button>
         <button class="tf-btn" id="l1ClearBtn">Bersihkan log</button>
+        <button class="tf-btn" id="l1AddBtn" title="Tambah alamat wallet (MM / whale / bursa) ke pelacakan">＋ Watchlist</button>
         <button class="tf-btn" id="l1CsvBtn">Export CSV</button>
       </div>
       <div class="table-wrap scrolltbl" style="overflow:auto;border:1px solid var(--border);border-radius:6px">
@@ -529,7 +638,7 @@ select.asset-select{background:var(--bg);color:var(--text);border:1px solid var(
         </table>
       </div>
       <button class="tf-btn" id="l1NoteBtn" style="margin-top:10px">ⓘ Catatan ▸</button>
-      <div class="ex-note" id="l1Note">Beda cakupan dari tab DEX: ini memantau transfer NATIVE COIN langsung di layer-1 masing-masing jaringan (bukan token wrapped/ERC-20), dicocokkan ke daftar alamat hot wallet bursa yang diketahui (contoh kecil, tidak lengkap/bisa berubah sewaktu-waktu) untuk menandai CEX Inflow/Outflow; transfer besar yang tidak cocok alamat manapun ditandai Whale/On-chain Transfer. Sumber per jaringan: BTC via mempool.space (alamat diketahui); BCH/LTC/DOGE/DASH/ZEC via Blockchair (hanya transaksi bernilai besar di seluruh jaringan dipantau — TIDAK ada daftar alamat bursa untuk 5 koin ini, jadi tidak bisa ditandai CEX in/out, hanya Whale Transfer, dan kolom Dari/Ke tidak selalu terisi); ETH/ETC/BNB/POL/AVAX via RPC publik (pemindaian setiap block terbaru, hanya transfer native coin, bukan token ERC-20); SOL & GRAM via RPC/API publik masing-masing (hanya untuk alamat bursa yang diketahui). Harga USD dari Binance (update ~30 detik), kalau pair tidak ada di Binance dipakai harga acuan statis. Semua endpoint publik tanpa API key, jadi ada batas rate limit — status tiap jaringan terlihat di pill di atas; "Error" berarti sumber data jaringan itu sedang bermasalah/limit.</div>
+      <div class="ex-note" id="l1Note">Beda cakupan dari tab DEX: ini memantau transfer NATIVE COIN langsung di layer-1 masing-masing jaringan (bukan token wrapped/ERC-20), dicocokkan ke daftar alamat hot wallet bursa yang diketahui (contoh kecil, tidak lengkap/bisa berubah sewaktu-waktu) untuk menandai CEX Inflow/Outflow; transfer besar yang tidak cocok alamat manapun ditandai Whale/On-chain Transfer. Sumber per jaringan: BTC via mempool.space (alamat diketahui); BCH/LTC/DOGE/DASH/ZEC via Blockchair (hanya transaksi bernilai besar di seluruh jaringan dipantau — TIDAK ada daftar alamat bursa untuk 5 koin ini, jadi tidak bisa ditandai CEX in/out, hanya Whale Transfer, dan kolom Dari/Ke tidak selalu terisi); ETH/BNB/POL/AVAX via RPC publik; TRX via TronGrid (alamat hot wallet Binance, belum terverifikasi) (pemindaian setiap block terbaru, hanya transfer native coin, bukan token ERC-20); SOL & GRAM via RPC/API publik masing-masing (hanya untuk alamat bursa yang diketahui). Harga USD dari Binance (update ~30 detik), kalau pair tidak ada di Binance dipakai harga acuan statis. Semua endpoint publik tanpa API key, jadi ada batas rate limit — status tiap jaringan terlihat di pill di atas; "Error" berarti sumber data jaringan itu sedang bermasalah/limit.</div>
     </div>
   </div>
 
@@ -558,26 +667,39 @@ select.asset-select{background:var(--bg);color:var(--text);border:1px solid var(
     <div class="card ai-card">
       <div class="ai-head">
       <div class="ai-topbar">
-        <button class="ai-gear" id="aiCfgBtn" title="Pengaturan" aria-label="Pengaturan">⚙</button>
+        <div class="ai-tb"><button class="ai-gear" id="aiNew" title="Chat baru" aria-label="Chat baru">＋</button><button class="ai-gear" id="aiHistBtn" title="Riwayat chat" aria-label="Riwayat chat">🕘</button><button class="ai-gear" id="aiCfgBtn" title="Pengaturan" aria-label="Pengaturan">⚙</button></div>
       </div>
       <div class="ai-cfg" id="aiCfg">
-        <label>Sumber AI</label>
-        <select id="aiProv" class="asset-select"></select>
-        <div id="aiBaseWrap" style="display:none;flex-direction:column;gap:6px">
-          <label>Base URL (OpenAI-compatible, akhiran /v1)</label>
-          <input type="text" id="aiBase" placeholder="https://host.contoh.com/v1" autocomplete="off" />
+        <div class="cfg-src">Sumber: <b>MixRoute AI</b> <a class="src-link" id="aiKeyLink" href="https://console.mixroute.ai/" target="_blank" rel="noopener">dapatkan key ↗</a></div>
+        <div style="display:none"><select id="aiProv"></select><select id="aiProv2"></select><div id="aiBaseWrap"></div><input type="text" id="aiBase"><div id="aiBaseWrap2"></div><input type="text" id="aiBase2"></div>
+        <div class="cfg-slot s1">
+          <label><i class="dot"></i>API key 1</label>
+          <input type="password" id="aiKey" placeholder="sk-..." autocomplete="off" />
+          <label><i class="dot"></i>Model 1</label>
+          <div class="model-chips" id="modelChips"></div>
+          <input type="text" id="aiModel" list="aiModelList" placeholder="atau ketik nama model lain" autocomplete="off" />
+          <datalist id="aiModelList"></datalist>
         </div>
-        <label>API key <a class="src-link" id="aiKeyLink" href="#" target="_blank" rel="noopener">dapatkan key ↗</a></label>
-        <input type="password" id="aiKey" placeholder="sk-..." autocomplete="off" />
-        <label>Model (pilih yang gratis)</label>
-        <div class="model-chips" id="modelChips"></div>
-        <input type="text" id="aiModel" list="aiModelList" placeholder="atau ketik nama model lain" autocomplete="off" />
-        <datalist id="aiModelList"></datalist>
-        <label><input type="checkbox" id="aiCtx" checked /> Sertakan data terminal (chart, indikator, netflow, exchange, kalender, berita)</label>
-        <div class="ai-row"><button class="tf-btn" id="aiSaveBtn">Simpan</button><button class="tf-btn" id="aiModelsBtn">Muat daftar model gratis</button><button class="tf-btn" id="aiClear" title="Bersihkan chat">Bersihkan chat</button></div>
+        <div class="cfg-slot s2">
+          <label><i class="dot"></i>API key 2 <span class="mut">(kosong = pakai key 1)</span></label>
+          <input type="password" id="aiKey2" placeholder="sk-..." autocomplete="off" />
+          <label><i class="dot"></i>Model 2 <span class="mut">(untuk mode Paralel / Seri)</span></label>
+          <div class="model-chips m2" id="modelChips2"></div>
+          <input type="text" id="aiModel2" list="aiModelList2" placeholder="mis. gpt-5-nano" autocomplete="off" />
+          <datalist id="aiModelList2"></datalist>
+        </div>
+        <div class="cfg-slot">
+          <label>🔎 Web search (Google Custom Search, opsional)</label>
+          <input type="password" id="aiSk" placeholder="Search API key" autocomplete="off" />
+          <input type="text" id="aiScx" placeholder="Search Engine ID (cx)" autocomplete="off" />
+        </div>
+        <label><input type="checkbox" id="aiWeb" /> 🔎 Pakai web search saat menjawab</label>
+        <label><input type="checkbox" id="aiCtx" checked /> Sertakan data terminal</label>
+        <div class="ai-row"><button class="tf-btn" id="aiSaveBtn">Simpan</button><button class="tf-btn" id="aiModelsBtn">Muat model gratis</button><button class="tf-btn" id="aiClear" title="Hapus semua API key dari browser ini">Hapus API key</button></div>
         <div id="aiCfgMsg"></div>
-        <div class="ai-note">Key hanya disimpan di localStorage browser ini, tidak ada di kode. Jangan hosting halaman ini publik dengan key tersimpan; pakai key khusus dengan batas saldo. Model berbayar akan memotong saldo/kuota.</div>
+        <div class="ai-note">Key cuma di browser ini. Jangan hosting publik. Model berbayar potong saldo.</div>
       </div>
+      <div class="ai-hist" id="aiHist"></div>
       <div class="ai-quick" id="aiQuick">
         <button class="tf-btn" data-q="Analisa kondisi pasar sekarang berdasarkan semua data terminal (tren, momentum, netflow, tekanan buy/sell antar exchange, kalender, berita). Beri bias dan level penting.">Analisa sekarang</button>
         <button class="tf-btn" data-q="Buatkan strategi trading long dan short lengkap: area entry, stop loss, take profit 1-3, risk/reward, ukuran posisi, dan kondisi invalidasi.">Strategi</button>
@@ -587,6 +709,7 @@ select.asset-select{background:var(--bg);color:var(--text);border:1px solid var(
       </div>
       <div class="ai-log" id="aiLog"></div>
       <div class="ai-bottom">
+      <div class="ai-tools"><button type="button" class="tool-chip" id="aiModeBtn" title="Mode AI">⇣ Seri ▾</button><div class="mode-menu" id="aiModeMenu"></div></div>
       <div class="ai-att" id="aiAtt"></div>
       <div class="ai-input">
         <input type="file" id="aiFile" multiple accept="image/*,.txt,.csv,.json,.md,.log,.tsv,text/*" style="display:none" />
@@ -594,7 +717,8 @@ select.asset-select{background:var(--bg);color:var(--text);border:1px solid var(
         <textarea id="aiIn" rows="2" placeholder="Tanya analis... (Enter kirim, Shift+Enter baris baru)"></textarea>
         <button id="aiSend" aria-label="Kirim" title="Kirim">↑</button>
       </div>
-      <div class="ai-foot">Analisis edukasi berbasis data terminal, bukan nasihat keuangan. Selalu verifikasi sebelum trading.</div>
+      <div class="ai-toast" id="aiToast"></div>
+      <div class="ai-foot">Bukan saran keuangan. Cek sendiri.</div>
       </div>
     </div>
   </aside>
@@ -615,6 +739,19 @@ select.asset-select{background:var(--bg);color:var(--text);border:1px solid var(
 
 <script src="https://cdn.jsdelivr.net/npm/lightweight-charts@5.0.0/dist/lightweight-charts.standalone.production.js"></script>
 <script>
+
+
+(function () {
+  const nativeSI = window.setInterval.bind(window), nativeCI = window.clearInterval.bind(window);
+  let w; try { w = new Worker(URL.createObjectURL(new Blob(['setInterval(function(){postMessage(1)},500)'], { type:'text/javascript' }))); } catch (e) { return; }
+  const tasks = new Map(); let seq = 1e6;
+  w.onmessage = () => { const now = Date.now(); tasks.forEach(t => { if (now >= t.next) { t.next = now + t.ms; try { t.fn(); } catch (e) { console.error(e); } } }); };
+  window.setInterval = (fn, ms, ...a) => {
+    if (typeof fn !== 'function' || !(ms >= 500)) return nativeSI(fn, ms, ...a);
+    const id = ++seq; tasks.set(id, { fn:() => fn(...a), ms, next:Date.now() + ms }); return id;
+  };
+  window.clearInterval = id => { if (tasks.has(id)) tasks.delete(id); else nativeCI(id); };
+})();
 
 
 const $ = id => document.getElementById(id);
@@ -674,10 +811,10 @@ function wibFmt(t, type) {
   if (typeof t !== 'number') return '';
   const o = wibParts(t), hm = o.hour + ':' + o.minute;
   if (type === 'full') return o.day + '/' + o.month + '/' + o.year + ' ' + hm + ' WIB';
-  if (type === 0) return o.year;                                  // Year
-  if (type === 1) return o.month + '/' + o.year;                  // Month
-  if (type === 2) return o.day;                                   // DayOfMonth
-  return hm;                                                      // Time / TimeWithSeconds
+  if (type === 0) return o.year;                                  
+  if (type === 1) return o.month + '/' + o.year;                  
+  if (type === 2) return o.day;                                   
+  return hm;                                                      
 }
 const chart = LightweightCharts.createChart($('chartBox'), {
   autoSize: true,
@@ -800,6 +937,7 @@ chart.subscribeCrosshairMove(p => {
 function setStatus(text, live) {
   $('wsStatus').textContent = text;
   $('liveDot').classList.toggle('on', !!live);
+  $('liveInd').style.display = '';
 }
 
 async function loadHistory(symbol, interval) {
@@ -836,6 +974,7 @@ function connectKlineWs(symbol, interval) {
   klineWs.onclose = () => setStatus('Terputus', false);
   klineWs.onerror = () => setStatus('Error WS', false);
   klineWs.onmessage = ev => {
+    lastKlineMsg = Date.now();
     const k = JSON.parse(ev.data).k;
     
     const c = { time:Math.floor(k.t/1000), open:+k.o, high:+k.h, low:+k.l, close:+k.c, volume:+k.v, buy:+k.V };
@@ -853,7 +992,9 @@ function connectKlineWs(symbol, interval) {
 function connectTickerWs(symbol) {
   if (tickerWs) { tickerWs.onclose = null; tickerWs.close(); }
   tickerWs = new WebSocket(`${BINANCE_WS}/${symbol.toLowerCase()}usdt@ticker`);
+  lastTickMsg = Date.now();
   tickerWs.onmessage = ev => {
+    lastTickMsg = Date.now();
     const d = JSON.parse(ev.data);
     livePrice = +d.c;
     updatePriceVal();
@@ -940,7 +1081,7 @@ function drawDom() {
 (function domLoop() { drawDom(); requestAnimationFrame(domLoop); })();
 
 
-// ===== Volume Profile (VPVR) dari candle Binance: REST untuk riwayat, WebSocket kline untuk update live =====
+
 let vpOn = true, vpKey = '', vp = null;
 const vpCanvas = document.createElement('canvas'); vpCanvas.id = 'vpOv'; $('chartBox').appendChild(vpCanvas);
 const vpCx = vpCanvas.getContext('2d');
@@ -1157,26 +1298,70 @@ function fetchWithTimeout(url, ms, opts) {
     fetch(url, opts).then(r => { clearTimeout(t); resolve(r); }, e => { clearTimeout(t); reject(e); });
   });
 }
+function starsHtml(impact) {
+  if (impact === 'holiday') return '<div class="cal-imp hol" title="Libur">LIBUR</div>';
+  const n = impact === 'high' ? 3 : impact === 'medium' ? 2 : 1;
+  const lbl = { 3:'Dampak tinggi (krusial)', 2:'Dampak sedang', 1:'Dampak rendah' }[n];
+  let h = '';
+  for (let i = 1; i <= 3; i++) h += i <= n ? '<span class="on">★</span>' : '<span class="off">★</span>';
+  return '<div class="cal-imp" title="' + lbl + '" aria-label="' + lbl + '">' + h + '</div>';
+}
+const CAL_FILES = { thisweek:'ff_calendar_thisweek.json', nextweek:'ff_calendar_nextweek.json' };
+let calRetry = 0, calTimer = null, calLastOk = 0;
+function calStrategies(file) {
+  const hosts = ['https://nfs.faireconomy.media/', 'https://cdn-nfs.faireconomy.media/'];
+  const out = hosts.map(h => ({ url:h + file, kind:'raw' }));
+  const base = hosts[0] + file, e = encodeURIComponent(base);
+  out.push({ url:'https://api.allorigins.win/raw?url=' + e, kind:'raw' });
+  out.push({ url:'https://api.allorigins.win/get?url=' + e, kind:'wrap' });
+  out.push({ url:'https://corsproxy.io/?url=' + e, kind:'raw' });
+  out.push({ url:'https://api.codetabs.com/v1/proxy?quest=' + e, kind:'raw' });
+  out.push({ url:'https://thingproxy.freeboard.io/fetch/' + base, kind:'raw' });
+  return out;
+}
+async function calFetch(file) {
+  let err = '';
+  for (const st of calStrategies(file)) {
+    try {
+      const r = await fetchWithTimeout(st.url, 8000);
+      if (!r.ok) { err = 'HTTP ' + r.status; continue; }
+      let text = await r.text();
+      if (/^\s*</.test(text)) { err = 'respons HTML (diblokir / rate-limit)'; continue; }
+      if (st.kind === 'wrap') text = (JSON.parse(text).contents) || '';
+      if (/^\s*</.test(text)) { err = 'respons HTML (diblokir / rate-limit)'; continue; }
+      const d = JSON.parse(text);
+      if (Array.isArray(d) && d.length) return { data:d, via:new URL(st.url).host };
+      err = 'format tidak dikenali';
+    } catch (e) { err = e.message || 'gagal'; }
+  }
+  return { data:null, err };
+}
 async function loadCalendar() {
   const box = $('calendarContainer');
-  let data = null, lastErr = '';
-  for (const url of CALENDAR_SOURCES) {
+  const res = await calFetch(CAL_FILES.thisweek);
+  let data = res.data, via = res.via || '', cached = false, lastErr = res.err || '';
+  if (data) {
+    const dow = new Date().getUTCDay();
+    if (dow === 5 || dow === 6 || dow === 0) { const nx = await calFetch(CAL_FILES.nextweek); if (nx.data) data = data.concat(nx.data); }
+    try { localStorage.setItem('calCache', JSON.stringify({ t:Date.now(), data })); } catch (e) {}
+  } else {
     try {
-      const r = await fetchWithTimeout(url, 8000);
-      if (!r.ok) { lastErr = 'HTTP ' + r.status; continue; }
-      const text = await r.text();
-      try { data = JSON.parse(text); } catch (pe) { lastErr = 'respons bukan JSON valid'; continue; }
-      if (Array.isArray(data)) break; else { data = null; lastErr = 'format tidak dikenali'; }
-    } catch (e) { lastErr = e.name === 'AbortError' ? 'timeout' : (e.message || 'gagal'); }
+      const c = JSON.parse(localStorage.getItem('calCache') || 'null');
+      if (c && Array.isArray(c.data) && Date.now() - c.t < 7 * 864e5) {
+        data = c.data; cached = true;
+        via = 'cache ' + new Date(c.t).toLocaleString('id-ID', { timeZone:'Asia/Jakarta', day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit' }) + ' WIB';
+      }
+    } catch (e) {}
   }
+  clearTimeout(calTimer);
+  if (data && !cached) { calRetry = 0; calLastOk = Date.now(); calTimer = setTimeout(loadCalendar, 15 * 60 * 1000); }
+  else { calRetry++; calTimer = setTimeout(loadCalendar, Math.min(60000 * calRetry, 300000)); }
   if (!Array.isArray(data)) {
-    box.innerHTML = `<div class="cal-empty">Gagal memuat kalender ekonomi (${lastErr}).<br>
-      Feed Forex Factory (nfs.faireconomy.media) tidak mengirim izin CORS untuk browser, jadi semua proxy publik
-      yang dicoba juga gagal/down saat ini. Coba lagi beberapa saat lagi, atau jalankan halaman ini lewat proxy
-      CORS sendiri kalau butuh keandalan lebih tinggi.<br><br>
+    box.innerHTML = `<div class="cal-empty">Gagal memuat kalender ekonomi (${lastErr}). Mencoba lagi otomatis dalam ${Math.min(calRetry, 5)} menit.<br>
+      Feed Forex Factory tidak mengizinkan akses langsung dari browser (CORS) dan membatasi request, jadi dicoba lewat beberapa host + proxy bergantian.<br><br>
       Buka langsung sumbernya:<br>
       👉 <a class="src-link" href="https://id.investing.com/economic-calendar" target="_blank" rel="noopener">Investing.com · Kalender Ekonomi</a><br>
-      👉 <a class="src-link" href="https://intel.arkhamintelligence.com/" target="_blank" rel="noopener">Arkham Intelligence</a><br>
+      👉 <a class="src-link" href="https://www.forexfactory.com/calendar" target="_blank" rel="noopener">Forex Factory · Calendar</a><br>
       👉 <a class="src-link" href="https://www.coinglass.com/spot-inflow-outflow" target="_blank" rel="noopener">Coinglass Netflow Spot</a></div>`;
     return;
   }
@@ -1191,7 +1376,8 @@ async function loadCalendar() {
     box.innerHTML = '<div class="cal-empty">Tidak ada jadwal dalam 2 hari ke depan.</div>';
     return;
   }
-  box.innerHTML = rows.map(ev => {
+  const calStatus = `<div class="cal-empty" style="padding:0 0 2px;font-size:.7rem">${cached ? '⚠ Memakai data tersimpan' : '✓ Live'} · ${via} · cek ${new Date().toLocaleTimeString('id-ID', { timeZone:'Asia/Jakarta', hour:'2-digit', minute:'2-digit' })} WIB</div>`;
+  box.innerHTML = calStatus + rows.map(ev => {
     const impact = (ev.impact || 'low').toLowerCase();
     const wib = new Date(ev.ts).toLocaleString('id-ID', { timeZone: 'Asia/Jakarta', day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit' });
     const fiat = FIAT_FLAGS[ev.country] || ('🌐 ' + (ev.country || '-'));
@@ -1202,6 +1388,7 @@ async function loadCalendar() {
         <span class="cal-fiat">${fiat}</span>
         <span class="cal-news">${(ev.title || '-').replace(/</g,'&lt;')}</span>
       </div>
+      ${starsHtml(impact)}
       <div class="cal-right">
         <span class="cal-metric"><span>Act</span>${act}</span>
         <span class="cal-metric"><span>Frcs</span>${frc}</span>
@@ -1361,11 +1548,14 @@ function flowCalc(h) {
   const aligned = act.reduce((x, r) => x + Math.max(0, r.pct), 0);
   const counter = act.reduce((x, r) => x + Math.min(0, r.pct), 0);
   const cexNet = act.reduce((x, r) => x + r.net, 0);
-  const dn = dexNetWin(h), ln = l1NetWin(h);
+  const dn = dexNetWin(h), ln = l1NetWin(h), wn = whaleNetWin(h), mn = mmNetWin(h), lp = lpNetWin(h);
   const src = [
     { k:'cex', nm:'CEX', op:1, net:act.length ? cexNet : null, contrib:aligned, why:act.length ? act.length + '/' + (EXN.length) + ' exchange' : 'menunggu data' },
     { k:'dex', nm:'DEX', op:.68, net:dn.v, contrib:dn.v == null ? 0 : Math.max(0, dn.v / dmc), why:dn.why },
-    { k:'l1', nm:'Native L1', op:.42, net:ln.v, contrib:ln.v == null ? 0 : Math.max(0, ln.v / dmc), why:ln.why }
+    { k:'l1', nm:'Native L1', op:.42, net:ln.v, contrib:ln.v == null ? 0 : Math.max(0, ln.v / dmc), why:ln.why },
+    { k:'wh', nm:'Whale Binance', op:.55, net:wn.v, contrib:wn.v == null ? 0 : Math.max(0, wn.v / dmc), why:wn.why },
+    { k:'mm', nm:'MM Wallet', op:.34, net:mn.v, contrib:mn.v == null ? 0 : Math.max(0, mn.v / dmc), why:mn.why },
+    { k:'lp', nm:'Pool LP', op:.26, net:lp.v, contrib:lp.v == null ? 0 : Math.max(0, lp.v / dmc), why:lp.why }
   ];
   src.forEach(x => { x.pct = x.net == null ? null : (x.k === 'cex' ? (aligned + counter) : x.net / dmc); });
   const total = src.reduce((x, r) => x + r.contrib, 0);
@@ -1375,11 +1565,21 @@ function flowCalc(h) {
 }
 
 function dexNetWin(h) {
-  if (sym !== 'BTC') return { v:null, why:'hanya BTC (wrapped)' };
+  if (DEX_COINS.indexOf(sym) < 0) return { v:null, why:'koin belum ada di daftar DEX' };
   if (!dexLoaded || !dexPoolsAll.length) return { v:null, why:'memuat pool...' };
+  const pools = dexPoolsAll.filter(p => p.coin === sym);
+  if (!pools.length) return { v:null, why:'tidak ada pool wrapped ' + sym };
   const m = { 1:['h1', 1], 4:['h6', 4/6], 6:['h6', 1], 12:['h24', .5], 24:['h24', 1] }[h];
-  let v = 0; dexPoolsAll.forEach(p => { v += dexRowStats(p, m[0]).estNetUsd; });
-  return { v:v * m[1], why:dexPoolsAll.length + ' pool' + (m[1] !== 1 ? ' · skala' : '') };
+  let v = 0; pools.forEach(p => { v += dexRowStats(p, m[0]).estNetUsd; });
+  return { v:v * m[1], why:pools.length + ' pool' + (m[1] !== 1 ? ' · skala' : '') };
+}
+function lpNetWin(h) {
+  if (DEX_COINS.indexOf(sym) < 0) return { v:null, why:'koin belum ada di daftar DEX' };
+  if (!dexLoaded) return { v:null, why:'memuat pool...' };
+  let v = 0, n = 0, part = false;
+  dexPoolsAll.forEach(p => { if (p.coin !== sym) return; const d = dexLiqDelta(p, h); if (d) { v += d.v; n++; if (d.partial) part = true; } });
+  if (!n) return { v:null, why:'menunggu snapshot ke-2 (±3 mnt)' };
+  return { v, why:n + ' pool · Δ likuiditas' + (part ? ' · sejak halaman dibuka' : '') };
 }
 
 function l1NetWin(h) {
@@ -1387,8 +1587,24 @@ function l1NetWin(h) {
   if (!(coin in l1NetStatus)) return { v:null, why:'coin di luar 13 L1' };
   if (!l1Loaded) return { v:null, why:'memuat...' };
   const cut = Date.now() - h * 3600000; let v = 0, n = 0;
-  l1Feed.forEach(x => { if (x.coin === coin && x.time >= cut) { if (x.flow === 'CEX_OUTFLOW') { v += x.usd; n++; } else if (x.flow === 'CEX_INFLOW') { v -= x.usd; n++; } } });
+  l1Feed.forEach(x => { if (x.coin === coin && x.time >= cut && !x.whale) { if (x.flow === 'CEX_OUTFLOW') { v += x.usd; n++; } else if (x.flow === 'CEX_INFLOW') { v -= x.usd; n++; } } });
   return { v, why:n + ' transfer CEX' };
+}
+function whaleNetWin(h) {
+  const coin = sym === 'TON' ? 'GRAM' : sym;
+  if (!(coin in l1NetStatus)) return { v:null, why:'coin di luar 13 L1' };
+  if (!l1Loaded) return { v:null, why:'memuat...' };
+  const cut = Date.now() - h * 3600000; let v = 0, n = 0;
+  l1Feed.forEach(x => { if (x.coin === coin && x.time >= cut && x.whale) { if (x.flow === 'CEX_OUTFLOW') { v += x.usd; n++; } else if (x.flow === 'CEX_INFLOW') { v -= x.usd; n++; } } });
+  return { v, why:n + ' transfer ≥$' + (L1_WHALE_USD / 1000) + 'K wallet Binance' };
+}
+function mmNetWin(h) {
+  const coin = sym === 'TON' ? 'GRAM' : sym;
+  if (!(coin in l1NetStatus)) return { v:null, why:'coin di luar 13 L1' };
+  if (!l1Loaded) return { v:null, why:'memuat...' };
+  const cut = Date.now() - h * 3600000; let v = 0, n = 0;
+  l1Feed.forEach(x => { if (x.coin === coin && x.time >= cut) { if (x.flow === 'MM_OUTFLOW') { v += x.usd; n++; } else if (x.flow === 'MM_INFLOW') { v -= x.usd; n++; } } });
+  return { v, why:n + ' transfer MM ↔ CEX' };
 }
 function pressBar(F) {   
   const den = Math.max(1, F.aligned), tr = Math.min(1, F.aligned) * 100;
@@ -1450,7 +1666,7 @@ function renderFlow() {
   $('gf-leg').innerHTML = leg;
   const w = [];
   if (F.over) w.push('⚠ Net flow searah CEX+DEX+L1 melebihi Δ market cap (' + fPct(F.aligned) + '); bar dinormalisasi ke 100%.');
-  if (F.src[1].net == null || F.src[2].net == null) w.push('ℹ DEX hanya terisi saat aset = BTC (pool Wrapped BTC); Native L1 hanya untuk 13 coin L1 dan hanya transfer CEX yang tertangkap sejak halaman dibuka.');
+  if (F.src.some(x => x.net == null)) w.push('ℹ DEX/Pool LP untuk BTC, ETH, BNB, SOL, TRX, XRP, ZEC, SUI (token wrapped). Native L1, Whale Binance, dan MM hanya 13 coin L1 dan hanya transfer yang tertangkap sejak halaman dibuka.');
   const nc = F.rows.filter(r => r.active && r.pct < 0).length;
   if (nc) w.push('↔ ' + nc + ' exchange net-nya berlawanan arah dengan market cap (tidak dihitung sebagai bagian terlacak).');
   $('gf-warn').textContent = w.join(' ');
@@ -1516,12 +1732,14 @@ function updateBybitVol() {
   const cov = mins >= exWin * 60 ? 'jendela penuh' : `terkumpul ${mins >= 60 ? (mins/60).toFixed(1) + ' jam' : mins + ' mnt'} dari ${exWin}h`;
   $('byStatus').textContent = 'Live · ' + cov;
 }
-async function startBybit(s) {
-  bySym = s; byStart = Date.now(); byBuckets = new Map(); byIds = new Set();
+async function startBybit(s, keep) {
+  const same = !!keep && bySym === s && byBuckets.size > 0;   
+  bySym = s;
+  if (!same) { byStart = Date.now(); byBuckets = new Map(); byIds = new Set(); }
   clearTimeout(byRetry);
   if (byWs) { byWs.onclose = null; byWs.close(); }
   clearInterval(byPing);
-  renderEx('by', null);
+  if (!same) renderEx('by', null);
   $('byStatus').textContent = 'Menyambung...';
   
   try {
@@ -1547,7 +1765,7 @@ async function startBybit(s) {
     if (m.success === false) { $('byStatus').textContent = 'Pair tidak ada di Bybit spot'; return; }
     if (m.topic && m.data) { m.data.forEach(t => byAdd(+t.T, t.S, +t.v, +t.p, t.i)); updateBybitVol(); }
   };
-  ws.onclose = () => { clearInterval(byPing); $('byStatus').textContent = 'Terputus, menyambung ulang...'; if (s === bySym) byRetry = setTimeout(() => startBybit(s), 3000); };
+  ws.onclose = () => { clearInterval(byPing); $('byStatus').textContent = 'Terputus, menyambung ulang...'; if (s === bySym) byRetry = setTimeout(() => startBybit(s, true), 3000); };
   ws.onerror = () => { try { ws.close(); } catch (e) {} };
   updateBybitVol();
 }
@@ -1557,6 +1775,7 @@ function switchExchangeVol() {
   loadBinanceVol();
   startBybit(sym);
   LIVE.forEach(x => x.begin(sym));
+  fhRestoreSymbol(sym);   
 }
 
 const LIVE = [];
@@ -1600,11 +1819,13 @@ function makeLiveEx(cfg) {
       stat('Live · ' + (mins >= exWin * 60 ? 'jendela penuh' : `terkumpul ${mins >= 60 ? (mins/60).toFixed(1) + ' jam' : mins + ' mnt'} dari ${exWin}h`));
     }
   };
-  st.begin = async s => {
-    st.sym = s; st.bad = false; st.startTs = Date.now(); st.buckets = new Map(); st.ids = new Set();
+  st.begin = async (s, keep) => {
+    const same = !!keep && st.keepSym === s && st.buckets && st.buckets.size > 0;   
+    st.sym = s; st.bad = false; st.keepSym = s;
+    if (!same) { st.startTs = Date.now(); st.buckets = new Map(); st.ids = new Set(); }
     clearTimeout(st.retry); clearInterval(st.ping);
     if (st.ws) { st.ws.onclose = null; try { st.ws.close(); } catch (e) {} st.ws = null; }
-    renderEx(p, null);
+    if (!same) renderEx(p, null);
     const pair = cfg.pair(s);
     stat('Menyambung...');
     if (cfg.seed) {
@@ -1629,7 +1850,7 @@ function makeLiveEx(cfg) {
     };
     ws.onclose = () => {
       clearInterval(st.ping);
-      if (s === st.sym && !st.bad) { stat('Terputus, menyambung ulang...'); st.retry = setTimeout(() => st.begin(s), 3000); }
+      if (s === st.sym && !st.bad) { stat('Terputus, menyambung ulang...'); st.retry = setTimeout(() => st.begin(s, true), 3000); }
     };
     ws.onerror = () => { try { ws.close(); } catch (e) {} };
     st.update();
@@ -1758,10 +1979,12 @@ function makePollEx(cfg) {
     if (!st.ok && st.fails >= 2) { st.bad = true; stat('Tidak terjangkau (CORS/diblokir/pair tak ada)'); renderEx(p, null); }
     else if (st.ok) stat('Poll gagal, mencoba lagi...');
   };
-  st.begin = s => {
-    st.sym = s; st.bad = false; st.ok = false; st.fails = 0; st.buckets = new Map(); st.seen = new Set(); st.startTs = Date.now(); st.n = 0;
+  st.begin = (s, keep) => {
+    const same = !!keep && st.keepSym === s && st.buckets && st.buckets.size > 0;   
+    st.sym = s; st.keepSym = s; st.bad = false; st.fails = 0;
+    if (!same) { st.ok = false; st.buckets = new Map(); st.seen = new Set(); st.startTs = Date.now(); st.n = 0; }
     clearInterval(st.timer);
-    renderEx(p, null); stat('Polling REST...');
+    if (!same) { renderEx(p, null); stat('Polling REST...'); }
     poll(s); st.timer = setInterval(() => poll(s), cfg.ms || 4000);
   };
   LIVE.push(st);
@@ -1826,10 +2049,37 @@ const WRAPPED_BTC_TOKENS = [
   { group:'SolvBTC', chain:'base',     address:'0x3B86Ad95859b6AB773f55f8d94B4b9d443EE931f' },
   { group:'SolvBTC', chain:'arbitrum', address:'0x3647c54c4c2C65bC7a2D63c0Da2809B399DBBDC0' }
 ];
-const GT_NETWORK_MAP = { ethereum:'eth', base:'base', arbitrum:'arbitrum', bsc:'bsc', solana:'solana' };
+const GT_NETWORK_MAP = { ethereum:'eth', base:'base', arbitrum:'arbitrum', bsc:'bsc', solana:'solana', sui:'sui-network', tron:'tron' };
+const DEX_COINS = ['BTC','ETH','BNB','SOL','TRX','XRP','ZEC','SUI'];
+const WRAPPED_OTHER_TOKENS = [
+  { coin:'ETH', group:'WETH', chain:'ethereum', address:'0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2' },
+  { coin:'ETH', group:'WETH', chain:'arbitrum', address:'0x82aF49447D8a07e3bd95BD0d56f35241523fBab1' },
+  { coin:'ETH', group:'WETH', chain:'base',     address:'0x4200000000000000000000000000000000000006' },
+  { coin:'ETH', group:'ETH-BSC', chain:'bsc',    address:'0x2170Ed0880ac9A755fd29B2688956BD959F933F8' },
+  { coin:'ETH', group:'WETH-SOL', chain:'solana', address:'7vfCXTUXx5WJV5JADk17DUJ4ksgau7utNKj4b963voxs' },
+  { coin:'BNB', group:'WBNB', chain:'bsc',      address:'0xbb4CdB9CBd36B01bD1cBaEBF2De08d9173bc095c' },
+  { coin:'BNB', group:'BNB-ERC20', chain:'ethereum', address:'0xB8c77482e45F1F44dE1745F52C74426C631bDD52' },
+  { coin:'SOL', group:'WSOL', chain:'solana',   address:'So11111111111111111111111111111111111111112' },
+  { coin:'SOL', group:'SOL-BSC', chain:'bsc',    address:'0x570A5D26f7765Ecb712C0924E4De545B89fD43dF' },
+  { coin:'TRX', group:'WTRX', chain:'tron',     address:'TNUC9Qb1rRpS5CbWLmNMxXBjyFoydXjWFR' },
+  { coin:'TRX', group:'TRX-ERC20', chain:'ethereum', address:'0x50327c6c5a14DCaDE707ABad2E27eB517df87AB5' },
+  { coin:'TRX', group:'TRX-BSC', chain:'bsc',    address:'0xCE7de646e7208a4Ef112cb6ed5038FA6cC6b12e3' },
+  { coin:'XRP', group:'XRP-BSC', chain:'bsc',    address:'0x1D2F0da169ceB9fC7B3144628dB156f3F6c60dBE' },
+  { coin:'ZEC', group:'ZEC-BSC', chain:'bsc',    address:'0x1Ba42e5193dfA8B03D15dd1B86a3113bbBEF8Eeb' },
+  { coin:'SUI', group:'SUI', chain:'sui',        address:'0x2::sui::SUI' },
+  { coin:'SUI', group:'SUI', chain:'sui',        address:'0x0000000000000000000000000000000000000000000000000000000000000002::sui::SUI' }
+];
+const DEX_TOKENS = WRAPPED_BTC_TOKENS.map(t => ({ ...t, coin:'BTC' })).concat(WRAPPED_OTHER_TOKENS);
+const DEX_SEARCH = [   
+  { coin:'ZEC', group:'WZEC', q:'WZEC', syms:['WZEC'], chains:['bsc','ethereum','solana','base'] },
+  { coin:'SUI', group:'SUI',  q:'SUI',  syms:['SUI','WSUI'], chains:['sui'] },
+  { coin:'TRX', group:'WTRX', q:'WTRX', syms:['WTRX'], chains:['tron','bsc','ethereum'] },
+  { coin:'XRP', group:'WXRP', q:'WXRP', syms:['WXRP'], chains:['bsc','ethereum','solana'] }
+];
+const dexLiqHist = {};
 const DEX_COLS = [
   ['chainId','Chain'], ['dexId','DEX'], ['assetGroup','Aset/Pair'], ['priceUsd','Harga'],
-  ['liquidity','Likuiditas'], ['volume','Volume'], ['buys','Inflow'], ['sells','Outflow'], ['estNetUsd','Est. Net'], [null,'Tape']
+  ['liquidity','Likuiditas'], ['dLiq','Δ Likuid.'], ['volume','Volume'], ['buys','Inflow'], ['sells','Outflow'], ['estNetUsd','Est. Net'], [null,'Tape']
 ];
 $('dexHeadRow').innerHTML = DEX_COLS.map(([k,label]) => `<th${k ? ` data-k="${k}"` : ''}>${label}</th>`).join('');
 $('dexHeadRow').querySelectorAll('th[data-k]').forEach(th => th.onclick = () => {
@@ -1840,41 +2090,97 @@ $('dexHeadRow').querySelectorAll('th[data-k]').forEach(th => th.onclick = () => 
 let dexPoolsAll = [], dexSortKey = 'volume', dexSortAsc = false, dexLoaded = false, dexSeq = 0;
 
 async function fetchAllDexPools() {
-  const id = ++dexSeq;
-  $('dexStatus').textContent = 'Memindai seluruh pool DEX Wrapped BTC lintas chain...';
+  const id = ++dexSeq; dexLastTs = Date.now();
+  $('dexStatus').textContent = 'Memindai pool DEX (Wrapped BTC, ETH, BNB, SOL, TRX, XRP, ZEC, SUI) lintas chain...';
   const poolMap = new Map();
-  await Promise.all(WRAPPED_BTC_TOKENS.map(async item => {
+  const sameAddr = (x, y) => !!x && !!y && String(x).toLowerCase() === String(y).toLowerCase();
+  await Promise.all(DEX_TOKENS.map(async item => {
     try {
-      const url = `https://api.dexscreener.com/token-pairs/v1/${item.chain}/${item.address}`;
-      const r = await fetchWithTimeout(url, 10000);
+      const r = await fetchWithTimeout(`https://api.dexscreener.com/token-pairs/v1/${item.chain}/${item.address}`, 10000);
       if (!r.ok) return;
       const arr = await r.json();
       if (!Array.isArray(arr)) return;
-      arr.forEach(p => { if (p && p.pairAddress) poolMap.set(p.chainId + ':' + p.pairAddress, { ...p, assetGroup:item.group }); });
+      arr.forEach(p => {
+        if (!p || !p.pairAddress) return;
+        const key = item.coin + ':' + p.chainId + ':' + p.pairAddress;
+        if (poolMap.has(key)) return;
+        const isQuote = sameAddr(p.quoteToken && p.quoteToken.address, item.address) && !sameAddr(p.baseToken && p.baseToken.address, item.address);
+        poolMap.set(key, { ...p, coin:item.coin, assetGroup:item.group, _q:isQuote, _key:key });
+      });
+    } catch (e) {  }
+  }));
+  await Promise.all(DEX_SEARCH.map(async sc => {
+    try {
+      const r = await fetchWithTimeout('https://api.dexscreener.com/latest/dex/search?q=' + encodeURIComponent(sc.q), 10000);
+      if (!r.ok) return;
+      const j = await r.json();
+      ((j && j.pairs) || []).forEach(p => {
+        if (!p || !p.pairAddress || sc.chains.indexOf(p.chainId) < 0) return;
+        const bs = ((p.baseToken && p.baseToken.symbol) || '').toUpperCase(), qs = ((p.quoteToken && p.quoteToken.symbol) || '').toUpperCase();
+        const bm = sc.syms.indexOf(bs) >= 0, qm = sc.syms.indexOf(qs) >= 0;
+        if (!bm && !qm) return;
+        if (!(p.liquidity && p.liquidity.usd >= 50000)) return;
+        const key = sc.coin + ':' + p.chainId + ':' + p.pairAddress;
+        if (poolMap.has(key)) return;
+        poolMap.set(key, { ...p, coin:sc.coin, assetGroup:sc.group, _q:!bm && qm, _key:key });
+      });
     } catch (e) {  }
   }));
   if (id !== dexSeq) return;
   dexPoolsAll = Array.from(poolMap.values());
+  const now = Date.now();
+  dexPoolsAll.forEach(p => {   
+    const lq = p.liquidity || {};
+    let qty, px;
+    if (p._q) { qty = +lq.quote; const pn = +p.priceNative, pu = +p.priceUsd; px = pn > 0 ? pu / pn : null; }
+    else { qty = +lq.base; px = +p.priceUsd; }
+    p._lq = (isFinite(qty) && px > 0) ? { qty, px } : null;
+    if (p._lq) { const h = dexLiqHist[p._key] || (dexLiqHist[p._key] = []); h.push({ t:now, qty, px }); if (h.length > 600) h.shift(); }
+  });
   dexLoaded = true;
   const dexIds = Array.from(new Set(dexPoolsAll.map(p => p.dexId).filter(Boolean))).sort();
+  const curDex = $('dexDex').value;
   $('dexDex').innerHTML = '<option value="ALL">Semua DEX</option>' + dexIds.map(d => `<option value="${d}">${d}</option>`).join('');
+  if (dexIds.indexOf(curDex) >= 0) $('dexDex').value = curDex;
+  if (!dexCoinInit) { dexCoinInit = true; $('dexCoin').value = DEX_COINS.indexOf(sym) >= 0 ? sym : 'ALL'; }
+  dexRebuildAssets();
+  const perCoin = DEX_COINS.map(c => c + ' ' + dexPoolsAll.filter(p => p.coin === c).length).join(' · ');
   $('dexStatus').textContent = dexPoolsAll.length
-    ? `${dexPoolsAll.length} pool ditemukan · diperbarui ${new Date().toLocaleTimeString('id-ID')}`
+    ? `${dexPoolsAll.length} pool · ${perCoin} · diperbarui ${new Date().toLocaleTimeString('id-ID')}`
     : 'Tidak ada pool ditemukan (DexScreener mungkin sedang bermasalah).';
   renderDexTable();
+  scheduleFlow();
+}
+let dexCoinInit = false, dexLastTs = 0;
+function dexRebuildAssets() {
+  const coin = $('dexCoin').value, cur = $('dexAsset').value;
+  const groups = Array.from(new Set(dexPoolsAll.filter(p => coin === 'ALL' || p.coin === coin).map(p => p.assetGroup))).sort();
+  $('dexAsset').innerHTML = '<option value="ALL">Semua Aset Wrapped</option>' + groups.map(g => `<option value="${g}">${g}</option>`).join('');
+  if (groups.indexOf(cur) >= 0) $('dexAsset').value = cur;
+}
+function dexTfHours(tf) { return { m5:5/60, h1:1, h6:6, h24:24 }[tf] || 1; }
+function dexLiqDelta(p, h) {
+  const hist = dexLiqHist[p._key]; if (!hist || hist.length < 2 || !p._lq) return null;
+  const cut = Date.now() - h * 3600000; let ref = null;
+  for (const x of hist) { if (x.t <= cut) ref = x; else break; }
+  const partial = !ref; if (!ref) ref = hist[0];
+  const last = hist[hist.length - 1]; if (ref === last) return null;
+  return { v:(last.qty - ref.qty) * last.px, partial };
 }
 function dexRowStats(p, tf) {
-  const buys = (p.txns && p.txns[tf] && p.txns[tf].buys) || 0;
-  const sells = (p.txns && p.txns[tf] && p.txns[tf].sells) || 0;
+  let buys = (p.txns && p.txns[tf] && p.txns[tf].buys) || 0;
+  let sells = (p.txns && p.txns[tf] && p.txns[tf].sells) || 0;
+  if (p._q) { const t = buys; buys = sells; sells = t; }   
   const vol = (p.volume && p.volume[tf]) || 0;
   const total = buys + sells;
   return { buys, sells, vol, estNetUsd: total > 0 ? vol * (buys - sells) / total : 0 };
 }
 function renderDexTable() {
   if (!dexLoaded) return;
-  const tf = $('dexTf').value, chain = $('dexChain').value, asset = $('dexAsset').value, dexF = $('dexDex').value;
+  const tf = $('dexTf').value, chain = $('dexChain').value, asset = $('dexAsset').value, dexF = $('dexDex').value, coinF = $('dexCoin').value;
   const q = ($('dexSearch').value || '').toLowerCase().trim();
   let rows = dexPoolsAll.filter(p => {
+    if (coinF !== 'ALL' && p.coin !== coinF) return false;
     if (chain !== 'ALL' && p.chainId !== chain) return false;
     if (asset !== 'ALL' && p.assetGroup !== asset) return false;
     if (dexF !== 'ALL' && p.dexId !== dexF) return false;
@@ -1883,7 +2189,7 @@ function renderDexTable() {
       if (!hay.includes(q)) return false;
     }
     return true;
-  }).map(p => ({ ...p, ...dexRowStats(p, tf) }));
+  }).map(p => { const d = dexLiqDelta(p, dexTfHours(tf)); return { ...p, ...dexRowStats(p, tf), dLiqV: d ? d.v : null, dLiqPartial: d ? d.partial : false }; });
   rows.sort((a, b) => {
     let av, bv;
     switch (dexSortKey) {
@@ -1895,6 +2201,7 @@ function renderDexTable() {
       case 'buys': av = a.buys; bv = b.buys; break;
       case 'sells': av = a.sells; bv = b.sells; break;
       case 'estNetUsd': av = a.estNetUsd; bv = b.estNetUsd; break;
+      case 'dLiq': av = a.dLiqV == null ? -Infinity : a.dLiqV; bv = b.dLiqV == null ? -Infinity : b.dLiqV; break;
       default: av = a.vol; bv = b.vol;
     }
     if (typeof av === 'string') return dexSortAsc ? av.localeCompare(bv) : bv.localeCompare(av);
@@ -1907,16 +2214,17 @@ function renderDexTable() {
     return `<tr>
       <td>${p.chainId || '-'}</td>
       <td class="dex-tag" style="color:#93c5fd">${p.dexId || '-'}</td>
-      <td>${p.assetGroup} · ${pair}</td>
+      <td>${p.coin} · ${p.assetGroup} · ${pair}</td>
       <td>${p.priceUsd ? '$' + (+p.priceUsd).toLocaleString('en-US', { maximumFractionDigits:priceDec }) : '-'}</td>
       <td>${p.liquidity && p.liquidity.usd ? fk(p.liquidity.usd) : '-'}</td>
+      <td class="${p.dLiqV > 0 ? 'pos' : p.dLiqV < 0 ? 'neg' : 'flat'}" title="${p.dLiqPartial ? 'sejak halaman dibuka (riwayat belum cukup untuk window ini)' : 'perubahan token di pool x harga sekarang'}">${p.dLiqV == null ? '-' : (p.dLiqV > 0 ? '+' : '') + fk(p.dLiqV) + (p.dLiqPartial ? '*' : '')}</td>
       <td>${fk(p.vol)}</td>
       <td class="pos">${p.buys}</td>
       <td class="neg">${p.sells}</td>
       <td class="${netCls}">${net > 0 ? '+' : ''}${fk(net)}</td>
       <td><button class="tf-btn" data-pool="${p.chainId}|${p.pairAddress}">Tape</button></td>
     </tr>`;
-  }).join('') : '<tr><td colspan="10" class="cal-empty" style="padding:10px">Tidak ada pool yang cocok dengan filter.</td></tr>';
+  }).join('') : '<tr><td colspan="11" class="cal-empty" style="padding:10px">Tidak ada pool yang cocok dengan filter.</td></tr>';
   $('dexTbody').querySelectorAll('button[data-pool]').forEach(b => b.onclick = () => openDexTape(b.dataset.pool));
   $('dexPools').textContent = rows.length;
   $('dexVol').textContent = fk(rows.reduce((s, p) => s + p.vol, 0));
@@ -1927,6 +2235,7 @@ function renderDexTable() {
   $('dexNet').className = 'v ' + (netSum > 0 ? 'pos' : netSum < 0 ? 'neg' : 'flat');
 }
 ['dexTf','dexChain','dexAsset','dexDex'].forEach(id => $(id).addEventListener('change', renderDexTable));
+$('dexCoin').addEventListener('change', () => { dexRebuildAssets(); renderDexTable(); });
 $('dexSearch').addEventListener('input', renderDexTable);
 $('dexRefreshBtn').onclick = () => fetchAllDexPools();
 $('dexCsvBtn').onclick = () => {
@@ -1978,11 +2287,12 @@ async function openDexTape(key) {
 }
 $('dexModalClose').onclick = () => $('dexModalBg').classList.remove('open');
 $('dexModalBg').addEventListener('click', e => { if (e.target === $('dexModalBg')) $('dexModalBg').classList.remove('open'); });
-setInterval(() => { if (dexLoaded) fetchAllDexPools(); }, 5 * 60 * 1000); 
+setInterval(() => { if (dexLoaded) fetchAllDexPools(); }, 3 * 60 * 1000);
+$('dexNote').insertAdjacentHTML('beforeend', ' <br><br><b>Multi-koin:</b> selain Wrapped BTC, tab ini memantau WETH/ETH-peg, WBNB, WSOL, WTRX/TRX, XRP, ZEC, dan SUI (alamat kontrak + pencarian cadangan DexScreener). Bila token adalah sisi <i>quote</i> pair, arah buy/sell dibalik otomatis. <b>Δ Likuid.</b> = perubahan jumlah token di pool x harga sekarang sejak snapshot sebelumnya (tiap 3 menit; tanda * = riwayat masih lebih pendek dari window).'); 
 
 
-const L1_PRICES = { BTC:95000, BCH:450, LTC:105, DOGE:0.35, DASH:38, ZEC:55, ETH:3400, ETC:28, BNB:650, SOL:190, GRAM:5.5, POL:0.5, AVAX:38 };
-const L1_PRICE_SYMS = { BTC:'BTCUSDT', BCH:'BCHUSDT', LTC:'LTCUSDT', DOGE:'DOGEUSDT', DASH:'DASHUSDT', ZEC:'ZECUSDT', ETH:'ETHUSDT', ETC:'ETCUSDT', BNB:'BNBUSDT', SOL:'SOLUSDT', GRAM:'TONUSDT', POL:'POLUSDT', AVAX:'AVAXUSDT' };
+const L1_PRICES = { BTC:95000, BCH:450, LTC:105, DOGE:0.35, DASH:38, ZEC:55, ETH:3400, TRX:0.28, BNB:650, SOL:190, GRAM:5.5, POL:0.5, AVAX:38 };
+const L1_PRICE_SYMS = { BTC:'BTCUSDT', BCH:'BCHUSDT', LTC:'LTCUSDT', DOGE:'DOGEUSDT', DASH:'DASHUSDT', ZEC:'ZECUSDT', ETH:'ETHUSDT', TRX:'TRXUSDT', BNB:'BNBUSDT', SOL:'SOLUSDT', GRAM:'TONUSDT', POL:'POLUSDT', AVAX:'AVAXUSDT' };
 const L1_KNOWN_LABELS = {
   
   
@@ -2010,9 +2320,33 @@ const L1_KNOWN_LABELS = {
   '0xf89d7b9c864f589bbf53a82105107622b35eaa40': 'Bybit'
 };
 
+Object.assign(L1_KNOWN_LABELS, {
+  '0xbe0eb53f46cd790cd13851d5eff43d12404d33e8': 'Binance 7',
+  '0xd551234ae421e3bcba99a0da6d736074f22192ff': 'Binance 2',
+  '0x564286362092d8e7936f0549571a803b203aaced': 'Binance 3',
+  '0x0681d8db095565fe8a346fa0277bffde9c0edbbf': 'Binance 4',
+  '0xfe9e8709d3215310075d67e3ed32a380ccf451c8': 'Binance 5',
+  '0x4e9ce36e442e55ecd9025b9a6e0d88485d628a67': 'Binance 6',
+  '0x85b931a32a0725be14285b66f1a22178c672d69b': 'Binance 10',
+  '0x708396f17127c42383e3b9014072679b2f60b82f': 'Binance 11',
+  '0xe0f0cfde7ee664943906f17f7f14342e76a5cec7': 'Binance 12',
+  '0x8f22f2063d253846b53609231ed80fa571bc0c8f': 'Binance 13',
+  '0x9696f59e4d72e237be84ffd425dcad154bf96976': 'Binance 18',
+  '0x4976a4a02f38326660d17bf34b431dc6e2eb2327': 'Binance 20',
+  '0x5a52e96bacdabb82fd05763e25335261b270efcb': 'Binance 28',
+  '0x8894e0a0c962cb723c1976a4421c95949be2d4e3': 'Binance BSC Hot',
+  '0xe2fc31f816a9b94326492132018c3aecc4a93ae1': 'Binance BSC 1',
+  '3JZq4atUahhuA9rLhXLMhhTo133J9rF97j': 'Binance BTC Cold',
+  '1FzWLkAahHooV3kzTgyx6qsswXJ6sCXkSR': 'Binance BTC Hot 3',
+  '0x00000000ae347930bd1e7b0f35588b92280f9e75': 'MM Wintermute',
+  '0x4f3a120e72c76c22ae802d129f599bfdbc31cb81': 'MM Wintermute 2',
+  '0xf584f8728b874a6a5c7a8d4d387c9aae9172d621': 'MM Jump Trading',
+  '0x9507c04b10486547584c37bcbd931b2a4fee9a41': 'MM Jump Trading 2'
+});
+const L1_WHALE_USD = 250000;
+const isMMlbl = l => !!l && l.indexOf('MM ') === 0;
 const L1_EVM_CHAINS = [
   { symbol:'ETH',  rpc:'https://ethereum-rpc.publicnode.com',         explorer:'https://etherscan.io',    txPath:'tx', addrPath:'address' },
-  { symbol:'ETC',  rpc:'https://etc.rivet.link',                      explorer:'https://etc.blockscout.com', txPath:'tx', addrPath:'address' },
   { symbol:'BNB',  rpc:'https://bsc-rpc.publicnode.com',              explorer:'https://bscscan.com',     txPath:'tx', addrPath:'address' },
   { symbol:'POL',  rpc:'https://polygon-bor-rpc.publicnode.com',      explorer:'https://polygonscan.com', txPath:'tx', addrPath:'address' },
   { symbol:'AVAX', rpc:'https://avalanche-c-chain-rpc.publicnode.com',explorer:'https://snowtrace.io',    txPath:'tx', addrPath:'address' }
@@ -2025,13 +2359,21 @@ const L1_UTXO_CHAINS = [
   { symbol:'ZEC',  slug:'zcash',        explorer:'https://blockchair.com/zcash' }
 ];
 const L1_BTC_ADDRS = ['34xp4vRoCGJym3xR7yCVPFHoCNxv4Twseo','bc1qm34lsc65zpw79lxes69zkqmk6ee3ewf0j77s3h','1NDyJtNTjmwk5xPNhjgAMu4HDHigtobu1s','bc1qgdjqv0av3q56jvd82tkdjpy7gdp9ut8tlqmgrpmv24sq90ecnvqqjwvw97','bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh'];
+L1_BTC_ADDRS.push('3JZq4atUahhuA9rLhXLMhhTo133J9rF97j', '1FzWLkAahHooV3kzTgyx6qsswXJ6sCXkSR');
 const L1_SOL_ADDRS = ['5tzFkiKscXHK5ZXCGbXZxdw7gTjjD1mBwuoFbhUvuAi9','9WzDXwBbmkg8ZTbNMqUxvQRAyrZzDsGYdLVL9zYtAWWM','H8sMJSCQxfKiFTCfDR3DUMLPwcRbM61LGFJ8N4dK3WjS','AC5RDfQFmDS1deWZos921JfqscXdByf8BKHs5ACWjtW2'];
 const L1_TON_ADDRS = ['EQCjk1hh952vWaE9bRguFkAhDAL5jj3xj9p0uPWrFBq_GEMS','EQBfAN7LfaUYgXZNw5Wc7GBgkEX2yhuJ5ka95J1JJwXXf4a8','EQDD8dqOzaj4zUK6XkMnRjNn3JLgzuKPmXQswAg4hY8_35_8'];
 
+function l1ApplyWatch(x) {
+  if (/^0x[0-9a-fA-F]{40}$/.test(x.addr)) L1_KNOWN_LABELS[x.addr.toLowerCase()] = x.label;
+  else if (/^(1|3|bc1)[a-zA-Z0-9]{20,70}$/.test(x.addr)) { L1_KNOWN_LABELS[x.addr] = x.label; if (L1_BTC_ADDRS.indexOf(x.addr) < 0) L1_BTC_ADDRS.push(x.addr); }
+  else return false;
+  return true;
+}
+try { JSON.parse(localStorage.getItem('l1Custom') || '[]').forEach(l1ApplyWatch); } catch (e) {}
 let l1Feed = [], l1SeenHashes = new Set(), l1Paused = false, l1Loaded = false, l1Timers = [];
 let l1BtcPrimed = false, l1UtxoPrimed = {}, l1SolSeen = {}, l1TonSeen = {}, l1LastBlock = {};
 const l1NetStatus = {};
-['BTC','BCH','LTC','DOGE','DASH','ZEC','ETH','ETC','BNB','SOL','GRAM','POL','AVAX'].forEach(s => l1NetStatus[s] = 'Init');
+['BTC','BCH','LTC','DOGE','DASH','ZEC','ETH','TRX','BNB','SOL','GRAM','POL','AVAX'].forEach(s => l1NetStatus[s] = 'Init');
 
 function l1Pills() {
   $('l1Pills').innerHTML = Object.keys(l1NetStatus).map(s => {
@@ -2083,7 +2425,8 @@ async function l1PollBtc() {
         l1Push({
           time: Date.now(), coin:'BTC', source:'mempool.space', flow: isInput ? 'CEX_OUTFLOW' : 'CEX_INFLOW',
           coins, usd, from: isInput ? label : 'Alamat luar', to: isInput ? 'Alamat luar' : label,
-          hash: tx.txid, link: `https://mempool.space/tx/${tx.txid}`
+          hash: tx.txid, link: `https://mempool.space/tx/${tx.txid}`,
+          whale: usd >= L1_WHALE_USD && /Binance/.test(label)
         });
       });
     }
@@ -2135,8 +2478,16 @@ async function l1PollEvm(c) {
     const bn = parseInt(block.number, 16);
     if (l1LastBlock[c.symbol] == null) { l1LastBlock[c.symbol] = bn; l1NetStatus[c.symbol] = 'Live'; l1Pills(); return; } 
     if (bn <= l1LastBlock[c.symbol]) { l1NetStatus[c.symbol] = 'Live'; l1Pills(); return; }
-    l1LastBlock[c.symbol] = bn;
-    (block.transactions || []).forEach(tx => {
+    const prevBn = l1LastBlock[c.symbol]; l1LastBlock[c.symbol] = bn;
+    const blocks = [block];
+    for (let n = bn - 1; n > prevBn && blocks.length < 8; n--) {   
+      try {
+        const r2 = await fetchWithTimeout(c.rpc, 8000, { method:'POST', headers:{'Content-Type':'application/json'},
+          body: JSON.stringify({ jsonrpc:'2.0', id:1, method:'eth_getBlockByNumber', params:['0x' + n.toString(16), true] }) });
+        const j2 = await r2.json(); if (j2 && j2.result) blocks.push(j2.result);
+      } catch (e2) {}
+    }
+    blocks.forEach(blk => (blk.transactions || []).forEach(tx => {
       if (!tx.value || tx.value === '0x0') return;
       const key = c.symbol + ':' + tx.hash;
       if (l1SeenHashes.has(key)) return; l1SeenHashes.add(key);
@@ -2144,15 +2495,23 @@ async function l1PollEvm(c) {
       const usd = coins * (L1_PRICES[c.symbol] || 0);
       if (usd < 300) return;
       const fromLbl = l1Label(tx.from), toLbl = l1Label(tx.to);
+      const fromMM = isMMlbl(fromLbl), toMM = isMMlbl(toLbl);
       let flow = 'WHALE_TRANSFER';
-      if (fromLbl && !toLbl) flow = 'CEX_OUTFLOW'; else if (toLbl && !fromLbl) flow = 'CEX_INFLOW';
-      if (flow === 'WHALE_TRANSFER' && usd < 25000) return; 
+      if (fromMM || toMM) {
+        if (fromMM && toLbl && !toMM) flow = 'MM_INFLOW';          
+        else if (toMM && fromLbl && !fromMM) flow = 'MM_OUTFLOW';  
+        else flow = 'MM_TRANSFER';
+      } else if (fromLbl && !toLbl) flow = 'CEX_OUTFLOW';
+      else if (toLbl && !fromLbl) flow = 'CEX_INFLOW';
+      if (flow === 'WHALE_TRANSFER' && usd < 25000) return;
+      if (flow === 'MM_TRANSFER' && usd < 5000) return;
+      const whale = (flow === 'CEX_INFLOW' || flow === 'CEX_OUTFLOW') && usd >= L1_WHALE_USD && /Binance/.test((fromLbl || '') + (toLbl || ''));
       l1Push({
-        time: Date.now(), coin:c.symbol, source: c.symbol + ' RPC', flow, coins, usd,
+        time: Date.now(), coin:c.symbol, source: c.symbol + ' RPC', flow, coins, usd, whale,
         from: fromLbl || l1ShortAddr(tx.from), to: toLbl || l1ShortAddr(tx.to),
         hash: tx.hash, link: `${c.explorer}/${c.txPath}/${tx.hash}`
       });
-    });
+    }));
     l1NetStatus[c.symbol] = 'Live'; l1Pills();
   } catch (e) { l1NetStatus[c.symbol] = 'Error'; l1Pills(); }
 }
@@ -2227,6 +2586,47 @@ async function l1PollTon() {
   l1NetStatus.GRAM = 'Live'; l1Pills();
 }
 
+
+const L1_TRX_ADDRS = {
+  'TMuA6YqfCeX8EhbfYEg5y7S4DqzSJireY9': 'Binance TRX 1',
+  'TNXoiAJ3dct8Fjg4M9fkLFh9S2v9TXc32G': 'Binance TRX 2',
+  'TV6MuMXfmLbBqPZvBHdwFsDnQeVfnmiuSi': 'Binance TRX 3'
+};
+Object.assign(L1_KNOWN_LABELS, L1_TRX_ADDRS);
+let l1TrxSeen = {};
+async function l1PollTron() {
+  if (l1Paused) return;
+  let okN = 0, errN = 0;
+  for (const addr of Object.keys(L1_TRX_ADDRS)) {
+    try {
+      const rr = await fetchWithTimeout(`https://api.trongrid.io/v1/accounts/${addr}/transactions?only_confirmed=true&only_to=false&limit=30&order_by=block_timestamp,desc&visible=true`, 10000);
+      if (!rr.ok) throw new Error('HTTP ' + rr.status);
+      const j = await rr.json();
+      const txs = (j && j.data) || [];
+      for (const tx of txs.slice().reverse()) {
+        const hash = tx.txID; if (!hash) continue;
+        const key = 'TRX:' + hash;
+        if (l1SeenHashes.has(key)) continue;
+        l1SeenHashes.add(key);
+        if (!l1TrxSeen[addr]) continue;                       
+        const c = tx.raw_data && tx.raw_data.contract && tx.raw_data.contract[0];
+        if (!c || c.type !== 'TransferContract') continue;     
+        const v = c.parameter.value, coins = (+v.amount || 0) / 1e6, usd = coins * L1_PRICES.TRX;
+        if (usd < 300) continue;
+        const label = L1_TRX_ADDRS[addr], isIn = v.to_address === addr;
+        l1Push({
+          time: Date.now(), coin:'TRX', source:'trongrid', flow: isIn ? 'CEX_INFLOW' : 'CEX_OUTFLOW',
+          coins, usd, from: isIn ? (L1_KNOWN_LABELS[v.owner_address] || v.owner_address || 'Alamat luar') : label,
+          to: isIn ? label : (L1_KNOWN_LABELS[v.to_address] || v.to_address || 'Alamat luar'),
+          hash, link: `https://tronscan.org/#/transaction/${hash}`
+        });
+      }
+      l1TrxSeen[addr] = true; okN++;
+    } catch (e) { errN++; }
+  }
+  l1NetStatus.TRX = okN ? 'Live' : (errN ? 'Error' : 'Init'); l1Pills();
+}
+
 function renderL1Table() {
   const chain = $('l1Chain').value, flow = $('l1Flow').value, minUsd = +$('l1Min').value;
   const q = ($('l1Search').value || '').toLowerCase().trim();
@@ -2241,8 +2641,8 @@ function renderL1Table() {
     return true;
   }).slice(0, 200);
   $('l1Tbody').innerHTML = rows.length ? rows.map(it => {
-    const cls = it.flow === 'CEX_INFLOW' ? 'neg' : it.flow === 'CEX_OUTFLOW' ? 'pos' : 'flat';
-    const flowLabel = it.flow === 'CEX_INFLOW' ? 'CEX Inflow' : it.flow === 'CEX_OUTFLOW' ? 'CEX Outflow' : 'Whale/P2P';
+    const cls = (it.flow === 'CEX_INFLOW' || it.flow === 'MM_INFLOW') ? 'neg' : (it.flow === 'CEX_OUTFLOW' || it.flow === 'MM_OUTFLOW') ? 'pos' : 'flat';
+    const flowLabel = ({ CEX_INFLOW:'CEX Inflow', CEX_OUTFLOW:'CEX Outflow', MM_INFLOW:'MM → CEX', MM_OUTFLOW:'CEX → MM', MM_TRANSFER:'MM Transfer' }[it.flow] || 'Whale/P2P') + (it.whale ? ' 🐋' : '');
     const t = new Date(it.time).toLocaleTimeString('id-ID', { timeZone:'Asia/Jakarta' });
     return `<tr>
       <td>${t} WIB</td><td><b>${it.coin}</b></td><td>${it.source}</td>
@@ -2271,6 +2671,14 @@ $('l1PauseBtn').onclick = () => {
   $('l1PauseBtn').classList.toggle('active', l1Paused);
   $('l1Status').textContent = l1Paused ? 'Stream dijeda.' : ('Live · ' + l1Feed.length + ' transaksi tertampung.');
 };
+$('l1AddBtn').onclick = () => {
+  const addr = (prompt('Alamat wallet (0x… untuk EVM, atau alamat BTC):') || '').trim(); if (!addr) return;
+  const label = (prompt('Label. Awali dengan "MM " untuk market maker (mis. "MM GSR"), atau "Binance …" untuk wallet Binance:', 'MM ') || '').trim(); if (!label) return;
+  const x = { addr, label };
+  if (!l1ApplyWatch(x)) { alert('Format alamat tidak dikenali (EVM 0x… atau BTC).'); return; }
+  try { const arr = JSON.parse(localStorage.getItem('l1Custom') || '[]'); arr.push(x); localStorage.setItem('l1Custom', JSON.stringify(arr)); } catch (e) {}
+  $('l1Status').textContent = 'Watchlist ditambah: ' + label + ' (' + l1ShortAddr(addr) + ')';
+};
 $('l1ClearBtn').onclick = () => { l1Feed = []; renderL1Table(); $('l1Status').textContent = 'Log dibersihkan.'; };
 $('l1CsvBtn').onclick = () => {
   const header = ['time','coin','source','flow','coins','usd','from','to','hash'];
@@ -2288,9 +2696,10 @@ $('l1NoteBtn').onclick = () => {
 function l1Start() {
   if (l1Loaded) return;
   l1Loaded = true;
+  fhRestoreL1();   
   l1Pills();
   l1UpdatePrices();
-  l1PollBtc(); l1PollUtxoWhale(); l1PollSol(); l1PollTon();
+  l1PollBtc(); l1PollUtxoWhale(); l1PollSol(); l1PollTon(); l1PollTron();
   L1_EVM_CHAINS.forEach(c => l1PollEvm(c));
   l1Timers.push(setInterval(l1UpdatePrices, 30000));
   l1Timers.push(setInterval(l1PollBtc, 20000));
@@ -2298,6 +2707,7 @@ function l1Start() {
   l1Timers.push(setInterval(() => L1_EVM_CHAINS.forEach(c => l1PollEvm(c)), 15000));
   l1Timers.push(setInterval(l1PollSol, 40000));
   l1Timers.push(setInterval(l1PollTon, 60000));
+  l1Timers.push(setInterval(l1PollTron, 60000));
   $('l1Status').textContent = 'Live · memantau 13 jaringan (lihat status per-jaringan di atas).';
 }
 
@@ -2308,18 +2718,18 @@ const AI_PROVIDERS = {
   mixroute:   { name:'MixRoute',                      base:'https://api.mixroute.ai/v1', model:'glm-4-flash',
     free:['glm-4-flash','deepseek-v4-flash','deepseek-v4-pro','gemini-2.5-flash-image','gemini-3.5-flash-lite',
           'gpt-4.1','gpt-4.1-mini','gpt-4.1-nano','gpt-4o','gpt-5','gpt-5-2025-08-07','gpt-5-mini','gpt-5-nano',
-          'gpt-5-nano-2025-08-07','gpt-6-sol','kimi-k2.5','MiniMax-M3','qwen3.6-flash'],
-    keyUrl:'https://console.mixroute.ai/' },
-  openrouter: { name:'OpenRouter (model gratis :free)', base:'https://openrouter.ai/api/v1', model:'openrouter/free', free:['openrouter/free'], keyUrl:'https://openrouter.ai/keys' },
-  custom:     { name:'Custom (OpenAI-compatible)',     base:'', model:'', free:[], keyUrl:'' }
+          'gpt-5-nano-2025-08-07','gpt-6-sol','kimi-k2.5','MiniMax-M3','qwen3.6-flash'], model2:'gpt-5-nano',
+    keyUrl:'https://console.mixroute.ai/' }
 };
-function aiCfg() {
-  const p = store.get('ai_prov') || 'mixroute', d = AI_PROVIDERS[p] || AI_PROVIDERS.mixroute;
+function aiCfg(side) {
+  const b2 = side === 'b', sx = b2 ? '_2' : '';
+  const p = store.get('ai_prov' + sx) || 'mixroute', d = AI_PROVIDERS[p] || AI_PROVIDERS.mixroute;
+  let key = store.get('ai_key_' + p + sx) || (!b2 && p === 'mixroute' ? store.get('mx_key') : '');
+  if (b2 && !key && p === (store.get('ai_prov') || 'mixroute')) key = store.get('ai_key_' + p) || store.get('mx_key');   
   return {
-    p, d,
-    base: (p === 'custom' ? store.get('ai_base_custom') : d.base).replace(/\/+$/, ''),
-    key: store.get('ai_key_' + p) || (p === 'mixroute' ? store.get('mx_key') : ''),
-    model: store.get('ai_model_' + p) || (p === 'mixroute' ? store.get('mx_model') : '') || d.model
+    p, d, key,
+    base: (p === 'custom' ? store.get('ai_base_custom' + sx) : d.base).replace(/\/+$/, ''),
+    model: store.get('ai_model_' + p + sx) || (!b2 && p === 'mixroute' ? store.get('mx_model') : '') || (b2 && d.model2) || d.model
   };
 }
 const store = {
@@ -2329,7 +2739,7 @@ const store = {
 };
 let aiHist = [], aiBusy = false;
 
-const AI_SYS = `Kamu adalah analis crypto di dalam "Crypto Terminal". Jawab dalam bahasa Indonesia, ringkas dan terstruktur (poin singkat, boleh pakai **tebal**).
+const AI_SYS = `Kamu adalah analis crypto di dalam "Deep Cycle Terminal". Jawab dalam bahasa Indonesia, ringkas dan terstruktur (poin singkat, boleh pakai **tebal**).
 Aturan:
 - Gunakan HANYA data pada SNAPSHOT TERMINAL sebagai fakta pasar. Kalau suatu data tidak ada atau bertanda "-", bilang tidak tersedia; jangan mengarang angka, harga, atau berita.
 - Saat diminta analisa/strategi: tentukan bias (bullish / bearish / netral) dan alasannya dari data (tren EMA13/100/200, RSI, MACD, A/D, netflow, tekanan buy/sell antar exchange, kalender makro, berita). Beri skenario long dan short: area entry, stop loss, take profit 1-3, perkiraan risk/reward, saran risiko per trade (mis. 1-2% modal), dan kondisi yang membatalkan skenario.
@@ -2372,23 +2782,324 @@ function terminalSnapshot() {
   return L.join('\n');
 }
 
-function mdLite(s) {
-  let h = escH(s);
-  h = h.replace(/```([\s\S]*?)```/g, (m, c) => '<pre>' + c.replace(/^\w*\n/, '') + '</pre>');
-  h = h.replace(/`([^`\n]+)`/g, '<code>$1</code>');
-  h = h.replace(/\*\*([^*\n]+)\*\*/g, '<b>$1</b>');
-  h = h.replace(/^#{1,4}\s*(.+)$/gm, '<b class="aih">$1</b>');
-  h = h.replace(/^\s*[-*]\s+(.+)$/gm, '• $1');
+
+
+const AIC = (() => {
+const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const fr = m => { const e = new Error(m); e.fr = true; return e; };
+const aiX = { get sv() { return (store.get('ai_sv') || '').trim(); }, get sk() { return (store.get('ai_sk') || '').trim(); }, get scx() { return (store.get('ai_scx') || '').trim(); } };
+let toastT = 0;
+function toast(msg, kind) {
+  const t = $('aiToast'); if (!t) return;
+  t.textContent = msg; t.className = 'ai-toast show ' + (kind || '');
+  clearTimeout(toastT); toastT = setTimeout(() => { t.className = 'ai-toast'; }, kind === 'err' ? 5000 : 2400);
+}
+function copyText(txt) {
+  const done = () => toast('Disalin', 'ok');
+  const fallback = () => {
+    const ta = document.createElement('textarea'); ta.value = txt; ta.style.cssText = 'position:fixed;opacity:0;top:0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); done(); } catch (e) { toast('Gagal menyalin', 'err'); }
+    ta.remove();
+  };
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(txt).then(done, fallback); else fallback();
+}
+const escA = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+
+const CRUCIAL_RX=/\b(API[_-]?KEY|SECRET|TOKEN|PASSWORD|WARNING|DANGER|PENTING|JANGAN|WAJIB|HARUS|DO NOT|NEVER|FIXME|TODO|CATATAN)\b/i;
+const KW_RX=/\b(function|const|let|var|return|if|else|for|while|def|class|import|from|export|default|async|await|try|catch|new|this|public|private|static|void|int|string|bool|true|false|null|None|self|print|SELECT|INSERT|UPDATE|DELETE|FROM|WHERE)\b/g;
+function hlCode(code){
+  const TOK=new RegExp('("(?:[^"\\\\]|\\\\.)*"|\'(?:[^\'\\\\]|\\\\.)*\')|\\b(\\d+(?:\\.\\d+)?)\\b|'+KW_RX.source,'g');
+  return code.split('\n').map(raw=>{
+    let l;
+    if(/^\s*(\/\/|#(?!include)|--)/.test(raw)){l='<span class="tk-cm">'+esc(raw)+'</span>';}
+    else{
+      let out='',last=0,m;TOK.lastIndex=0;
+      while((m=TOK.exec(raw))){
+        if(m[0]==='')break;
+        out+=esc(raw.slice(last,m.index));
+        out+=m[1]?'<span class="tk-str">'+esc(m[1])+'</span>':m[2]?'<span class="tk-num">'+m[2]+'</span>':'<span class="tk-kw">'+esc(m[0])+'</span>';
+        last=m.index+m[0].length;
+      }
+      l=out+esc(raw.slice(last));
+    }
+    return CRUCIAL_RX.test(raw)?'<span class="tk-crucial">'+l+'</span>':l;
+  }).join('\n');
+}
+function calloutClass(t){
+  if(/\b(jangan|dilarang|bahaya|danger|never)\b/i.test(t))return 'callout-danger';
+  if(/\b(penting|wajib|harus|perhatian|warning|peringatan)\b/i.test(t))return 'callout-warn';
+  if(/\b(catatan|note:|tips?:)\b/i.test(t))return 'callout-note';
+  return '';
+}
+const PV_BLOCKS=[];               
+const PV_LANGS=['html','htm','js','javascript'];
+const EXEC_BLOCKS=[];             
+const EXEC_LANGS=['python','python3','bash','sh'];
+function pvDoc(lang,code){        
+  if(lang==='html'||lang==='htm')return code;
+  const safe=code.replace(/<\/script/gi,'<\\/script');   
+  return '<!doctype html><html><head><meta charset="utf-8"><style>body{font:14px system-ui;color:#eee;background:#111;padding:12px}</style></head>'+
+    '<body><script>'+safe+'<\/script></body></html>';
+}
+function md(src){
+  const blocks=[];
+  let s=String(src).replace(/```([\w+-]*)[^\S\n]*\n?([\s\S]*?)(?:```|$)/g,(m,l,c)=>{blocks.push({lang:(l||'').toLowerCase(),content:c.replace(/\n$/,'')});return '\u0000'+(blocks.length-1)+'\u0000';});
+  s=esc(s);
+  const inl=t=>t.replace(/`([^`\n]+)`/g,'<code>$1</code>')
+    .replace(/\*\*([^*\n]+)\*\*/g,'<b>$1</b>')
+    .replace(/(^|[^*\w])\*([^*\n]+)\*(?!\w)/g,'$1<i>$2</i>');
+  const out=[];let list=null,para=[];
+  const flushP=()=>{
+    if(para.length){
+      const cls=calloutClass(para.join(' '));
+      out.push('<'+(cls?'div class="callout '+cls+'"':'p')+'>'+para.map(inl).join('<br>')+'</'+(cls?'div':'p')+'>');
+      para=[];
+    }
+  };
+  const flushL=()=>{if(list){out.push('</'+list+'>');list=null;}};
+  const splitRow=row=>{let r=row.trim();if(r.startsWith('|'))r=r.slice(1);if(r.endsWith('|'))r=r.slice(0,-1);return r.split('|').map(c=>c.trim());};
+  const isSep=l=>{const t=l.trim();return t!==''&&/^[\s|:-]+$/.test(t)&&t.includes('-');};
+  const renderTable=(head,aligns,rows)=>{
+    const st=i=>aligns[i]?' style="text-align:'+aligns[i]+'"':'';
+    const th=head.map((c,i)=>'<th'+st(i)+'>'+inl(c)+'</th>').join('');
+    const trs=rows.map(r=>'<tr>'+head.map((_,i)=>'<td'+st(i)+'>'+inl(r[i]||'')+'</td>').join('')+'</tr>').join('');
+    return '<div class="tbl-wrap"><table><thead><tr>'+th+'</tr></thead><tbody>'+trs+'</tbody></table></div>';
+  };
+  const lines=s.split('\n');
+  for(let li=0;li<lines.length;li++){
+    const line=lines[li];let m;
+    if(line.includes('|')&&lines[li+1]!==undefined&&isSep(lines[li+1])){
+      flushP();flushL();
+      const head=splitRow(line);
+      const aligns=splitRow(lines[li+1]).map(c=>{const t=c.trim();
+        if(/^:-+:$/.test(t))return 'center';if(/^-+:$/.test(t))return 'right';if(/^:-+$/.test(t))return 'left';return '';});
+      li+=2;const rows=[];
+      while(li<lines.length&&lines[li].includes('|')&&lines[li].trim()!==''){rows.push(splitRow(lines[li]));li++;}
+      li--; 
+      out.push(renderTable(head,aligns,rows));
+    }
+    else if(/^\u0000\d+\u0000$/.test(line.trim())){flushP();flushL();out.push(line.trim());}
+    else if((m=line.match(/^\s{0,3}(#{1,4})\s+(.*)$/))){flushP();flushL();out.push('<h5>'+inl(m[2])+'</h5>');}
+    else if((m=line.match(/^\s*([-*•]|\d+[.)])\s+(.*)$/))){
+      flushP();const t=/\d/.test(m[1])?'ol':'ul';
+      if(list!==t){flushL();out.push('<'+t+'>');list=t;}
+      out.push('<li>'+inl(m[2])+'</li>');
+    }
+    else if(!line.trim()){flushP();flushL();}
+    else{flushL();para.push(line);}
+  }
+  flushP();flushL();
+  return out.join('').replace(/\u0000(\d+)\u0000/g,(m,i)=>{
+    const b=blocks[+i];
+    if(b.lang==='mermaid')return '<div class="mermaid-wrap"><div class="mermaid">'+esc(b.content)+'</div></div>';
+    const bisaPreview=PV_LANGS.includes(b.lang);
+    let pvIdx=-1,pvBtn='',pvWrap='';
+    if(bisaPreview){
+      pvIdx=PV_BLOCKS.findIndex(x=>x.lang===b.lang&&x.content===b.content);if(pvIdx<0){pvIdx=PV_BLOCKS.length;PV_BLOCKS.push(b);}
+      pvBtn='<button class="cp" data-act="preview-code" data-pv="'+pvIdx+'" type="button">▶ Preview</button>';
+      pvWrap='<div class="pv-wrap hidden" data-pv-wrap="'+pvIdx+'"></div>';
+    }
+    const bisaExec=EXEC_LANGS.includes(b.lang);
+    let execIdx=-1,execBtn='',execWrap='';
+    if(bisaExec){
+      execIdx=EXEC_BLOCKS.findIndex(x=>x.lang===b.lang&&x.content===b.content);if(execIdx<0){execIdx=EXEC_BLOCKS.length;EXEC_BLOCKS.push(b);}
+      execBtn='<button class="cp cp-exec" data-act="exec-code" data-exec="'+execIdx+'" type="button">🚀 Jalankan</button>';
+      execWrap='<div class="exec-wrap hidden" data-exec-wrap="'+execIdx+'"></div>';
+    }
+    return '<div class="codebox"><div class="codehd"><span class="codelang">'+esc(b.lang||'code')+'</span>'+
+      '<span class="codehd-btns">'+pvBtn+execBtn+'<button class="cp" data-act="cp-code" type="button">Salin</button></span></div>'+
+      '<pre><code>'+hlCode(b.content)+'</code></pre>'+pvWrap+execWrap+'</div>';
+  });
+}
+
+
+function extFor(lang){
+  const map={js:'.js',javascript:'.js',jsx:'.jsx',ts:'.ts',typescript:'.ts',tsx:'.tsx',py:'.py',python:'.py',
+    html:'.html',htm:'.html',css:'.css',scss:'.scss',json:'.json',yaml:'.yml',yml:'.yml',sh:'.sh',bash:'.sh',
+    sql:'.sql',java:'.java',c:'.c',cpp:'.cpp','c++':'.cpp',cs:'.cs',go:'.go',rb:'.rb',php:'.php',rs:'.rs',
+    swift:'.swift',kt:'.kt',md:'.md',markdown:'.md',xml:'.xml',csv:'.csv',txt:'.txt',text:'.txt'};
+  if(map[lang]!==undefined)return map[lang];
+  return lang?'.'+lang:'.txt';
+}
+function extractFiles(text){
+  const out=[];const rx=/```([\w+-]*)[^\S\n]*\n([\s\S]*?)```/g;let m,i=0;
+  while((m=rx.exec(text))){
+    i++;const lang=(m[1]||'').toLowerCase();
+    let content=m[2].replace(/\n$/,'');const lines=content.split('\n');
+    const first=lines[0]||'';let name='';
+    const fm=first.match(/^(?:\/\/|#|--|<!--)?\s*(?:file(?:name)?:?\s*)?([\w.\-\/]+\.[A-Za-z0-9]{1,8})\s*(?:-->)?\s*$/);
+    if(fm){name=fm[1];lines.shift();content=lines.join('\n');}
+    if(!name)name='output-'+i+extFor(lang);
+    if(content.trim())out.push({name,content});
+  }
+  return out;
+}
+function looksLikeCode(t){
+  if(/<!DOCTYPE html|<html[\s>]|<script[\s>]/i.test(t))return true;
+  const hits=(t.match(/\b(function|const|let|var|def |import |class |#include|public |private |SELECT |INSERT |<\?php)\b/g)||[]).length;
+  const braces=(t.match(/[{};]/g)||[]).length;
+  return hits>=2||braces>=12;
+}
+function guessWholeExt(t){
+  if(/<!DOCTYPE html|<html[\s>]/i.test(t))return '.html';
+  if(/\bimport\b[\s\S]*?\bfrom\b|def\s+\w+\(|print\(/.test(t))return '.py';
+  if(/\bpackage\s+\w+;|public\s+class\s+/.test(t))return '.java';
+  if(/^\s*\{[\s\S]*\}\s*$/.test(t.trim())&&/"\s*:/.test(t))return '.json';
+  if(/function\s*\w*\s*\(|=>|document\.getElementById|const\s/.test(t))return '.js';
+  return '.txt';
+}
+function b64utf8(s){try{return btoa(unescape(encodeURIComponent(s)));}catch(e){return btoa(s);}}
+function dateShort(ts){
+  const d=ts?new Date(ts):new Date(),p=n=>String(n).padStart(2,'0');
+  return p(d.getDate())+'-'+p(d.getMonth()+1)+'-'+String(d.getFullYear()).slice(-2);
+}
+function filesHTML(files,ts){
+  if(!files.length)return '';
+  return '<div class="dls">'+files.map(f=>
+    '<a class="dl" download="'+esc(f.name)+'" href="data:text/plain;charset=utf-8;base64,'+b64utf8(f.content)+'">⬇ '+
+    '<span class="dlnm">'+esc(f.name)+'</span> <span class="dldate">('+dateShort(ts)+')</span></a>'
+  ).join('')+'</div>';
+}
+
+async function httpErr(r){
+  let m='';
+  try{const j=await r.json();m=(j.error&&j.error.message)||j.message||JSON.stringify(j).slice(0,160);}catch(e){}
+  const c=r.status;let h;
+  if(c===400&&/api key/i.test(m))h='API key tidak valid';
+  else if(c===401||c===403)h='API key salah atau tidak punya akses ke model ini';
+  else if(c===404)h='Model tidak ditemukan. Cek nama model di 🧠 pengaturan';
+  else if(c===429)h='Kuota atau rate limit habis. Tunggu sebentar lalu coba lagi';
+  else if(c>=500)h='Server AI sedang bermasalah (HTTP '+c+')';
+  else h='HTTP '+c;
+  return fr(h+(m?'\n'+m.slice(0,180):''));
+}
+function friendly(e){
+  if(e&&e.fr)return e.message;
+  if(e&&e.name==='AbortError')return 'Dibatalkan';
+  if(e instanceof TypeError)return 'Gagal terhubung. Cek internet, atau endpoint menolak akses dari browser (CORS).';
+  return (e&&e.message)||'Error tidak diketahui';
+}
+async function readSSE(r,onData){
+  const rd=r.body.getReader(),dec=new TextDecoder();let buf='';
+  const feed=l=>{l=l.trim();if(!l.startsWith('data:'))return;const d=l.slice(5).trim();if(d&&d!=='[DONE]')onData(d);};
+  for(;;){
+    const {done,value}=await rd.read();if(done)break;
+    buf+=dec.decode(value,{stream:true});
+    const lines=buf.split('\n');buf=lines.pop();
+    lines.forEach(feed);
+  }
+  buf+=dec.decode();feed(buf);
+}
+
+
+async function ragSearch(q,k){
+  const base=(aiX.sv||'').trim().replace(/\/+$/,'');
+  if(!base)throw fr('URL AI Tools Slave belum diisi. Buka ⚙ di panel AI → Tools opsional.');
+  const ac=new AbortController(),to=setTimeout(()=>ac.abort(),8000);
+  try{
+    const r=await fetch(base+'/api/rag/search?q='+encodeURIComponent(q)+'&k='+(k||5),{signal:ac.signal});
+    if(!r.ok)throw await httpErr(r);
+    const j=await r.json();
+    return j.results||[];
+  }finally{clearTimeout(to);}
+}
+async function ragAdd(text){
+  const base=(aiX.sv||'').trim().replace(/\/+$/,'');
+  if(!base)throw fr('URL AI Tools Slave belum diisi. Buka ⚙ di panel AI → Tools opsional.');
+  const r=await fetch(base+'/api/rag/add',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({text})});
+  if(!r.ok)throw await httpErr(r);
+  return await r.json();
+}
+function buildRagCtx(results){
+  if(!results.length)return '';
+  return '[Catatan tersimpan di RAG store yang relevan — pakai sebagai referensi]\n'+
+    results.map((r,i)=>(i+1)+'. (skor '+r.score+') '+r.text).join('\n\n');
+}
+
+
+async function runSandboxCode(lang,code){
+  const base=(aiX.sv||'').trim().replace(/\/+$/,'');
+  if(!base)throw fr('URL AI Tools Slave belum diisi. Buka ⚙ di panel AI → Tools opsional.');
+  const ac=new AbortController(),to=setTimeout(()=>ac.abort(),185000); 
+  try{
+    const r=await fetch(base+'/api/run',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({lang,code}),signal:ac.signal});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok)throw fr(j.error||('HTTP '+r.status));
+    return j;
+  }finally{clearTimeout(to);}
+}
+function execResultHTML(res){
+  const st=res.timeout?'⏱️ Timeout (3 menit)':(res.exit_code===0?'✓ Selesai':'✗ Exit code '+res.exit_code);
+  const cls=(res.timeout||res.exit_code!==0)?'exec-err':'exec-ok';
+  let h='<div class="exec-out '+cls+'">'+st+' · '+res.durasi_detik+'s</div>';
+  if(res.stdout)h+='<pre class="exec-pre">'+esc(res.stdout)+'</pre>';
+  if(res.stderr)h+='<pre class="exec-pre exec-stderr">'+esc(res.stderr)+'</pre>';
+  if(!res.stdout&&!res.stderr)h+='<div class="exec-out">(tidak ada output)</div>';
   return h;
 }
-function addMsg(role, text) {
+
+
+async function searchHttpErr(r){
+  
+  
+  
+  let j=null;try{j=await r.json();}catch(e){}
+  const m=(j&&j.error&&j.error.message)||'';
+  const c=r.status;let h;
+  if(c===400)h='Request salah — cek lagi Search Engine ID (cx), mungkin formatnya keliru';
+  else if(c===403){
+    if(/referer|referrer/i.test(m))h='API key dibatasi "HTTP referrer" di Google Cloud Console, tapi app ini dibuka dari file lokal (nggak kirim referrer) jadi ditolak. Perbaiki: Credentials → edit key ini → Application restrictions → pilih "None"';
+    else if(/has not been used|disabled|it is disabled|enable/i.test(m))h='Custom Search API belum diaktifkan di project Google Cloud ini. Perbaiki: APIs & Services → Library → cari "Custom Search API" → Enable';
+    else if(/billing/i.test(m))h='Project Google Cloud ini perlu billing account aktif dulu (tetap gratis selama di bawah 100 query/hari)';
+    else h='Google menolak akses (403) — bukan berarti key-nya pasti salah, baca detail di bawah';
+  }
+  else if(c===429)h='Kuota API Search habis (gratis cuma 100 query/hari) atau kena rate limit. Tunggu reset harian atau aktifkan billing';
+  else if(c===404)h='Search Engine ID (cx) kemungkinan salah/tidak ditemukan';
+  else h='HTTP '+c;
+  return fr(h+(m?'\n↳ Pesan asli Google: '+m.slice(0,200):''));
+}
+async function webSearch(q){
+  if(!aiX.sk.trim()||!aiX.scx.trim())throw fr('Search API key / Search Engine ID belum diisi. Buka ⚙ di panel AI → Tools opsional.');
+  const url='https://www.googleapis.com/customsearch/v1?key='+encodeURIComponent(aiX.sk.trim())+
+    '&cx='+encodeURIComponent(aiX.scx.trim())+'&num=5&q='+encodeURIComponent(q);
+  const r=await fetch(url);
+  if(!r.ok)throw await searchHttpErr(r);
+  const j=await r.json();
+  if(j.error)throw fr((j.error.message)||'Error dari Search API');
+  return (j.items||[]).slice(0,5).map(it=>({title:it.title||it.link,link:it.link,snippet:it.snippet||''}));
+}
+function buildSearchCtx(results,q){
+  if(!results.length)return '';
+  return '[Hasil pencarian web utk "'+q+'" — pakai sebagai referensi terkini, sebutkan sumber kalau relevan]\n'+
+    results.map((r,i)=>(i+1)+'. '+r.title+'\n'+r.snippet+'\nURL: '+r.link).join('\n\n');
+}
+
+function mermaidRun(root) {
+  const nodes = root.querySelectorAll('.mermaid:not([data-done])'); if (!nodes.length) return;
+  const go = () => { try { window.mermaid.initialize({ startOnLoad:false, theme:'dark', securityLevel:'strict' }); nodes.forEach(n => n.dataset.done = '1'); window.mermaid.run({ nodes }); } catch (e) {} };
+  if (window.mermaid) { go(); return; }
+  if (window.__mmLoading) return; window.__mmLoading = true;
+  const sc = document.createElement('script'); sc.src = 'https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js';
+  sc.onload = () => { window.__mmLoading = false; go(); }; sc.onerror = () => { window.__mmLoading = false; };
+  document.head.appendChild(sc);
+}
+return { md, extractFiles, filesHTML, httpErr, friendly, readSSE, ragSearch, webSearch, buildRagCtx, buildSearchCtx, runSandboxCode, execResultHTML, pvDoc, PV_BLOCKS, EXEC_BLOCKS, copyText, toast, mermaidRun, esc, escA, aiX };
+})();
+const { md, extractFiles, filesHTML, httpErr, friendly, ragSearch, webSearch, buildRagCtx, buildSearchCtx, runSandboxCode, execResultHTML, pvDoc, PV_BLOCKS, EXEC_BLOCKS, copyText, mermaidRun, aiX } = AIC;
+function mdLite(s) { return md(s); }
+function addMsg(role, text, who) {
   const d = document.createElement('div'); d.className = 'ai-msg ' + role;
   if (role !== 'user') {
-    const av = document.createElement('div'); av.className = 'ai-avatar'; av.textContent = '✦';
+    const av = document.createElement('div'); av.className = 'ai-avatar'; if (who) av.textContent = who.charAt(0); else { const e = document.createElement('span'); e.textContent = '🍀'; av.appendChild(e); } if (who && who.charAt(0) === 'B') av.classList.add('b');
     d.appendChild(av);
   }
-  const b = document.createElement('div'); b.className = 'ai-bubble';
-  b.innerHTML = role === 'user' ? escH(text) : mdLite(text);
+  const b = document.createElement('div'); b.className = 'ai-bubble' + (role === 'user' ? '' : ' md');
+  if (who) b.dataset.who = who;
+  b.innerHTML = role === 'user' ? escH(text) : md(text);
+  if (role !== 'user') b._raw = text;
   d.appendChild(b);
   $('aiLog').appendChild(d); $('aiLog').scrollTop = $('aiLog').scrollHeight;
   return b;
@@ -2396,7 +3107,7 @@ function addMsg(role, text) {
 const cfgMsg = t => { $('aiCfgMsg').textContent = t; };
 
 
-let aiAtts = [];   // {kind:'image'|'text', name, dataUrl?, text?}
+let aiAtts = [];   
 const TEXT_EXT = /\.(txt|csv|tsv|json|md|log)$/i;
 function readFileAs(f, mode) {
   return new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = rej; mode === 'text' ? r.readAsText(f) : r.readAsDataURL(f); });
@@ -2439,73 +3150,159 @@ async function addFiles(files) {
   renderAtts();
 }
 
+
+
+let aiChats = [], aiCur = '', aiCtrl = null, aiWebOn = false;
+try { aiChats = JSON.parse(store.get('ai_chats') || '[]') || []; } catch (e) { aiChats = []; }
+aiCur = store.get('ai_cur') || '';
+const aiChat = () => aiChats.find(c => c.id === aiCur);
+function aiSave() {
+  const c = aiChat(); if (!c) return;
+  c.hist = aiHist.slice(-20); c.msgs = c.msgs.slice(-60); c.ts = Date.now();
+  aiChats.sort((a, b) => b.ts - a.ts);
+  let arr = aiChats.slice(0, 20).map(x => ({ id:x.id, title:x.title, ts:x.ts, hist:x.hist, msgs:x.msgs }));
+  for (let k = 0; k < 6; k++) { try { localStorage.setItem('ai_chats', JSON.stringify(arr)); break; } catch (e) { arr = arr.slice(0, Math.max(1, arr.length - 4)); } }
+  store.set('ai_chats', JSON.stringify(arr)); store.set('ai_cur', aiCur);
+}
+const AI_WELCOME = 'Tanya aja soal chart, flow, atau berita. Atur model di ⚙.';
+function aiShow(c) {
+  $('aiLog').innerHTML = ''; aiHist = c ? (c.hist || []).slice() : [];
+  if (c && c.msgs.length) { c.msgs.forEach(m => addMsg(m.role, m.text, m.who)); $('aiQuick').classList.add('hide'); }
+  else { $('aiQuick').classList.remove('hide'); addMsg('assistant', AI_WELCOME); }
+  $('aiLog').querySelectorAll('.ai-bubble.md').forEach(b => { b.parentNode.dataset.done = '1'; mermaidRun(b); });
+}
+function aiNewChat() { if (aiBusy && aiCtrl) aiCtrl.abort(); aiCur = ''; store.set('ai_cur', ''); aiShow(null); $('aiHist').classList.remove('open'); }
+function aiRenderHist() {
+  const box = $('aiHist');
+  if (!aiChats.length) { box.innerHTML = '<div class="hi"><span style="color:var(--cl-muted)">Belum ada riwayat.</span></div>'; return; }
+  box.innerHTML = aiChats.slice().sort((a, b) => b.ts - a.ts).map(c => `<div class="hi${c.id === aiCur ? ' cur' : ''}" data-id="${escH(c.id)}"><span>${escH(c.title)}</span><small>${new Date(c.ts).toLocaleDateString('id-ID', { day:'2-digit', month:'short' })}</small><button type="button" data-del="${escH(c.id)}" title="Hapus">×</button></div>`).join('');
+}
+
+
+let aiMode = store.get('ai_mode') || 'serial';   
+const AI_MODE_LBL = { single:'◐ Tunggal', parallel:'⇉ Paralel', serial:'⇣ Seri' };
+function aiReady(C) { return !!(C.key && C.base && C.model); }
+const aiShort = C => String(C.model).replace(/^gpt/i, 'GPT');
+
+
+async function aiRunSide(C, msgs, bub, signal) {
+  let out = '', aborted = false, err = '';
+  const paint = () => { bub.innerHTML = md(out); const L = $('aiLog'); if (L.scrollHeight - L.scrollTop - L.clientHeight < 160) L.scrollTop = L.scrollHeight; };
+  try {
+    const r = await fetch(C.base + '/chat/completions', {
+      method:'POST', signal,
+      headers:{ 'Content-Type':'application/json', 'Authorization':'Bearer ' + C.key },
+      body: JSON.stringify(Object.assign({ model:C.model, messages:msgs, stream:true }, /^(gpt-5|gpt-6|o\d)/i.test(C.model) ? {} : { temperature:0.4 }))
+    });
+    if (!r.ok) throw await httpErr(r);
+    const ct = r.headers.get('content-type') || '';
+    if (ct.includes('event-stream') && r.body) {
+      await AIC.readSSE(r, d => {
+        let j; try { j = JSON.parse(d); } catch (e) { return; }
+        if (j.error) throw Object.assign(new Error(j.error.message || 'Error dari server AI'), { fr:true });
+        const dl = j.choices && j.choices[0] && j.choices[0].delta;
+        if (dl && dl.content) { out += dl.content; paint(); }
+      });
+    } else {
+      const j = await r.json();
+      if (j.error) throw Object.assign(new Error(j.error.message || 'Error dari server AI'), { fr:true });
+      out = (j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content) || '';
+      if (out) paint();
+    }
+  } catch (e) {
+    if (e && e.name === 'AbortError') aborted = true; else err = friendly(e);
+  }
+  return { out, aborted, err };
+}
+function aiFinishBubble(bub, res, sources) {
+  const { out, aborted, err } = res;
+  if (err && !out) { bub.classList.add('err'); bub.classList.remove('md'); bub.textContent = 'Gagal: ' + err; return ''; }
+  if (!out) { bub.innerHTML = '<i>' + (aborted ? '(dibatalkan)' : '(respons kosong)') + '</i>'; return ''; }
+  let txt = out; if (aborted) txt += '\n\n_(dihentikan)_';
+  bub._raw = txt;
+  let h = md(txt);
+  h += filesHTML(extractFiles(txt).filter(f => f.content.length >= 80), Date.now());
+  if (sources && sources.length) h += '<div class="srcs">Sumber web:' + sources.map(x => `<a href="${AIC.escA(x.link)}" target="_blank" rel="noopener noreferrer">${AIC.esc(x.title)}</a>`).join('') + '</div>';
+  h += '<div class="ai-acts"><button type="button" data-act="cp-ans">Salin jawaban</button></div>';
+  bub.innerHTML = h; mermaidRun(bub);
+  return txt;
+}
+
 async function aiSend(text) {
   text = (text || '').trim();
   const atts = aiAtts.slice();
   if ((!text && !atts.length) || aiBusy) return;
   if (!text) text = 'Tolong analisis lampiran ini.';
-  const C = aiCfg(), key = C.key, model = C.model;
-  if (!key || !C.base || !model) { $('aiCfg').classList.add('open'); cfgMsg('Lengkapi sumber AI, API key, dan model di sini, lalu klik Simpan.'); return; }
-  aiBusy = true; $('aiSend').disabled = true; $('aiIn').value = '';
-  $('aiQuick').classList.add('hide');
+  const A = aiCfg('a'), B = aiCfg('b');
+  let mode = aiMode;
+  if (!aiReady(A)) { $('aiCfg').classList.add('open'); cfgMsg('Lengkapi sumber AI, API key, dan model di sini, lalu klik Simpan.'); return; }
+  if (mode !== 'single' && !aiReady(B)) { $('aiCfg').classList.add('open'); cfgMsg('Mode ' + AI_MODE_LBL[mode] + ' butuh Model 2 + key (key 2 atau key 1). Lengkapi lalu Simpan.'); return; }
+  aiBusy = true; aiCtrl = new AbortController();
+  const sendBtn = $('aiSend'); sendBtn.textContent = '■'; sendBtn.title = 'Stop'; $('aiIn').value = '';
+  $('aiQuick').classList.add('hide'); $('aiHist').classList.remove('open');
   aiAtts = []; renderAtts();
+  let chat = aiChat();
+  if (!chat) { chat = { id:Date.now().toString(36), title:text.slice(0, 42), ts:Date.now(), hist:[], msgs:[] }; aiChats.unshift(chat); aiCur = chat.id; }
   const ub = addMsg('user', text);
   if (atts.length) {
     const w = document.createElement('div'); w.className = 'msg-att';
     atts.forEach(a => { if (a.kind === 'image') { const im = document.createElement('img'); im.src = a.dataUrl; w.appendChild(im); } else { const c = document.createElement('span'); c.className = 'fchip'; c.textContent = '📄 ' + a.name; w.appendChild(c); } });
     ub.appendChild(w);
   }
-  const bub = addMsg('assistant', '…');
+  const dual = mode !== 'single';
+  const whoA = dual ? 'A · ' + aiShort(A) : '', whoB = dual ? (mode === 'serial' ? 'B · audit & remake · ' : 'B · ') + aiShort(B) : '';
+  const bubA = addMsg('assistant', '…', whoA);
+  const bubB = mode === 'parallel' ? addMsg('assistant', '…', whoB) : null;
+  const ctxBlocks = []; let sources = null;
+  if (aiWebOn) {
+    AIC.toast('🔍 Mencari di web…');
+    try { sources = await webSearch(text); if (sources.length) ctxBlocks.push(buildSearchCtx(sources, text)); AIC.toast('Ditemukan ' + sources.length + ' sumber', 'ok'); }
+    catch (e) { AIC.toast('Web search gagal: ' + friendly(e), 'err'); }
+  }
   const sys = AI_SYS + ($('aiCtx').checked ? '\n\n=== SNAPSHOT TERMINAL (live) ===\n' + terminalSnapshot() : '\n\n(Snapshot terminal dimatikan oleh user.)');
   const imgs = atts.filter(a => a.kind === 'image'), txts = atts.filter(a => a.kind === 'text');
-  let fullText = text + txts.map(a => '\n\n--- File: ' + a.name + ' ---\n' + a.text).join('');
+  const fullText = (ctxBlocks.length ? ctxBlocks.join('\n\n') + '\n\n[Pertanyaan pengguna]\n' : '') + text + txts.map(a => '\n\n--- File: ' + a.name + ' ---\n' + a.text).join('');
   const userContent = imgs.length
     ? [{ type:'text', text:fullText }, ...imgs.map(a => ({ type:'image_url', image_url:{ url:a.dataUrl } }))]
     : fullText;
   const histText = text + atts.map(a => a.kind === 'image' ? '\n[gambar: ' + a.name + ']' : '\n[file: ' + a.name + ']\n' + a.text.slice(0, 3000)).join('');
-  const msgs = [{ role:'system', content:sys }, ...aiHist.slice(-10), { role:'user', content:userContent }];
-  let out = '';
-  try {
-    const r = await fetch(C.base + '/chat/completions', {
-      method:'POST',
-      headers:{ 'Content-Type':'application/json', 'Authorization':'Bearer ' + key },
-      body: JSON.stringify({ model, messages:msgs, stream:true, temperature:0.4 })
-    });
-    if (!r.ok) { let t = ''; try { t = await r.text(); } catch (e) {} throw new Error('HTTP ' + r.status + (t ? ' · ' + t.slice(0, 220) : '')); }
-    const ct = r.headers.get('content-type') || '';
-    if (ct.includes('event-stream') && r.body) {
-      const rd = r.body.getReader(), dec = new TextDecoder(); let buf = '';
-      while (true) {
-        const { done, value } = await rd.read(); if (done) break;
-        buf += dec.decode(value, { stream:true });
-        let i;
-        while ((i = buf.indexOf('\n')) >= 0) {
-          const line = buf.slice(0, i).trim(); buf = buf.slice(i + 1);
-          if (!line.startsWith('data:')) continue;
-          const d = line.slice(5).trim(); if (d === '[DONE]') continue;
-          try {
-            const j = JSON.parse(d), dl = j.choices && j.choices[0] && j.choices[0].delta;
-            if (dl && dl.content) { out += dl.content; bub.innerHTML = mdLite(out); $('aiLog').scrollTop = $('aiLog').scrollHeight; }
-          } catch (e) {}
-        }
-      }
-    } else {
-      const j = await r.json();
-      out = (j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content) || '';
-      if (out) bub.innerHTML = mdLite(out);
+  const shownUser = text + atts.map(a => '\n' + (a.kind === 'image' ? '🖼 ' : '📄 ') + a.name).join('');
+  const hist = aiHist.slice(-10);
+  const msgsFor = content => [{ role:'system', content:sys }, ...hist, { role:'user', content }];
+  const saved = [{ role:'user', text:shownUser }];
+  let finalOut = '';
+  if (mode === 'parallel') {
+    const [ra, rb] = await Promise.all([ aiRunSide(A, msgsFor(userContent), bubA, aiCtrl.signal), aiRunSide(B, msgsFor(userContent), bubB, aiCtrl.signal) ]);
+    const ta = aiFinishBubble(bubA, ra, sources), tb = aiFinishBubble(bubB, rb, null);
+    if (ta) saved.push({ role:'assistant', text:ta, who:whoA }); if (tb) saved.push({ role:'assistant', text:tb, who:whoB });
+    finalOut = ta || tb;
+  } else {
+    const ra = await aiRunSide(A, msgsFor(userContent), bubA, aiCtrl.signal);
+    const ta = aiFinishBubble(bubA, ra, sources);
+    if (ta) saved.push({ role:'assistant', text:ta, who:whoA });
+    finalOut = ta;
+    if (mode === 'serial' && ta && !ra.aborted) {
+      const bubS = addMsg('assistant', '…', whoB);
+      const audit = 'Permintaan asli dari pengguna:\n"' + text + '"\n\n' +
+        'Berikut hasil kerja AI pertama (' + aiShort(A) + ') atas permintaan tersebut (bisa berupa analisis, kode, data, dokumen, atau bentuk lain):\n\n' + ta + '\n\n' +
+        'Tugas Anda sebagai AI kedua — AUDIT, PERBAIKI, dan REMAKE hasil di atas, mencakup 3 aspek:\n' +
+        '1. FUNGSI/AKURASI: cek apakah logika, angka, dan langkah sudah benar dan sesuai SNAPSHOT TERMINAL; perbaiki kesalahan atau klaim yang tidak didukung data.\n' +
+        '2. DETAIL: lengkapi bagian yang kurang mendalam, tambahkan skenario/risiko yang terlewat, perkuat analisis.\n' +
+        '3. KEJELASAN: rapikan struktur dan presentasi agar ringkas dan profesional.\n\n' +
+        'Jangan hanya menambal sebagian kecil — susun ulang bagian yang perlu dibuat lebih baik, lalu berikan VERSI LENGKAP HASIL AKHIR (bukan sekadar komentar). Tutup dengan ringkasan singkat perubahan yang Anda lakukan.';
+      const rb = await aiRunSide(B, msgsFor(audit), bubS, aiCtrl.signal);
+      const tb = aiFinishBubble(bubS, rb, null);
+      if (tb) { saved.push({ role:'assistant', text:tb, who:whoB }); finalOut = tb; }
     }
-    if (!out) bub.innerHTML = '<i>(respons kosong)</i>';
-    else aiHist.push({ role:'user', content:histText }, { role:'assistant', content:out });
-  } catch (e) {
-    const m = String(e.message || e);
-    bub.classList.add('err');
-    bub.textContent = 'Gagal: ' + m + (/failed to fetch|networkerror|load failed/i.test(m)
-      ? ' — kemungkinan koneksi terputus atau server AI memblokir panggilan langsung dari browser (CORS). Cek key/model/koneksi, atau pakai proxy sendiri.' : '');
-  } finally {
-    aiBusy = false; $('aiSend').disabled = false; $('aiLog').scrollTop = $('aiLog').scrollHeight;
   }
+  if (finalOut) {
+    aiHist.push({ role:'user', content:histText }, { role:'assistant', content:finalOut });
+    chat.msgs.push(...saved);
+    aiSave();
+  }
+  aiBusy = false; aiCtrl = null; sendBtn.textContent = '↑'; sendBtn.title = 'Kirim';
+  $('aiLog').scrollTop = $('aiLog').scrollHeight;
 }
-
 function renderModelChips(list, current) {
   $('modelChips').innerHTML = list.map(m =>
     `<button type="button" class="model-chip${m === current ? ' active' : ''}" data-m="${escH(m)}">${escH(m)}</button>`
@@ -2516,6 +3313,15 @@ function renderModelChips(list, current) {
     store.set('ai_model_' + p, b.dataset.m);
     $('modelChips').querySelectorAll('.model-chip').forEach(x => x.classList.toggle('active', x === b));
     cfgMsg('Model diganti ke ' + b.dataset.m + '.');
+  });
+}
+function renderModelChips2(list, current) {
+  const box = $('modelChips2');
+  box.innerHTML = list.map(m => `<button type="button" class="model-chip${m === current ? ' active' : ''}" data-m="${escH(m)}">${escH(m)}</button>`).join('');
+  box.querySelectorAll('.model-chip').forEach(b => b.onclick = () => {
+    $('aiModel2').value = b.dataset.m; store.set('ai_model_mixroute_2', b.dataset.m);
+    box.querySelectorAll('.model-chip').forEach(x => x.classList.toggle('active', x === b));
+    cfgMsg('Model 2 diganti ke ' + b.dataset.m + '.');
   });
 }
 (function initAi() {
@@ -2535,7 +3341,7 @@ function renderModelChips(list, current) {
   load();
   sel.onchange = () => { store.set('ai_prov', sel.value); load(); cfgMsg(''); };
   $('aiCtx').onchange = () => store.set('ai_ctx', $('aiCtx').checked ? '1' : '0');
-  addMsg('assistant', 'Halo! Saya analis terminal ini. Saya bisa membaca chart, indikator, netflow, tekanan buy/sell 11 exchange (termasuk porsi global), kalender ekonomi, dan berita yang sedang tampil. Tanya apa saja atau minta strategi. Klik ⚙ untuk memilih sumber AI, API key, dan model.');
+  
   $('aiCfgBtn').onclick = () => $('aiCfg').classList.toggle('open');
   $('aiSaveBtn').onclick = () => {
     const p = sel.value, d = AI_PROVIDERS[p];
@@ -2544,6 +3350,13 @@ function renderModelChips(list, current) {
     store.set('ai_key_' + p, $('aiKey').value.trim());
     store.set('ai_model_' + p, ($('aiModel').value || d.model).trim());
     store.set('ai_ctx', $('aiCtx').checked ? '1' : '0');
+    { const p2 = sel2.value; store.set('ai_prov_2', p2);
+      if (p2 === 'custom') store.set('ai_base_custom_2', $('aiBase2').value.trim());
+      store.set('ai_key_' + p2 + '_2', $('aiKey2').value.trim());
+      store.set('ai_model_' + p2 + '_2', ($('aiModel2').value || AI_PROVIDERS[p2].model2 || AI_PROVIDERS[p2].model).trim());
+    }
+    store.set('ai_sk', $('aiSk').value.trim()); store.set('ai_scx', $('aiScx').value.trim());
+    if (!aiX.sk || !aiX.scx) { aiWebOn = false; $('aiWeb').checked = false; } else if ($('aiWeb').checked) { aiWebOn = true; }
     cfgMsg('Tersimpan di browser ini.');
     if ($('aiKey').value.trim()) setTimeout(() => $('aiCfg').classList.remove('open'), 700);
   };
@@ -2562,21 +3375,209 @@ function renderModelChips(list, current) {
       const ids = arr.filter(isFree).map(m => m.id);
       d.free.forEach(m => { if (!ids.includes(m)) ids.unshift(m); });
       $('aiModelList').innerHTML = ids.map(m => `<option value="${escH(m)}">`).join('');
-      renderModelChips(ids, $('aiModel').value);
+      renderModelChips(ids, $('aiModel').value); renderModelChips2(ids, $('aiModel2').value);
       cfgMsg(arr.some(m => m.pricing) || ids.length > d.free.length
         ? ids.length + ' model gratis di daftar (ketik/pilih di kolom Model).'
         : 'API tidak memberi info harga per model; hanya model gratis yang diketahui yang ditampilkan. Model lain bisa memotong saldo.');
     } catch (e) { cfgMsg('Gagal memuat model: ' + (e.message || e)); }
   };
+  
+  const sel2 = $('aiProv2');
+  sel2.innerHTML = Object.keys(AI_PROVIDERS).map(k => `<option value="${k}">${escH(AI_PROVIDERS[k].name)}</option>`).join('');
+  const load2 = () => {
+    const C = aiCfg('b'), d = C.d;
+    sel2.value = C.p; $('aiBaseWrap2').style.display = C.p === 'custom' ? 'flex' : 'none';
+    $('aiBase2').value = store.get('ai_base_custom_2');
+    $('aiKey2').value = store.get('ai_key_' + C.p + '_2'); $('aiModel2').value = C.model;
+    $('aiModelList2').innerHTML = d.free.map(m => `<option value="${escH(m)}">`).join('');
+    renderModelChips2(d.free, C.model);
+  };
+  load2();
+  sel2.onchange = () => { store.set('ai_prov_2', sel2.value); load2(); };
+  const modeSync = () => { $('aiModeBtn').textContent = AI_MODE_LBL[aiMode] + ' ▾'; $('aiModeBtn').classList.toggle('on', aiMode !== 'single'); };
+  modeSync();
+  const MODE_INFO = { serial:['⇣ Seri','AI #2 mengaudit & memperbaiki hasil AI #1'], parallel:['⇉ Paralel','2 AI menjawab bersamaan'], single:['◐ Tunggal','1 AI saja'] };
+  const menu = $('aiModeMenu');
+  const menuRender = () => { menu.innerHTML = ['single','serial','parallel'].map(k => `<button type="button" data-mode="${k}" class="${k === aiMode ? 'on' : ''}"><b>${MODE_INFO[k][0]}</b><small>${MODE_INFO[k][1]}</small></button>`).join(''); };
+  $('aiModeBtn').onclick = e => { e.stopPropagation(); menuRender(); menu.classList.toggle('open'); };
+  menu.onclick = e => {
+    const b = e.target.closest('[data-mode]'); if (!b) return;
+    aiMode = b.dataset.mode; store.set('ai_mode', aiMode); modeSync(); menu.classList.remove('open');
+  };
+  document.addEventListener('click', e => { if (!menu.contains(e.target)) menu.classList.remove('open'); });
   $('aiPlus').onclick = () => $('aiFile').click();
   $('aiFile').onchange = async e => { const fs = Array.from(e.target.files || []); e.target.value = ''; await addFiles(fs); };
   $('aiIn').addEventListener('paste', e => { const fs = Array.from((e.clipboardData && e.clipboardData.files) || []); if (fs.length) { e.preventDefault(); addFiles(fs); } });
-  $('aiSend').onclick = () => aiSend($('aiIn').value);
+  $('aiSend').onclick = () => { if (aiBusy && aiCtrl) aiCtrl.abort(); else aiSend($('aiIn').value); };
   $('aiIn').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); aiSend($('aiIn').value); } });
-  $('aiClear').onclick = () => { aiHist = []; $('aiLog').innerHTML = ''; $('aiQuick').classList.remove('hide'); addMsg('assistant', 'Chat dibersihkan. Silakan tanya lagi.'); };
+  $('aiClear').onclick = () => {
+    ['ai_key_mixroute','ai_key_mixroute_2','mx_key','ai_sk','ai_scx'].forEach(k => { store.set(k, ''); try { localStorage.removeItem(k); } catch (e) {} });
+    ['aiKey','aiKey2','aiSk','aiScx'].forEach(id => { $(id).value = ''; });
+    aiWebOn = false; $('aiWeb').checked = false; store.set('ai_web', '0');
+    cfgMsg('Semua API key dihapus dari browser ini.');
+  };
+  $('aiNew').onclick = aiNewChat;
+  $('aiHistBtn').onclick = () => { const b = $('aiHist'); b.classList.toggle('open'); if (b.classList.contains('open')) aiRenderHist(); };
+  $('aiHist').onclick = e => {
+    const del = e.target.closest('[data-del]');
+    if (del) { aiChats = aiChats.filter(c => c.id !== del.dataset.del); store.set('ai_chats', JSON.stringify(aiChats)); if (aiCur === del.dataset.del) { aiCur = ''; store.set('ai_cur', ''); aiShow(null); } aiRenderHist(); return; }
+    const it = e.target.closest('.hi[data-id]'); if (!it) return;
+    aiCur = it.dataset.id; store.set('ai_cur', aiCur); aiShow(aiChat()); $('aiHist').classList.remove('open');
+  };
+  aiWebOn = store.get('ai_web') === '1' && !!aiX.sk && !!aiX.scx; $('aiWeb').checked = aiWebOn;
+  $('aiWeb').onchange = () => {
+    if ($('aiWeb').checked && (!$('aiSk').value.trim() || !$('aiScx').value.trim())) { $('aiWeb').checked = false; cfgMsg('Isi Search API key & Engine ID dulu.'); return; }
+    aiWebOn = $('aiWeb').checked; store.set('ai_web', aiWebOn ? '1' : '0');
+  };
+  $('aiSk').value = store.get('ai_sk'); $('aiScx').value = store.get('ai_scx');
+  $('aiLog').addEventListener('click', e => {
+    const b = e.target.closest('[data-act]'); if (!b) return;
+    const act = b.dataset.act, log = $('aiLog');
+    if (act === 'cp-code') { const box = b.closest('.codebox'), code = box && box.querySelector('code'); copyText(code ? code.textContent : ''); }
+    else if (act === 'cp-ans') { const bb = b.closest('.ai-bubble'); copyText((bb && bb._raw) || ''); }
+    else if (act === 'preview-code') {
+      const idx = b.dataset.pv, blk = PV_BLOCKS[+idx], wrap = log.querySelector('[data-pv-wrap="' + idx + '"]'); if (!wrap || !blk) return;
+      const open = wrap.classList.contains('hidden');
+      if (open && !wrap.dataset.loaded) {
+        const f = document.createElement('iframe'); f.className = 'pv-frame';
+        f.setAttribute('sandbox', 'allow-scripts'); f.setAttribute('referrerpolicy', 'no-referrer'); f.srcdoc = pvDoc(blk.lang, blk.content);
+        wrap.appendChild(f); wrap.dataset.loaded = '1';
+      }
+      wrap.classList.toggle('hidden', !open); b.textContent = open ? '▲ Tutup preview' : '▶ Preview';
+    }
+    else if (act === 'exec-code') {
+      const idx = b.dataset.exec, blk = EXEC_BLOCKS[+idx], wrap = log.querySelector('[data-exec-wrap="' + idx + '"]'); if (!wrap || !blk) return;
+      if (wrap.classList.contains('hidden')) {
+        wrap.classList.remove('hidden');
+        wrap.innerHTML = aiX.sv
+          ? '<div class="exec-confirm">⚠️ Jalankan kode <b>' + AIC.esc(blk.lang) + '</b> ini di server sandbox (' + AIC.esc(aiX.sv) + ')? Timeout keras 3 menit.<div class="exec-confirm-btns"><button class="cp cp-acc" data-act="exec-run" data-exec="' + idx + '" type="button">✅ Jalankan</button><button class="cp" data-act="exec-cancel" data-exec="' + idx + '" type="button">❌ Batal</button></div></div>'
+          : '<div class="exec-confirm">Menjalankan kode butuh server sandbox (opsional). Isi URL server di ⚙ → Tools opsional. Tanpa server, chat tetap jalan penuh di browser, dan kode HTML/JS bisa di-<b>Preview</b>.</div>';
+      } else { wrap.classList.add('hidden'); wrap.innerHTML = ''; }
+    }
+    else if (act === 'exec-cancel') { const w = log.querySelector('[data-exec-wrap="' + b.dataset.exec + '"]'); if (w) { w.classList.add('hidden'); w.innerHTML = ''; } }
+    else if (act === 'exec-run') {
+      const idx = b.dataset.exec, blk = EXEC_BLOCKS[+idx], wrap = log.querySelector('[data-exec-wrap="' + idx + '"]'); if (!wrap || !blk) return;
+      wrap.innerHTML = '<div class="exec-out">⏳ Menjalankan… (maks 3 menit)</div>';
+      runSandboxCode(blk.lang, blk.content).then(res => { wrap.innerHTML = execResultHTML(res); }).catch(e => { wrap.innerHTML = '<div class="exec-out exec-err">✗ ' + AIC.esc(friendly(e)) + '</div>'; });
+    }
+  });
   document.querySelectorAll('#aiQuick button').forEach(b => { b.onclick = () => aiSend(b.dataset.q); });
+  aiShow(aiChat());
 })();
 
+
+
+
+
+
+
+const FH_KEY = 'cryptoFlowHist_v1';
+const FH_WINDOW_H = 24;
+function fhLoadStore() {
+  try { return JSON.parse(localStorage.getItem(FH_KEY)) || { symbols:{} }; } catch (e) { return { symbols:{} }; }
+}
+function fhSaveStore(store) {
+  try { localStorage.setItem(FH_KEY, JSON.stringify(store)); } catch (e) {  }
+}
+function fhTrimEntries(arr) {
+  const cutMin = Math.floor((Date.now() - FH_WINDOW_H * 3600000) / 60000);
+  return (arr || []).filter(e => e[0] >= cutMin);
+}
+function fhSnapshot() {
+  const store = fhLoadStore();
+  store.symbols = store.symbols || {};
+  const ex = { by:{ start:byStart, b:fhTrimEntries([...byBuckets.entries()]) } };
+  LIVE.forEach(st => { ex[st.p] = { start:st.startTs, b:fhTrimEntries([...st.buckets.entries()]) }; });
+  store.symbols[sym] = { t:Date.now(), ex };
+  const keys = Object.keys(store.symbols);
+  if (keys.length > 15) { keys.sort((a, b) => (store.symbols[a].t || 0) - (store.symbols[b].t || 0)); delete store.symbols[keys[0]]; }
+  const cut = Date.now() - FH_WINDOW_H * 3600000;
+  store.l1Feed = (l1Feed || []).filter(x => x && x.time >= cut);
+  store.l1SavedAt = Date.now();
+  fhSaveStore(store);
+}
+function fhRestoreSymbol(s) {
+  const store = fhLoadStore();
+  const rec = store.symbols && store.symbols[s];
+  if (!rec || !rec.ex) return;
+  const toMap = arr => new Map(fhTrimEntries(arr));
+  if (rec.ex.by && rec.ex.by.b && rec.ex.by.b.length) { byBuckets = toMap(rec.ex.by.b); byStart = rec.ex.by.start || Date.now(); bySym = s; }
+  LIVE.forEach(st => {
+    const e = rec.ex[st.p];
+    if (e && e.b && e.b.length) { st.buckets = toMap(e.b); st.startTs = e.start || Date.now(); st.keepSym = s; }
+  });
+  updateBybitVol(); LIVE.forEach(x => x.update());
+}
+function fhRestoreL1() {
+  const store = fhLoadStore();
+  if (Array.isArray(store.l1Feed) && store.l1Feed.length) {
+    const cut = Date.now() - FH_WINDOW_H * 3600000;
+    l1Feed = store.l1Feed.filter(x => x && x.time >= cut);
+  }
+}
+const FH_RESET_KEY = 'cryptoFlowHistResetDay';
+const FH_RESET_TZ = 'Asia/Jakarta';
+const FH_RESET_HOUR = 5;
+function fhJakartaNow() {
+  const parts = new Intl.DateTimeFormat('en-CA', { timeZone:FH_RESET_TZ, year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', hour12:false }).formatToParts(new Date());
+  const g = t => parts.find(p => p.type === t).value;
+  return { day:`${g('year')}-${g('month')}-${g('day')}`, hour:+g('hour') };
+}
+function fhCheckDailyReset() {
+  const now = fhJakartaNow();
+  if (now.hour < FH_RESET_HOUR) return;
+  if (localStorage.getItem(FH_RESET_KEY) === now.day) return;
+  localStorage.removeItem(FH_KEY);
+  byBuckets = new Map(); byIds = new Set(); byStart = Date.now();
+  LIVE.forEach(st => {
+    st.buckets = new Map(); st.startTs = Date.now(); st.keepSym = sym;
+    if ('seen' in st) st.seen = new Set();
+    if ('ids' in st) st.ids = new Set();
+  });
+  l1Feed = [];
+  localStorage.setItem(FH_RESET_KEY, now.day);
+  updateBybitVol(); LIVE.forEach(x => x.update()); scheduleFlow();
+}
+fhCheckDailyReset();
+setInterval(() => { fhCheckDailyReset(); fhSnapshot(); }, 30 * 1000);
+document.addEventListener('visibilitychange', () => { if (document.hidden) fhSnapshot(); else fhCheckDailyReset(); });
+window.addEventListener('pagehide', fhSnapshot);
+
+
+let lastTickMsg = Date.now(), lastKlineMsg = Date.now(), hiddenAt = 0, refreshBusy = false, lastResync = 0;
+function softRefresh(manual, force) {
+  if (refreshBusy) return;
+  refreshBusy = true; lastResync = Date.now();
+  $('refreshBtn').classList.add('spin');
+  try {
+    loadHistory(sym, tf);                                              
+    const bnOk = klineWs && klineWs.readyState === 1 && Date.now() - lastTickMsg < 20000;
+    if (force || !bnOk) { connectKlineWs(sym, tf); connectTickerWs(sym); }
+    loadHourlyCloses(sym); loadBinanceVol();
+    if (force || !byWs || byWs.readyState !== 1) startBybit(sym, true);
+    LIVE.forEach(st => { if (!st.bad && (force || !st.ws || st.ws.readyState !== 1)) st.begin(sym, true); });
+    if (domOn) domLoad();
+    loadNews();
+    if (Date.now() - calLastOk > 120000) loadCalendar();
+    if (Date.now() - dexLastTs > 45000) fetchAllDexPools();           
+    if (l1Loaded) { l1UpdatePrices(); l1PollBtc(); l1PollUtxoWhale(); l1PollSol(); l1PollTon(); l1PollTron(); L1_EVM_CHAINS.forEach(c => l1PollEvm(c)); }
+    scheduleFlow();
+  } catch (e) { console.error(e); }
+  setTimeout(() => { refreshBusy = false; $('refreshBtn').classList.remove('spin'); }, 2000);
+}
+$('refreshBtn').onclick = () => softRefresh(true, false);
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) { hiddenAt = Date.now(); return; }
+  const gap = hiddenAt ? Date.now() - hiddenAt : 0; hiddenAt = 0;
+  if (gap > 20000) softRefresh(false, true);                           
+});
+window.addEventListener('online', () => softRefresh(false, true));
+window.addEventListener('pageshow', e => { if (e.persisted) softRefresh(false, true); });
+setInterval(() => {                                                    
+  const now = Date.now();
+  const dead = !klineWs || klineWs.readyState > 1 || now - lastTickMsg > 25000;
+  if (dead && now - lastResync > 15000) softRefresh(false, false);
+}, 5000);
 
 (async function init() {
   await loadTopAssets();
@@ -2585,7 +3586,7 @@ function renderModelChips(list, current) {
   loadNews();
   setInterval(loadTopAssets, 60 * 60 * 1000);   
   setInterval(() => loadHourlyCloses(sym), 5 * 60 * 1000); 
-  setInterval(loadCalendar, 30 * 60 * 1000);    
+      
   setInterval(loadNews, 10 * 1000);             
   setInterval(loadBinanceVol, 15 * 1000);       
   setInterval(() => { updateBybitVol(); LIVE.forEach(x => x.update()); scheduleFlow(); }, 5 * 1000);
