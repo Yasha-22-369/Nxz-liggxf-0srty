@@ -383,6 +383,7 @@ select.asset-select{background:var(--bg);color:var(--text);border:1px solid var(
 }
 #tbPane{display:none;flex:1;min-height:0;flex-direction:column;font-size:.8rem}
 .ai-card.ai-blank #tbPane{display:flex}
+@media (min-width:981px){.ai-card.ai-card.ai-blank{overflow:clip}.ai-card.ai-blank #tbPane{flex:none;height:calc(100vh - 80px);max-height:calc(100% - 56px);position:sticky;top:56px}}
 .ai-card.ai-blank :is(#aiQuick,#aiCfg,#aiHist,#aiLog,.ai-bottom){display:none!important}
 .ai-card{transition:transform .2s}
 .ai-card.ai-flipping{transform:perspective(900px) rotateY(90deg)}
@@ -393,7 +394,11 @@ select.asset-select{background:var(--bg);color:var(--text);border:1px solid var(
 .tb-row{display:flex;justify-content:space-between;gap:8px;word-break:break-word;flex-shrink:0}
 .tb-row time,.tb-sys{color:var(--cl-muted);font-size:.7rem}
 .tb-sys{text-align:center}
-.tb-user{border-top:1px solid var(--cl-border)}
+.tb-user{border-top:1px solid var(--cl-border);flex-wrap:wrap}
+.tb-tools,#tbColors{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.tb-tools{margin-left:auto;justify-content:flex-end}
+#tbColors button{width:20px;height:20px;border-radius:50%;border:2px solid transparent;padding:0;cursor:pointer}
+#tbColors button[aria-pressed="true"]{border-color:var(--cl-bg);box-shadow:0 0 0 2px var(--cl-text)}
 #tbForm{display:flex;gap:8px;padding:10px 14px}
 #tbIn{flex:1;min-width:0;background:var(--cl-panel);border:1px solid var(--cl-border);color:var(--cl-text);border-radius:8px;padding:9px 12px;font:inherit}
 #tbForm button{background:var(--cl-accent);color:#0b0e11;border:0;border-radius:8px;padding:0 16px;font:inherit;font-weight:bold;cursor:pointer}
@@ -737,7 +742,7 @@ select.asset-select{background:var(--bg);color:var(--text);border:1px solid var(
       <div id="tbPane">
         <div class="tb-head"><span id="tbOnline">Belum terhubung</span></div>
         <div id="tbMsgs" aria-live="polite"><div class="tb-sys">Obrolan publik live, teks & emoji. Hanya 360 pesan terakhir yang ditampilkan.</div></div>
-        <div class="tb-user"><strong id="tbNick"></strong><button type="button" class="tf-btn" id="tbNickBtn">Ubah Nick</button></div>
+        <div class="tb-user"><strong id="tbNick"></strong><div class="tb-tools"><div id="tbColors" role="group" aria-label="Warna Nick"></div><button type="button" class="tf-btn" id="tbNickBtn">Ubah Nick</button></div></div>
         <form id="tbForm"><input type="text" id="tbIn" placeholder="Ketik pesan atau emoji..." maxlength="180" autocomplete="off" /><button type="submit">Kirim</button></form>
       </div>
       <div class="ai-log" id="aiLog"></div>
@@ -3773,9 +3778,22 @@ setInterval(() => {
   const colors = ['#38bdf8', '#facc15', '#c084fc', '#4ade80', '#fb923c', '#f472b6', '#2dd4bf'];
   const sid = keep('tb_session_id', () => 'uid_' + Date.now() + '_' + rnd(10000));
   let nick = keep('tb_anon_id', () => String.fromCharCode(97 + rnd(26), 97 + rnd(26)) + '0x' + Array.from({ length:9 + rnd(3) }, () => rnd(16).toString(16)).join(''));
-  const color = keep('tb_color', () => colors[rnd(colors.length)]);
+  let color = keep('tb_color', () => colors[rnd(colors.length)]);
   const showNick = () => { el('tbNick').textContent = nick; el('tbNick').style.color = color; };
   showNick();
+  const names = ['Biru', 'Kuning', 'Ungu', 'Hijau', 'Oranye', 'Pink', 'Tosca', 'Merah', 'Putih'];
+  const markColor = () => el('tbColors').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.c === color));
+  [...colors, '#f87171', '#ffffff'].forEach((c, i) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.dataset.c = c; b.style.background = c; b.title = names[i]; b.setAttribute('aria-label', 'Warna ' + names[i]);
+    b.onclick = () => {
+      color = c;
+      try { localStorage.setItem('tb_color', c); } catch (e) {}
+      showNick(); markColor();
+    };
+    el('tbColors').appendChild(b);
+  });
+  markColor();
 
   const users = new Map();
   let client = null, loading = false, lastSent = 0;
