@@ -443,8 +443,7 @@ select.asset-select{background:var(--bg);color:var(--text);border:1px solid var(
 #tbMenu .row2{display:flex;gap:6px}#tbMenu .row2 .tf-btn{flex:1}
 #tbMenu .tf-btn.gold{border-color:#F0B90B;color:#F0B90B}
 .tb-ai{background:rgba(240,185,11,.08);border-left:3px solid #F0B90B;padding:4px 8px;border-radius:4px}
-/* catur: panel melayang di tengah chat, papan persegi 1:1, tema kayu */
-#tbPane #chPane{position:absolute;inset:0;z-index:6;display:flex;align-items:center;justify-content:center;padding:0;pointer-events:none;overflow:visible;background:none}
+#tbPane #chPane{position:absolute;inset:0;z-index:6;display:flex;align-items:flex-start;justify-content:center;padding:8px 0 0;pointer-events:none;overflow:visible;background:none}
 #tbPane #chPane[hidden]{display:none}
 .ch-box{pointer-events:auto;width:max-content;max-width:100%;display:flex;flex-direction:column;gap:6px;padding:8px;background:rgba(28,18,10,.9);border:1px solid #5a3a1e;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.65)}
 #chInfo{color:#ecd9b4;font-size:.74rem;text-align:center;min-height:1.2em}
@@ -3828,7 +3827,7 @@ setInterval(() => {
 (function () {
   const $ = id => document.getElementById(id);
   const LV = [{ k:'beginner', n:'Beginner', pass:6.4 }, { k:'medium', n:'Medium', pass:7.5 }, { k:'inter', n:'Intermediate', pass:8.6 }];
-  const ITEMS = [   // bobot = nilai ceklist harian
+  const ITEMS = [
     { id:'baca', t:'Baca materi hari ini', w:3 },
     { id:'chart', t:'Latihan baca chart (tanpa AI) & catat 1 kesimpulan', w:3 },
     { id:'flow', t:'Cek Global Flow / berita, tulis 1 hal yang berubah', w:2 },
@@ -3837,20 +3836,20 @@ setInterval(() => {
   const TOT = ITEMS.reduce((a, b) => a + b.w, 0);
   const rd = () => { try { return JSON.parse(localStorage.getItem('trainee_v1')) || {}; } catch (e) { return {}; } };
   const wr = v => { try { localStorage.setItem('trainee_v1', JSON.stringify(v)); } catch (e) {} };
-  const dayKey = (t = Date.now()) => new Date(t + 7 * 3600e3 - 5 * 3600e3).toISOString().slice(0, 10);   // hari berganti 05:00 WIB
+  const dayKey = (t = Date.now()) => new Date(t + 7 * 3600e3 - 5 * 3600e3).toISOString().slice(0, 10);
   const dnum = k => Math.floor(Date.parse(k) / 864e5);
   let st = Object.assign({ lv:0, best:{}, start:'', days:{}, pass:[] }, rd());
   let view = st.lv, MAT = null;
   const save = () => wr(st);
   const dayScore = d => ITEMS.reduce((a, it) => a + (d && d[it.id] ? it.w : 0), 0) / TOT * 10;
-  function week() {   // 7 hari mulai st.start
+  function week() {
     if (!st.start) return [];
     return Array.from({ length:7 }, (_, i) => new Date((dnum(st.start) + i) * 864e5).toISOString().slice(0, 10));
   }
   function avg() { const w = week(); return w.length ? w.reduce((a, k) => a + dayScore(st.days[k]), 0) / 7 : 0; }
   function finish() {
     const w = week(), t = dayKey();
-    if (!w.length || t <= w[6]) return;      // minggu belum selesai
+    if (!w.length || t <= w[6]) return;
     const sc = avg(), L = LV[st.lv];
     st.best[L.k] = Math.max(st.best[L.k] || 0, +sc.toFixed(2));
     if (sc >= L.pass && st.lv < 2 && st.pass.indexOf(L.k) < 0) { st.pass.push(L.k); st.lv++; view = st.lv; }
@@ -3971,7 +3970,7 @@ setInterval(() => {
       name = document.createElement('strong'), time = document.createElement('time');
     row.className = 'tb-row' + (d.ai === 1 ? ' tb-ai' : '');
     name.style.color = d.color || '#38bdf8';
-    name.textContent = String(d.user).slice(0, 18) + ': ';
+    name.textContent = String(d.user).slice(0, d.ai === 1 ? 21 : 18) + ': ';
     body.append(name, String(d.text).slice(0, 180));
     time.textContent = new Date().toLocaleTimeString('id-ID', { hour:'2-digit', minute:'2-digit' });
     row.append(body, time);
@@ -3990,24 +3989,31 @@ setInterval(() => {
   const hist = () => 'tb_h_' + (room ? room.id : 'publik');
   const save = d => { if (read('tb_save', false)) write(hist(), read(hist(), []).concat({ user:d.user, color:d.color, text:d.text }).slice(-200)); };
   const restore = () => { box.querySelectorAll('.tb-row').forEach(r => r.remove()); if (read('tb_save', false)) read(hist(), []).forEach(append); };
-  const hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
-  const H = async t => hex(await crypto.subtle.digest('SHA-256', enc.encode(ROOM + '|' + t))).slice(0, 32);
+  const SYM = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@%^&*()-_=~.,;:';
+  const H = async t => {
+    const d = async x => new Uint8Array(await crypto.subtle.digest('SHA-512', enc.encode(x)));
+    const a = await d(ROOM + '|' + t), b = await d(t + '|' + ROOM + '|2');
+    return Array.from([...a, ...b], x => SYM[x % SYM.length]).join('');
+  };
   const PUB = { id:'publik', name:'Publik', root:BASE, pres:'/presence', max:999 };
   room = PUB;
   const sys = t => { const d = document.createElement('div'); d.className = 'tb-sys'; d.textContent = t; box.appendChild(d); box.scrollTop = box.scrollHeight; };
   const pend = new Map();
-  const probe = h => new Promise(res => {          // cek satu topic guild persis (tanpa wildcard)
-    const t = T_GL + h; let done = false;
+  const probe = h => probeT(T_GL + h);
+  const probeT = t => new Promise(res => {
+    let done = false;
     const fin = v => { if (done) return; done = true; pend.delete(t); try { client.unsubscribe(t); } catch (e) {} res(v); };
     pend.set(t, fin); client.subscribe(t); setTimeout(() => fin(null), 1800);
   });
+  let expT = 0;
   const myG = () => read('tb_guilds', []);
   const remember = g => { const l = myG().filter(x => x.id !== g.id); l.unshift(g); write('tb_guilds', l.slice(0, 20)); };
   async function enter(r) {
     if (!client || !client.connected) return alert('Belum terhubung ke server chat.');
     client.unsubscribe([T_CHAT, T_PRES, T_CH]);
     if (game && game.id) { leave(); game = null; showChess(false); }
-    room = r; key = r.key || null; users.clear();
+    room = r; key = r.key || null; users.clear(); clearTimeout(expT);
+    if (r.exp) expT = setTimeout(() => closeRoom(r, 'Waktu ruang habis, ruang dihapus.'), Math.max(0, Math.min(r.exp - Date.now(), 2e9)));
     T_CHAT = r.root + '/chat'; T_PRES = r.root + r.pres; T_CH = r.root + '/challenge';
     client.subscribe([T_CHAT, T_PRES, T_CH], () => pub(T_PRES, { sid, who:1 }));
     el('tbRoom').textContent = r.name; el('tbMenu').hidden = true; restore(); online();
@@ -4026,7 +4032,7 @@ setInterval(() => {
       write('tb_pw_' + g.id, pw);
     }
     remember(g);
-    await enter({ id:g.id, name:(g.chk ? '🔒 ' : '🌐 ') + g.name, root:BASE + '/g/' + g.id, pres:'/p', key:k, max:g.max, save:{ g:1, id:g.id, name:g.name, max:g.max, chk:g.chk, h:g.h, own:g.own } });
+    await enter({ id:g.id, name:(g.chk ? '🔒 ' : '🌐 ') + g.name, root:BASE + '/g/' + await H('gr|' + g.id), pres:'/p', key:k, max:g.max, owner:g.owner, gh:g.own ? g.h : null, save:{ g:1, id:g.id, name:g.name, max:g.max, chk:g.chk, h:g.h, own:g.own, owner:g.owner } });
   }
   async function create() {
     if (!client || !client.connected) return alert('Belum terhubung ke server chat.');
@@ -4039,7 +4045,7 @@ setInterval(() => {
     if (pw === null) return;
     const g = { id:Date.now().toString(36) + rnd(1e6).toString(36), max, owner:sid };
     if (pw) g.chk = await seal(await derive(pw, g.id), 'ok');
-    pub(T_GL + h, g, { retain:true, qos:1 });         // tidak ada daftar publik: hanya bisa ditemukan lewat nama persis
+    pub(T_GL + h, g, { retain:true, qos:1 });
     joinGuild({ ...g, name, h, own:true }, pw);
   }
   let found = null;
@@ -4049,22 +4055,44 @@ setInterval(() => {
     if (!name) return;
     status('Mencari...');
     const g = await probe(await H('gl|' + name.toLowerCase()));
-    found = g && g.id ? { ...g, name, h:await H('gl|' + name.toLowerCase()) } : null;   // tidak ketemu: tidak menampilkan apa pun
+    found = g && g.id ? { ...g, name, h:await H('gl|' + name.toLowerCase()) } : null;
     online(); menu();
   }
   const AL = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
   const normCode = c => String(c || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
-  async function pvEnter(code) {
+  const pvList = () => read('tb_pvs', []).filter(x => x && typeof x === 'object' && x.exp > Date.now());
+  const left = e => { const m = Math.max(0, Math.round((e - Date.now()) / 60000)); return m >= 60 ? Math.floor(m / 60) + ' jam ' + (m % 60) + ' mnt' : m + ' mnt'; };
+  async function pvEnter(code, opt) {
     const c = normCode(code);
     if (c.length !== 8) return alert('Kode harus 8 karakter.');
-    const h = await H('pv|' + c), k = await derive(c, 'pv' + ROOM), f = c.slice(0, 4) + '-' + c.slice(4);
-    write('tb_pvs', [f].concat(read('tb_pvs', []).filter(x => x !== f)).slice(0, 5));
-    await enter({ id:'pv_' + h, name:'🔒 Private ' + f, root:BASE + '/pv/' + h, pres:'/p', key:k, max:2, save:null });
+    const h = await H('pv|' + c), f = c.slice(0, 4) + '-' + c.slice(4), mt = BASE + '/pv/' + h + '/m';
+    let exp = opt && opt.exp;
+    if (!exp) {
+      const loc = pvList().find(x => x.f === f), m = loc || await probeT(mt);
+      if (!m || !m.exp || m.exp < Date.now()) { write('tb_pvs', pvList().filter(x => x.f !== f)); return alert('Ruang tidak ditemukan atau sudah hilang.'); }
+      exp = m.exp;
+    }
+    write('tb_pvs', [{ f, exp }].concat(pvList().filter(x => x.f !== f)).slice(0, 5));
+    await enter({ id:'pv_' + h.slice(0, 24), name:'🔒 Private ' + f, root:BASE + '/pv/' + h, pres:'/p', key:await derive(c, 'pv' + ROOM), max:2, save:null, priv:1, exp, mt, pf:f });
   }
-  function pvNew() {
+  async function pvNew() {
+    if (!client || !client.connected) return alert('Belum terhubung ke server chat.');
+    const hrs = Math.min(48, Math.max(1, parseFloat(prompt('Durasi ruang Private (1 - 48 jam), lalu otomatis dihapus:', '24')) || 0));
+    if (!hrs) return;
     const c = Array.from(crypto.getRandomValues(new Uint8Array(8)), x => AL[x % AL.length]).join(''), f = c.slice(0, 4) + '-' + c.slice(4);
+    const exp = Date.now() + Math.round(hrs * 3600e3), h = await H('pv|' + c);
+    client.publish(BASE + '/pv/' + h + '/m', JSON.stringify({ exp }), { retain:true, qos:1 });
     try { navigator.clipboard.writeText(f).catch(() => {}); } catch (e) {}
-    pvEnter(c).then(() => alert('Kode ruang Private: ' + f + '\nSudah disalin. Bagikan ke 1 orang saja; yang punya kode bisa masuk.'));
+    pvEnter(c, { exp }).then(() => alert('Kode ruang Private: ' + f + '\nAktif ' + hrs + ' jam, lalu otomatis hilang. Kode sudah disalin; bagikan ke 1 orang saja.'));
+  }
+  async function closeRoom(r, why, bc) {
+    if (!r || r === PUB) return;
+    if (bc && room === r) { const m = { user:'sistem', color:'#f87171', text:'__closed__', ctl:1, sid }, t = T_CHAT; try { pub(t, key ? await seal(key, JSON.stringify(m)) : m); } catch (e) {} }
+    try { localStorage.removeItem('tb_h_' + r.id); } catch (e) {}
+    if (r.mt) { client.publish(r.mt, '', { retain:true, qos:1 }); write('tb_pvs', pvList().filter(x => x.f !== r.pf)); }
+    if (r.gh) client.publish(T_GL + r.gh, '', { retain:true, qos:1 });
+    if (r.save && r.save.id) write('tb_guilds', myG().filter(x => x.id !== r.save.id));
+    if (room === r) { await enter(PUB); sys(why || 'Ruang dihapus.'); }
   }
   function menu() {
     const m = el('tbMenu');
@@ -4080,12 +4108,17 @@ setInterval(() => {
     mine.forEach(g => {
       const r = document.createElement('div'); r.className = 'row2'; m.appendChild(r);
       add((g.chk ? '🔒 ' : '🌐 ') + String(g.name).slice(0, 24), () => joinGuild(g), '', r);
-      add(g.own ? 'Hapus' : 'Lupakan', () => { if (g.own && g.h) client.publish(T_GL + g.h, '', { retain:true, qos:1 }); write('tb_guilds', myG().filter(x => x.id !== g.id)); if (room && room.id === g.id) enter(PUB); menu(); }, '', r).style.flex = '0 0 auto';
+      add(g.own ? 'Hapus' : 'Lupakan', () => { if (room && room.id === g.id && g.own) return closeRoom(room, 'Guild dihapus.', true); if (g.own && g.h) client.publish(T_GL + g.h, '', { retain:true, qos:1 }); write('tb_guilds', myG().filter(x => x.id !== g.id)); if (room && room.id === g.id) enter(PUB); menu(); }, '', r).style.flex = '0 0 auto';
     });
     sub('Private (2 orang, terenkripsi)');
     const r2 = document.createElement('div'); r2.className = 'row2'; m.appendChild(r2);
-    add('🔒 Buat ruang', pvNew, '', r2); add('Masuk dengan kode', () => { const c = prompt('Masukkan kode ruang Private (mis. K7M2-QX9P):'); if (c) pvEnter(c); }, '', r2);
-    read('tb_pvs', []).forEach(f => add('🔒 ' + f, () => pvEnter(f)));
+    add('🔒 Buat ruang (1-48 jam)', pvNew, '', r2); add('Masuk dengan kode', () => { const c = prompt('Masukkan kode ruang Private (mis. K7M2-QX9P):'); if (c) pvEnter(c); }, '', r2);
+    pvList().forEach(e => {
+      const r = document.createElement('div'); r.className = 'row2'; m.appendChild(r);
+      add('🔒 ' + e.f + ' · ' + left(e.exp), () => pvEnter(e.f), '', r);
+      add('Hapus', () => { write('tb_pvs', pvList().filter(x => x.f !== e.f)); H('pv|' + normCode(e.f)).then(h => client.publish(BASE + '/pv/' + h + '/m', '', { retain:true, qos:1 })); menu(); }, '', r).style.flex = '0 0 auto';
+    });
+    if (room && room !== PUB && (room.priv || room.gh)) { sub('Ruang ini'); add('🗑 Hapus ruang ini (untuk semua)', () => { if (confirm('Hapus ruang ini untuk semua orang?')) closeRoom(room, 'Ruang dihapus.', true); }, 'gold'); }
     sub('Lainnya');
     add('Simpan chat di HP ini: ' + (read('tb_save', false) ? 'YA' : 'TIDAK'), () => {
       const on = !read('tb_save', false); write('tb_save', on);
@@ -4096,7 +4129,7 @@ setInterval(() => {
   function fit() {
     const p = el('chPane'); if (p.hidden) return;
     const w = p.clientWidth, h = p.clientHeight;
-    el('chBoard').style.width = Math.max(140, Math.min(w - 18, h - 112)) + 'px';
+    el('chBoard').style.width = Math.max(140, Math.min(w - 18, h - 120)) + 'px';
   }
   window.addEventListener('resize', fit);
   if (window.ResizeObserver) new ResizeObserver(fit).observe(el('chPane'));
@@ -4105,7 +4138,6 @@ setInterval(() => {
     if (on) { connect(); lib(() => { if (!game) newGame('w', null); else paint(); }); }
   }
   window.__tbChess = on => showChess(on === undefined ? el('chPane').hidden : on);
-  /* ---- perintah ** : tanya AI dari chat (Publik / Guild / Private) ---- */
   let lastAI = 0;
   const send = m => { if (key) seal(key, JSON.stringify(m)).then(x => pub(T_CHAT, x)); else pub(T_CHAT, m); };
   async function askAI(q) {
@@ -4127,7 +4159,7 @@ setInterval(() => {
       const t = (((j.choices || [])[0] || {}).message || {}).content;
       const txt = String(t || '').replace(/\s+/g, ' ').trim().slice(0, 480);
       if (!txt) throw new Error('jawaban kosong');
-      ('(' + nick + ') ' + txt).match(/[\s\S]{1,165}/g).forEach((p, i) => setTimeout(() => send({ user:'🤖 Deep Cycle', color:'#F0B90B', text:p, ai:1 }), i * 400));
+      txt.match(/[\s\S]{1,165}/g).forEach((p, i) => setTimeout(() => send({ user:'🤖 ' + nick, color:'#F0B90B', text:p, ai:1 }), i * 400));
     } catch (e) { sys('🤖 gagal: ' + friendly(e)); }
   }
   function lib(done) {
@@ -4210,7 +4242,7 @@ setInterval(() => {
       client.subscribe(T_GAME + game.id, () => pub(T_GAME + game.id, { sid, join:1 }));
     });
     no.onclick = done;
-    const tm = setTimeout(done, 120000);              // pilihan hilang sendiri, teks tetap di chat
+    const tm = setTimeout(done, 120000);
     if (!mine) body.append(yes, ' ', no); else clearTimeout(tm);
     time.textContent = new Date().toLocaleTimeString('id-ID', { hour:'2-digit', minute:'2-digit' });
     row.append(body, time); box.appendChild(row); box.scrollTop = box.scrollHeight;
@@ -4233,8 +4265,8 @@ setInterval(() => {
   el('chCpu').onclick = () => { leave(); newGame('w', null); };
   el('chPvp').onclick = invite;
   el('chReset').onclick = () => {
-    if (!game || !game.id) { leave(); newGame('w', null); return; }                 // lawan komputer: langsung reset
-    if (over() || !game.opp) { invite(); return; }                                    // PvP selesai: tantang lagi
+    if (!game || !game.id) { leave(); newGame('w', null); return; }
+    if (over() || !game.opp) { invite(); return; }
     if (game.wait || game.offering) return;
     game.offering = true; pub(T_GAME + game.id, { sid, draw:1 }); paint('Tawaran seri dikirim...');
     setTimeout(() => { if (game && game.offering) { game.offering = false; paint('Tawaran seri tidak dijawab, lanjut main'); } }, 25000);
@@ -4249,16 +4281,18 @@ setInterval(() => {
       if (game && game.id) client.subscribe(T_GAME + game.id);
       beat(); online();
       const old = read('tb_guild', null); if (old && old.id) { remember({ ...old, own:old.owner === sid }); write('tb_guild', null); }
-      myG().filter(g => g.own && g.h).forEach(g => pub(T_GL + g.h, { id:g.id, max:g.max, owner:sid, chk:g.chk }, { retain:true, qos:1 }));   // pulihkan guild bila broker kehilangan datanya
+      myG().filter(g => g.own && g.h).forEach(g => pub(T_GL + g.h, { id:g.id, max:g.max, owner:sid, chk:g.chk }, { retain:true, qos:1 }));
       const rr = room === PUB && read('tb_room', null); if (rr && rr.g) joinGuild(rr);
     });
     client.on('message', async (topic, msg) => {
       try {
-        if (topic.startsWith(T_GL)) { const f = pend.get(topic); if (f) f(msg.length ? JSON.parse(msg.toString()) : null); return; }
+        const pf = pend.get(topic);
+        if (pf || topic.startsWith(T_GL) || (topic.startsWith(BASE + '/pv/') && topic.endsWith('/m'))) { if (pf) pf(msg.length ? JSON.parse(msg.toString()) : null); return; }
         let d = JSON.parse(msg.toString());
         if (topic === T_PRES && d.sid) { users.set(d.sid, Date.now()); if (d.who && d.sid !== sid) beat(); }
         else if (topic === T_CHAT) {
           if (key) d = JSON.parse(await open(key, d));
+          if (d.ctl && d.text === '__closed__') { if (d.sid !== sid && room && (room.priv || (room.owner && d.sid === room.owner))) closeRoom(room, 'Ruang dihapus oleh pemiliknya.'); return; }
           if (d.text && d.user) { append(d); save(d); }
         }
         else if (topic === T_CH && d.id) challenge(d);
@@ -4318,7 +4352,6 @@ setInterval(() => {
   let mode = 0;
   try { mode = +localStorage.getItem('tb_bg') || 0; } catch (e) {}
   if (mode > 2) mode = 0;
-  /* ---- Tetris ringan (auto-main, 8 fps, hanya jalan saat mode 1 & tab terlihat) ---- */
   const cv = document.getElementById('tetCv'), cx = cv.getContext('2d');
   const SH = [[[0,1],[1,1],[2,1],[3,1]], [[0,0],[0,1],[1,1],[2,1]], [[2,0],[0,1],[1,1],[2,1]], [[1,0],[2,0],[1,1],[2,1]], [[1,0],[2,0],[0,1],[1,1]], [[1,0],[0,1],[1,1],[2,1]], [[0,0],[1,0],[1,1],[2,1]]];
   const CL = ['#F0B90B', '#949eac', '#6b7686', '#F0B90B', '#949eac', '#6b7686', '#c9d1db'];
@@ -4353,7 +4386,7 @@ setInterval(() => {
     if (!pl) { G = G.map(r => r.map(() => 0)); return; }
     cur = { k, col:'hsl(' + Math.floor(Math.random() * 360) + ',75%,62%)', m:SH[k], x:Math.max(0, Math.floor(W / 2) - 1), y:-2, tr:pl.r, tx:pl.x, rn:0 };
   }
-  function step() {
+  function step(dr) {
     if (!W || document.hidden) return;
     if (!cur) spawn(); if (!cur) return;
     if (cur.rn < cur.tr) { const n = rot(cur.m); if (fits(n, cur.x, cur.y)) cur.m = n; cur.rn++; }
@@ -4365,7 +4398,7 @@ setInterval(() => {
       if (cur.y < 0) G = G.map(r => r.map(() => 0));
       cur = null;
     }
-    draw();
+    if (dr) draw();
   }
   function draw() {
     cx.clearRect(0, 0, cv.width, cv.height); cx.globalAlpha = .42;
@@ -4374,9 +4407,8 @@ setInterval(() => {
     if (cur) cur.m.forEach(([a, b]) => cell(cur.x + a, cur.y + b, cur.col));
   }
   const still = window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches;
-  const tetris = on => { clearInterval(tmr); tmr = 0; if (on && !still) { size(); tmr = setInterval(step, 125); } else if (on) { size(); draw(); } };
+  const tetris = on => { clearInterval(tmr); tmr = 0; if (on && !still) { size(); tmr = setInterval(() => { for (let i = 0; i < 4; i++) step(i === 3); }, 50); } else if (on) { size(); draw(); } };
   window.addEventListener('resize', () => { if (mode === 1) size(); });
-  /* ---- siklus klik "360": 0 polos → 1 tetris → 2 pola → 3 catur ---- */
   const apply = () => {
     if (mode === 1 || mode === 2) card.dataset.bg = mode; else delete card.dataset.bg;
     tetris(mode === 1);
