@@ -419,8 +419,43 @@ select.asset-select{background:var(--bg);color:var(--text);border:1px solid var(
 @keyframes aiFloat{to{transform:translateY(-105vh)}}
 @media (prefers-reduced-motion:reduce){#aiBg i,#aiBg b{animation:none}}
 .ai-card[data-bg="2"] #aiBg div{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22360%22%20height%3D%22300%22%20fill%3D%22none%22%20stroke%3D%22%23949eac%22%20stroke-width%3D%221.6%22%20opacity%3D%22.22%22%3E%3Cg%20transform%3D%22translate%2860%2060%29%20rotate%28-30%29%22%3E%3Crect%20x%3D%22-13%22%20y%3D%22-13%22%20width%3D%2226%22%20height%3D%2226%22%20rx%3D%223%22/%3E%3Crect%20x%3D%22-6%22%20y%3D%22-6%22%20width%3D%2212%22%20height%3D%2212%22/%3E%3Cpath%20d%3D%22M-7-13v-6M0-13v-6M7-13v-6M-7%2013v6M0%2013v6M7%2013v6M-13-7h-6M-13%200h-6M-13%207h-6M13-7h6M13%200h6M13%207h6%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%28180%20110%29%20rotate%28-30%29%22%3E%3Ccircle%20r%3D%2218%22/%3E%3Ccircle%20r%3D%224%22/%3E%3Cpath%20d%3D%22M0-4C8-16%2014-8%204%200M4%200C16%208%208%2014%200%204M0%204C-8%2016-14%208-4%200M-4%200C-16-8-8-14%200-4%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%28300%20160%29%20rotate%28-30%29%22%3E%3Cpath%20d%3D%22M-22-9H22V7H-22ZM-18%207v5M-12%207v5M-6%207v5M6%207v5M12%207v5M18%207v5%22/%3E%3Cpath%20d%3D%22M-17-5h7v8h-7zM-4-5h7v8h-7zM9-5h7v8h-7z%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%2860%20210%29%20rotate%28-30%29%22%3E%3Crect%20x%3D%22-16%22%20y%3D%22-18%22%20width%3D%2232%22%20height%3D%2210%22%20rx%3D%222%22/%3E%3Crect%20x%3D%22-16%22%20y%3D%22-5%22%20width%3D%2232%22%20height%3D%2210%22%20rx%3D%222%22/%3E%3Crect%20x%3D%22-16%22%20y%3D%228%22%20width%3D%2232%22%20height%3D%2210%22%20rx%3D%222%22/%3E%3Cpath%20d%3D%22M-10-13h2M-10%200h2M-10%2013h2M2-13h8M2%200h8M2%2013h8%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%28180%20260%29%20rotate%28-30%29%22%3E%3Crect%20x%3D%22-23%22%20y%3D%22-12%22%20width%3D%2246%22%20height%3D%2222%22%20rx%3D%223%22/%3E%3Ccircle%20cx%3D%22-10%22%20cy%3D%22-1%22%20r%3D%227%22/%3E%3Ccircle%20cx%3D%2210%22%20cy%3D%22-1%22%20r%3D%227%22/%3E%3Cpath%20d%3D%22M-18%2010v5h22v-5%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%28300%2010%29%20rotate%28-30%29%22%3E%3Cpath%20d%3D%22M-20%2012h12l14-22h14M-20-10h10l8%2010h22%22/%3E%3Ccircle%20cx%3D%22-20%22%20cy%3D%2212%22%20r%3D%223%22/%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%22-10%22%20r%3D%223%22/%3E%3Ccircle%20cx%3D%22-20%22%20cy%3D%22-10%22%20r%3D%223%22/%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%220%22%20r%3D%223%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%28300%20310%29%20rotate%28-30%29%22%3E%3Cpath%20d%3D%22M-20%2012h12l14-22h14M-20-10h10l8%2010h22%22/%3E%3Ccircle%20cx%3D%22-20%22%20cy%3D%2212%22%20r%3D%223%22/%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%22-10%22%20r%3D%223%22/%3E%3Ccircle%20cx%3D%22-20%22%20cy%3D%22-10%22%20r%3D%223%22/%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%220%22%20r%3D%223%22/%3E%3C/g%3E%3C/svg%3E")}
-.ai-card[data-bg="2"] #aiBg :is(i,b){display:none}
-#tbBg{cursor:text}
+.ai-card[data-bg="2"] #aiBg canvas{display:none}
+#tetCv{position:absolute;inset:0;width:100%;height:100%}
+#trPane{display:none;flex-direction:column;gap:8px;padding:10px 12px;overflow-y:auto;flex:1;min-height:0;font-size:.8rem}
+.ai-card.ai-train #trPane{display:flex}
+.ai-card.ai-train :is(#aiQuick,#aiCfg,#aiHist,#aiLog,.ai-bottom){display:none!important}
+#trPane .tr-lv{display:flex;gap:6px}#trPane .tr-lv button{flex:1;padding:6px 4px;border-radius:8px;border:1px solid var(--cl-border,#333);background:transparent;color:inherit;cursor:pointer;font-size:.74rem}
+#trPane .tr-lv button.on{border-color:#F0B90B;color:#F0B90B}#trPane .tr-lv button:disabled{opacity:.4;cursor:not-allowed}
+#trPane .tr-days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+#trPane .tr-days button{padding:6px 0;border-radius:6px;border:1px solid var(--cl-border,#333);background:transparent;color:inherit;font-size:.7rem;cursor:pointer}
+#trPane .tr-days button.on{border-color:#F0B90B}#trPane .tr-days button.today{background:rgba(240,185,11,.15)}
+#trPane label.tr-it{display:flex;gap:8px;align-items:flex-start;padding:4px 0}
+#trPane .tr-score{font-size:1.5rem;font-weight:700;color:#F0B90B}
+#trPane .tr-note{color:var(--cl-muted);font-size:.7rem}
+#trPane .tr-mat{background:rgba(255,255,255,.04);border-radius:8px;padding:8px;white-space:pre-wrap}
+#trPane .tr-row{display:flex;gap:6px;flex-wrap:wrap}
+#tbBg{cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;animation:tbBlink 10s infinite;font-weight:bold}
+@keyframes tbBlink{0%,10%{color:#F0B90B}10.01%,100%{color:inherit}}
+@media (prefers-reduced-motion:reduce){#tbBg{animation:none}}
+#tbMenu{padding:8px 14px;display:flex;flex-direction:column;gap:6px;align-items:stretch;overflow-y:auto;text-align:center;max-height:50%}
+#tbMenu[hidden]{display:none}
+#tbMenu .tb-sub{color:var(--cl-muted);font-size:.68rem;text-align:left;margin-top:4px}
+#tbMenu .row2{display:flex;gap:6px}#tbMenu .row2 .tf-btn{flex:1}
+#tbMenu .tf-btn.gold{border-color:#F0B90B;color:#F0B90B}
+.tb-ai{background:rgba(240,185,11,.08);border-left:3px solid #F0B90B;padding:4px 8px;border-radius:4px}
+/* catur: panel melayang di tengah chat, papan persegi 1:1, tema kayu */
+#tbPane #chPane{position:absolute;inset:0;z-index:6;display:flex;align-items:center;justify-content:center;padding:0;pointer-events:none;overflow:visible;background:none}
+#tbPane #chPane[hidden]{display:none}
+.ch-box{pointer-events:auto;width:max-content;max-width:100%;display:flex;flex-direction:column;gap:6px;padding:8px;background:rgba(28,18,10,.9);border:1px solid #5a3a1e;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.65)}
+#chInfo{color:#ecd9b4;font-size:.74rem;text-align:center;min-height:1.2em}
+.ch-btns{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+#chBoard{display:grid;grid-template:repeat(8,1fr)/repeat(8,1fr);width:300px;aspect-ratio:1/1;border:9px solid #5a3a1e;border-radius:6px;box-shadow:inset 0 0 0 2px #3a2411,0 2px 8px rgba(0,0,0,.6);overflow:hidden;box-sizing:border-box;background:#a9743f}
+#chBoard button{position:relative;border:0;padding:0;margin:0;cursor:pointer;display:flex;align-items:center;justify-content:center;background:#a9743f repeating-linear-gradient(98deg,rgba(60,32,10,.14) 0 2px,transparent 2px 7px)}
+#chBoard button.l{background:#e3c291 repeating-linear-gradient(98deg,rgba(150,100,40,.16) 0 2px,transparent 2px 9px)}
+#chBoard button.sel{box-shadow:inset 0 0 0 3px #F0B90B}
+#chBoard button.mv::after{content:'';position:absolute;width:26%;height:26%;border-radius:50%;background:rgba(30,20,10,.38)}
+#chBoard svg{width:86%;height:86%;display:block;pointer-events:none;fill:#f6ecd2;stroke:#3a2411;stroke-width:1.5;stroke-linejoin:round;filter:drop-shadow(0 1px 1px rgba(0,0,0,.45))}
+#chBoard button.bk svg{fill:#2b1c12;stroke:#d9c49a}
 </style>
 </head>
 <body>
@@ -714,10 +749,10 @@ select.asset-select{background:var(--bg);color:var(--text);border:1px solid var(
 
 
   <aside class="col-ai">
-    <div class="card ai-card"><div id="aiBg" aria-hidden="true"><div><i></i><b>🚀</b><b>🐳</b><b>💎</b></div></div>
+    <div class="card ai-card"><div id="aiBg" aria-hidden="true"><div><canvas id="tetCv"></canvas></div></div>
       <div class="ai-head">
       <div class="ai-topbar">
-        <div class="ai-tb"><button class="ai-gear" id="aiNew" title="Chat baru" aria-label="Chat baru">＋</button><button class="ai-gear" id="aiHistBtn" title="Riwayat chat" aria-label="Riwayat chat">🕘</button><button class="ai-gear" id="aiBlankBtn" title="Trollbox komunitas" aria-label="Trollbox komunitas" aria-pressed="false">📜</button><button class="ai-gear" id="aiCfgBtn" title="Pengaturan" aria-label="Pengaturan">⚙</button></div>
+        <div class="ai-tb"><button class="ai-gear" id="aiNew" title="Chat baru" aria-label="Chat baru">＋</button><button class="ai-gear" id="aiHistBtn" title="Riwayat chat" aria-label="Riwayat chat">🕘</button><button class="ai-gear" id="aiTrBtn" title="Trainee" aria-label="Trainee">🎓</button><button class="ai-gear" id="aiBlankBtn" title="Trollbox komunitas" aria-label="Trollbox komunitas" aria-pressed="false">📜</button><button class="ai-gear" id="aiCfgBtn" title="Pengaturan" aria-label="Pengaturan">⚙</button></div>
       </div>
       <div class="ai-cfg" id="aiCfg">
         <div class="cfg-src">Sumber: <b>MixRoute AI</b> <a class="src-link" id="aiKeyLink" href="https://console.mixroute.ai/" target="_blank" rel="noopener">dapatkan key ↗</a></div>
@@ -757,8 +792,19 @@ select.asset-select{background:var(--bg);color:var(--text);border:1px solid var(
         <button class="tf-btn" data-q="Apa risiko dari kalender ekonomi dan berita terbaru terhadap posisi saya dalam 24 jam ke depan?">Kalender & berita</button>
       </div>
       </div>
-      <div id="tbPane">
-        <div class="tb-head"><span id="tbOnline">Belum terhubung</span></div>
+      <div id="trPane"></div>
+        <div id="tbPane">
+        <div class="tb-head"><button type="button" class="tf-btn" id="tbMenuBtn">&gt;_</button><b id="tbRoom">Publik</b><span id="tbOnline">Belum terhubung</span></div>
+        <div id="tbMenu" hidden></div>
+        <div id="chPane" hidden><div class="ch-box"><div id="chInfo"></div><div id="chBoard"></div><div class="ch-btns"><button type="button" class="tf-btn" id="chCpu">Lawan komputer</button><button type="button" class="tf-btn" id="chPvp">Tantang pemain</button><button type="button" class="tf-btn" id="chReset">Reset</button><button type="button" class="tf-btn" id="chClose">Tutup</button></div></div></div>
+        <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="cp-p" viewBox="0 0 45 45"><circle cx="22.5" cy="13.5" r="5.5"/><path d="M15 35c0-8 3-11.5 7.5-11.5S30 27 30 35z"/><rect x="12" y="35" width="21" height="4" rx="1.8"/></symbol>
+<symbol id="cp-r" viewBox="0 0 45 45"><path d="M12.5 35h20v4h-20zM15 35V20h15v15zM12.5 20v-7h4v3h3.5v-3h5v3h3.5v-3h4v7z"/></symbol>
+<symbol id="cp-n" viewBox="0 0 45 45"><path d="M13 35h20v4H13zM15.5 35c0-9 .5-13 5-17.5-3.5.5-5.8 2.2-7.5 4.5l-2-3c2.4-4.5 6.6-9.5 13-9.5 7.2 0 11.5 6.5 11.5 14.5V35z"/><circle cx="24" cy="15" r="1.3" style="fill:#3a2411;stroke:none"/></symbol>
+<symbol id="cp-b" viewBox="0 0 45 45"><circle cx="22.5" cy="8.5" r="3.2"/><path d="M22.5 12c-6.5 4.5-9.5 9-9.5 14.5 0 3.5 1.8 6 4 8.5h11c2.2-2.5 4-5 4-8.5 0-5.5-3-10-9.5-14.5z"/><rect x="12" y="35" width="21" height="4" rx="1.8"/></symbol>
+<symbol id="cp-q" viewBox="0 0 45 45"><path d="M12 36l-2.5-20 7 8.5 6-13 6 13 7-8.5L33 36z"/><circle cx="9.5" cy="14.5" r="2.2"/><circle cx="16.5" cy="9" r="2.2"/><circle cx="28.5" cy="9" r="2.2"/><circle cx="35.5" cy="14.5" r="2.2"/><circle cx="22.5" cy="8" r="2.2"/><rect x="11" y="36" width="23" height="3.5" rx="1.6"/></symbol>
+<symbol id="cp-k" viewBox="0 0 45 45"><circle cx="22.5" cy="9" r="3.4"/><path d="M13.5 35l-2-13c0-7 4.5-10.5 11-10.5s11 3.5 11 10.5l-2 13z"/><rect x="11.5" y="35" width="22" height="4" rx="1.8"/></symbol>
+</defs></svg>
         <div id="tbMsgs" aria-live="polite"><div class="tb-sys">Obrolan publik live, teks & emoji. Hanya <span id="tbBg">360</span> pesan terakhir yang ditampilkan.</div></div>
         <div class="tb-user"><strong id="tbNick"></strong><div class="tb-tools"><div id="tbColors" role="group" aria-label="Warna Nick"></div><button type="button" class="tf-btn" id="tbNickBtn">Ubah Nick</button></div></div>
         <form id="tbForm"><input type="text" id="tbIn" placeholder="Ketik pesan atau emoji..." maxlength="180" autocomplete="off" /><button type="submit">Kirim</button></form>
@@ -3780,8 +3826,106 @@ setInterval(() => {
 </script>
 <script>
 (function () {
+  const $ = id => document.getElementById(id);
+  const LV = [{ k:'beginner', n:'Beginner', pass:6.4 }, { k:'medium', n:'Medium', pass:7.5 }, { k:'inter', n:'Intermediate', pass:8.6 }];
+  const ITEMS = [   // bobot = nilai ceklist harian
+    { id:'baca', t:'Baca materi hari ini', w:3 },
+    { id:'chart', t:'Latihan baca chart (tanpa AI) & catat 1 kesimpulan', w:3 },
+    { id:'flow', t:'Cek Global Flow / berita, tulis 1 hal yang berubah', w:2 },
+    { id:'ai', t:'Tanya mentor AI 1 hal yang belum paham', w:2 }
+  ];
+  const TOT = ITEMS.reduce((a, b) => a + b.w, 0);
+  const rd = () => { try { return JSON.parse(localStorage.getItem('trainee_v1')) || {}; } catch (e) { return {}; } };
+  const wr = v => { try { localStorage.setItem('trainee_v1', JSON.stringify(v)); } catch (e) {} };
+  const dayKey = (t = Date.now()) => new Date(t + 7 * 3600e3 - 5 * 3600e3).toISOString().slice(0, 10);   // hari berganti 05:00 WIB
+  const dnum = k => Math.floor(Date.parse(k) / 864e5);
+  let st = Object.assign({ lv:0, best:{}, start:'', days:{}, pass:[] }, rd());
+  let view = st.lv, MAT = null;
+  const save = () => wr(st);
+  const dayScore = d => ITEMS.reduce((a, it) => a + (d && d[it.id] ? it.w : 0), 0) / TOT * 10;
+  function week() {   // 7 hari mulai st.start
+    if (!st.start) return [];
+    return Array.from({ length:7 }, (_, i) => new Date((dnum(st.start) + i) * 864e5).toISOString().slice(0, 10));
+  }
+  function avg() { const w = week(); return w.length ? w.reduce((a, k) => a + dayScore(st.days[k]), 0) / 7 : 0; }
+  function finish() {
+    const w = week(), t = dayKey();
+    if (!w.length || t <= w[6]) return;      // minggu belum selesai
+    const sc = avg(), L = LV[st.lv];
+    st.best[L.k] = Math.max(st.best[L.k] || 0, +sc.toFixed(2));
+    if (sc >= L.pass && st.lv < 2 && st.pass.indexOf(L.k) < 0) { st.pass.push(L.k); st.lv++; view = st.lv; }
+    else if (sc >= L.pass && st.pass.indexOf(L.k) < 0) st.pass.push(L.k);
+    st.start = ''; st.days = {}; save();
+  }
+  async function mat() {
+    if (MAT) return MAT;
+    try { const r = await fetch('trainee.json', { cache:'no-cache' }); if (!r.ok) throw 0; MAT = await r.json(); } catch (e) { MAT = {}; }
+    return MAT;
+  }
+  async function render() {
+    finish();
+    const p = $('trPane'), L = LV[view], t = dayKey(), w = week(), locked = view > st.lv;
+    const m = await mat(), mt = (m[L.k] || {});
+    let h = '<div class="tr-lv">' + LV.map((x, i) => `<button data-lv="${i}" class="${i === view ? 'on' : ''}" ${i > st.lv ? 'disabled' : ''}>${i > st.lv ? '🔒 ' : st.pass.indexOf(x.k) >= 0 ? '✅ ' : ''}${x.n}</button>`).join('') + '</div>';
+    h += `<div><span class="tr-score">${(w.length && view === st.lv ? avg() : st.best[L.k] || 0).toFixed(1)}/10</span> <span class="tr-note">lulus ≥ ${L.pass}/10 · terbaik ${(st.best[L.k] || 0).toFixed(1)}</span></div>`;
+    if (locked) { p.innerHTML = h + '<div class="tr-note">Selesaikan level sebelumnya dulu.</div>'; bind(); return; }
+    if (view < st.lv) { p.innerHTML = h + '<div class="tr-note">Level ini sudah lulus.</div>' + matHtml(mt); bind(); return; }
+    if (!st.start) h += '<button class="tf-btn" id="trStart">Mulai minggu 7 hari</button><div class="tr-note">Hari berganti 05:00 WIB. Hari yang terlewat dihitung 0. Kalau belum lulus, ulangi minggunya (nilai terbaik disimpan).</div>';
+    else {
+      const idx = w.indexOf(t), sel = view_day >= 0 ? view_day : Math.max(0, idx);
+      h += '<div class="tr-days">' + w.map((k, i) => `<button data-d="${i}" class="${i === sel ? 'on' : ''} ${k === t ? 'today' : ''}">H${i + 1}<br>${dayScore(st.days[k]).toFixed(0)}</button>`).join('') + '</div>';
+      const k = w[sel], can = k === t, d = st.days[k] || {};
+      h += `<div class="tr-note">${can ? 'Hari ini — centang yang sudah dikerjakan:' : k < t ? 'Hari lewat (terkunci).' : 'Belum waktunya.'}</div>`;
+      h += ITEMS.map(it => `<label class="tr-it"><input type="checkbox" data-it="${it.id}" ${d[it.id] ? 'checked' : ''} ${can ? '' : 'disabled'}><span>${it.t} <span class="tr-note">(${it.w})</span></span></label>`).join('');
+      h += `<div class="tr-note">Nilai hari ini: ${dayScore(d).toFixed(1)}/10 · rata-rata minggu: ${avg().toFixed(1)}/10</div>`;
+      h += matHtml(mt, sel);
+      h += '<div class="tr-row"><button class="tf-btn" id="trAsk">🤖 Tanya mentor AI</button></div>';
+    }
+    h += '<div class="tr-row"><button class="tf-btn" id="trExp">Ekspor</button><button class="tf-btn" id="trImp">Impor</button><button class="tf-btn" id="trRst">Reset</button></div>';
+    p.innerHTML = h; bind();
+  }
+  let view_day = -1;
+  function matHtml(mt, d) {
+    const a = mt && mt.days && mt.days[d == null ? 0 : d];
+    const txt = a || (mt && mt.intro) || 'Materi belum diisi. (Akan ditambahkan bertahap lewat trainee.json.)';
+    return '<div class="tr-mat"></div>'.replace('></div>', '>' + String(txt).replace(/[&<>]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;' }[c])) + '</div>');
+  }
+  function bind() {
+    const p = $('trPane');
+    p.querySelectorAll('[data-lv]').forEach(b => b.onclick = () => { view = +b.dataset.lv; view_day = -1; render(); });
+    p.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { view_day = +b.dataset.d; render(); });
+    p.querySelectorAll('[data-it]').forEach(c => c.onchange = () => { const k = dayKey(); (st.days[k] = st.days[k] || {})[c.dataset.it] = c.checked; save(); render(); });
+    const g = id => $(id);
+    if (g('trStart')) g('trStart').onclick = () => { st.start = dayKey(); st.days = {}; view_day = -1; save(); render(); };
+    if (g('trRst')) g('trRst').onclick = () => { if (confirm('Reset semua progres Trainee di browser ini?')) { st = { lv:0, best:{}, start:'', days:{}, pass:[] }; view = 0; save(); render(); } };
+    if (g('trExp')) g('trExp').onclick = () => { const c = btoa(unescape(encodeURIComponent(JSON.stringify(st)))); try { navigator.clipboard.writeText(c).catch(() => {}); } catch (e) {} prompt('Kode progres (sudah disalin):', c); };
+    if (g('trImp')) g('trImp').onclick = () => { const c = prompt('Tempel kode progres:'); if (!c) return; try { const v = JSON.parse(decodeURIComponent(escape(atob(c.trim())))); if (typeof v.lv !== 'number') throw 0; st = Object.assign({ lv:0, best:{}, start:'', days:{}, pass:[] }, v); view = st.lv; save(); render(); } catch (e) { alert('Kode tidak valid.'); } };
+    if (g('trAsk')) g('trAsk').onclick = async () => {
+      const L = LV[st.lv], w = week(), i = Math.max(0, w.indexOf(dayKey())), d = st.days[w[i]] || {};
+      const m = await mat(), a = (((m[L.k] || {}).days || [])[i]) || '';
+      const todo = ITEMS.filter(x => !d[x.id]).map(x => x.t).join('; ') || 'semua selesai';
+      document.querySelector('.ai-card').classList.remove('ai-train');
+      const q = `Kamu mentor trading/crypto. Level murid: ${L.n}, hari ke-${i + 1} dari 7. Materi hari ini: ${a || '(belum ada)'}. Yang belum dikerjakan: ${todo}. Jelaskan materi hari ini dengan sederhana, beri 1 latihan kecil di chart yang sedang tampil, lalu 2 pertanyaan cek pemahaman.`;
+      aiSend(q);
+    };
+  }
+  const card = document.querySelector('.ai-card');
+  $('aiTrBtn').onclick = () => {
+    const on = !card.classList.contains('ai-train');
+    card.classList.remove('ai-blank'); card.classList.toggle('ai-train', on);
+    if (on) render();
+  };
+  ['aiNew', 'aiHistBtn', 'aiCfgBtn'].forEach(id => $(id).addEventListener('click', () => card.classList.remove('ai-train')));
+  $('aiBlankBtn').addEventListener('click', () => card.classList.remove('ai-train'));
+  window.__trSummary = () => { const L = LV[st.lv]; return `Trainee: level ${L.n}${st.start ? ', minggu berjalan rata-rata ' + avg().toFixed(1) + '/10' : ''}`; };
+})();
+</script>
+<script>
+(function () {
   const MAX = 360, ROOM = 'komunitas_rahasia_88291_v1';
-  const T_CHAT = `trollbox/${ROOM}/chat`, T_PRES = `trollbox/${ROOM}/presence`;
+  const BASE = `trollbox/${ROOM}`;
+  let T_CHAT = BASE + '/chat', T_PRES = BASE + '/presence', T_CH = BASE + '/challenge', room = null, key = null, game = null;
+  const T_GL = BASE + '/gl/', T_GAME = BASE + '/chess/';
   const el = id => document.getElementById(id);
   const card = el('aiLog').closest('.ai-card'), btn = el('aiBlankBtn'), box = el('tbMsgs'), input = el('tbIn');
   const keep = (key, make) => {
@@ -3814,6 +3958,7 @@ setInterval(() => {
   const users = new Map();
   let client = null, loading = false, lastSent = 0;
   const beat = () => { if (client && client.connected) client.publish(T_PRES, JSON.stringify({ sid })); };
+  const pub = (t, d, o) => client.publish(t, JSON.stringify(d), o);
   const status = t => { el('tbOnline').textContent = t; };
   const online = () => {
     if (!client || !client.connected) return status('Menghubungkan...');
@@ -3824,7 +3969,7 @@ setInterval(() => {
     const bottom = box.scrollHeight - box.clientHeight <= box.scrollTop + 40;
     const row = document.createElement('div'), body = document.createElement('span'),
       name = document.createElement('strong'), time = document.createElement('time');
-    row.className = 'tb-row';
+    row.className = 'tb-row' + (d.ai === 1 ? ' tb-ai' : '');
     name.style.color = d.color || '#38bdf8';
     name.textContent = String(d.user).slice(0, 18) + ': ';
     body.append(name, String(d.text).slice(0, 180));
@@ -3835,14 +3980,280 @@ setInterval(() => {
     while (rows.length > MAX) rows[0].remove();
     if (bottom) box.scrollTop = box.scrollHeight;
   }
+  const b64 = u => btoa(String.fromCharCode(...new Uint8Array(u))), raw = t => Uint8Array.from(atob(t), c => c.charCodeAt(0)), enc = new TextEncoder();
+  const derive = async (pw, salt) => crypto.subtle.deriveKey({ name:'PBKDF2', salt:enc.encode(salt), iterations:100000, hash:'SHA-256' },
+    await crypto.subtle.importKey('raw', enc.encode(pw), 'PBKDF2', false, ['deriveKey']), { name:'AES-GCM', length:256 }, false, ['encrypt', 'decrypt']);
+  const seal = async (k, t) => { const iv = crypto.getRandomValues(new Uint8Array(12)); return { iv:b64(iv), c:b64(await crypto.subtle.encrypt({ name:'AES-GCM', iv }, k, enc.encode(t))) }; };
+  const open = async (k, x) => new TextDecoder().decode(await crypto.subtle.decrypt({ name:'AES-GCM', iv:raw(x.iv) }, k, raw(x.c)));
+  const read = (k, def) => { try { return JSON.parse(localStorage.getItem(k)) || def; } catch (e) { return def; } };
+  const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+  const hist = () => 'tb_h_' + (room ? room.id : 'publik');
+  const save = d => { if (read('tb_save', false)) write(hist(), read(hist(), []).concat({ user:d.user, color:d.color, text:d.text }).slice(-200)); };
+  const restore = () => { box.querySelectorAll('.tb-row').forEach(r => r.remove()); if (read('tb_save', false)) read(hist(), []).forEach(append); };
+  const hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
+  const H = async t => hex(await crypto.subtle.digest('SHA-256', enc.encode(ROOM + '|' + t))).slice(0, 32);
+  const PUB = { id:'publik', name:'Publik', root:BASE, pres:'/presence', max:999 };
+  room = PUB;
+  const sys = t => { const d = document.createElement('div'); d.className = 'tb-sys'; d.textContent = t; box.appendChild(d); box.scrollTop = box.scrollHeight; };
+  const pend = new Map();
+  const probe = h => new Promise(res => {          // cek satu topic guild persis (tanpa wildcard)
+    const t = T_GL + h; let done = false;
+    const fin = v => { if (done) return; done = true; pend.delete(t); try { client.unsubscribe(t); } catch (e) {} res(v); };
+    pend.set(t, fin); client.subscribe(t); setTimeout(() => fin(null), 1800);
+  });
+  const myG = () => read('tb_guilds', []);
+  const remember = g => { const l = myG().filter(x => x.id !== g.id); l.unshift(g); write('tb_guilds', l.slice(0, 20)); };
+  async function enter(r) {
+    if (!client || !client.connected) return alert('Belum terhubung ke server chat.');
+    client.unsubscribe([T_CHAT, T_PRES, T_CH]);
+    if (game && game.id) { leave(); game = null; showChess(false); }
+    room = r; key = r.key || null; users.clear();
+    T_CHAT = r.root + '/chat'; T_PRES = r.root + r.pres; T_CH = r.root + '/challenge';
+    client.subscribe([T_CHAT, T_PRES, T_CH], () => pub(T_PRES, { sid, who:1 }));
+    el('tbRoom').textContent = r.name; el('tbMenu').hidden = true; restore(); online();
+    write('tb_room', r.save || null);
+    if (r.max < 99) setTimeout(() => {
+      if (room !== r) return;
+      if ([...users.keys()].filter(u => u !== sid).length >= r.max) { alert('Ruang penuh.'); enter(PUB); }
+    }, 2200);
+  }
+  async function joinGuild(g, pw) {
+    let k = null;
+    if (g.chk) {
+      pw = pw || read('tb_pw_' + g.id, '') || prompt('Password guild:');
+      if (!pw) return;
+      try { k = await derive(pw, g.id); await open(k, g.chk); } catch (e) { write('tb_pw_' + g.id, ''); return alert('Password salah.'); }
+      write('tb_pw_' + g.id, pw);
+    }
+    remember(g);
+    await enter({ id:g.id, name:(g.chk ? '🔒 ' : '🌐 ') + g.name, root:BASE + '/g/' + g.id, pres:'/p', key:k, max:g.max, save:{ g:1, id:g.id, name:g.name, max:g.max, chk:g.chk, h:g.h, own:g.own } });
+  }
+  async function create() {
+    if (!client || !client.connected) return alert('Belum terhubung ke server chat.');
+    const name = (prompt('Nama guild:') || '').trim().slice(0, 24);
+    if (!name) return;
+    const h = await H('gl|' + name.toLowerCase());
+    if (await probe(h)) return alert('Nama guild sudah dipakai.');
+    const max = Math.min(72, Math.max(8, parseInt(prompt('Maksimal anggota (8-72):', '12'), 10) || 12));
+    const pw = prompt('Password (kosongkan untuk guild tanpa password):', '');
+    if (pw === null) return;
+    const g = { id:Date.now().toString(36) + rnd(1e6).toString(36), max, owner:sid };
+    if (pw) g.chk = await seal(await derive(pw, g.id), 'ok');
+    pub(T_GL + h, g, { retain:true, qos:1 });         // tidak ada daftar publik: hanya bisa ditemukan lewat nama persis
+    joinGuild({ ...g, name, h, own:true }, pw);
+  }
+  let found = null;
+  async function find() {
+    if (!client || !client.connected) return alert('Belum terhubung ke server chat.');
+    const name = (prompt('Cari guild (ketik nama persis):') || '').trim().slice(0, 24);
+    if (!name) return;
+    status('Mencari...');
+    const g = await probe(await H('gl|' + name.toLowerCase()));
+    found = g && g.id ? { ...g, name, h:await H('gl|' + name.toLowerCase()) } : null;   // tidak ketemu: tidak menampilkan apa pun
+    online(); menu();
+  }
+  const AL = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+  const normCode = c => String(c || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+  async function pvEnter(code) {
+    const c = normCode(code);
+    if (c.length !== 8) return alert('Kode harus 8 karakter.');
+    const h = await H('pv|' + c), k = await derive(c, 'pv' + ROOM), f = c.slice(0, 4) + '-' + c.slice(4);
+    write('tb_pvs', [f].concat(read('tb_pvs', []).filter(x => x !== f)).slice(0, 5));
+    await enter({ id:'pv_' + h, name:'🔒 Private ' + f, root:BASE + '/pv/' + h, pres:'/p', key:k, max:2, save:null });
+  }
+  function pvNew() {
+    const c = Array.from(crypto.getRandomValues(new Uint8Array(8)), x => AL[x % AL.length]).join(''), f = c.slice(0, 4) + '-' + c.slice(4);
+    try { navigator.clipboard.writeText(f).catch(() => {}); } catch (e) {}
+    pvEnter(c).then(() => alert('Kode ruang Private: ' + f + '\nSudah disalin. Bagikan ke 1 orang saja; yang punya kode bisa masuk.'));
+  }
+  function menu() {
+    const m = el('tbMenu');
+    m.textContent = '';
+    const add = (t, f, cls, to) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'tf-btn' + (cls ? ' ' + cls : ''); b.textContent = t; b.onclick = f; (to || m).appendChild(b); return b; };
+    const sub = t => { const d = document.createElement('div'); d.className = 'tb-sub'; d.textContent = t; m.appendChild(d); };
+    add('Publik', () => enter(PUB));
+    const r1 = document.createElement('div'); r1.className = 'row2'; m.appendChild(r1);
+    add('+ Buat guild', create, '', r1); add('🔍 Cari guild', find, '', r1);
+    if (found) add((found.chk ? '🔒 ' : '🌐 ') + found.name + ' · maks ' + found.max + ' · Gabung', () => { const g = found; found = null; joinGuild(g); }, 'gold');
+    const mine = myG();
+    if (mine.length) sub('Guild saya');
+    mine.forEach(g => {
+      const r = document.createElement('div'); r.className = 'row2'; m.appendChild(r);
+      add((g.chk ? '🔒 ' : '🌐 ') + String(g.name).slice(0, 24), () => joinGuild(g), '', r);
+      add(g.own ? 'Hapus' : 'Lupakan', () => { if (g.own && g.h) client.publish(T_GL + g.h, '', { retain:true, qos:1 }); write('tb_guilds', myG().filter(x => x.id !== g.id)); if (room && room.id === g.id) enter(PUB); menu(); }, '', r).style.flex = '0 0 auto';
+    });
+    sub('Private (2 orang, terenkripsi)');
+    const r2 = document.createElement('div'); r2.className = 'row2'; m.appendChild(r2);
+    add('🔒 Buat ruang', pvNew, '', r2); add('Masuk dengan kode', () => { const c = prompt('Masukkan kode ruang Private (mis. K7M2-QX9P):'); if (c) pvEnter(c); }, '', r2);
+    read('tb_pvs', []).forEach(f => add('🔒 ' + f, () => pvEnter(f)));
+    sub('Lainnya');
+    add('Simpan chat di HP ini: ' + (read('tb_save', false) ? 'YA' : 'TIDAK'), () => {
+      const on = !read('tb_save', false); write('tb_save', on);
+      if (!on) try { Object.keys(localStorage).filter(k => k.startsWith('tb_h_')).forEach(k => localStorage.removeItem(k)); } catch (e) {}
+      menu();
+    });
+  }
+  function fit() {
+    const p = el('chPane'); if (p.hidden) return;
+    const w = p.clientWidth, h = p.clientHeight;
+    el('chBoard').style.width = Math.max(140, Math.min(w - 18, h - 112)) + 'px';
+  }
+  window.addEventListener('resize', fit);
+  if (window.ResizeObserver) new ResizeObserver(fit).observe(el('chPane'));
+  function showChess(on) {
+    el('chPane').hidden = !on; fit();
+    if (on) { connect(); lib(() => { if (!game) newGame('w', null); else paint(); }); }
+  }
+  window.__tbChess = on => showChess(on === undefined ? el('chPane').hidden : on);
+  /* ---- perintah ** : tanya AI dari chat (Publik / Guild / Private) ---- */
+  let lastAI = 0;
+  const send = m => { if (key) seal(key, JSON.stringify(m)).then(x => pub(T_CHAT, x)); else pub(T_CHAT, m); };
+  async function askAI(q) {
+    const C = aiCfg('a');
+    if (!C.key || !C.base || !C.model) return sys('Isi API key di ⚙ (AI) dulu untuk memakai **.');
+    if (Date.now() - lastAI < 20000) return sys('Tunggu ±20 detik sebelum ** lagi.');
+    lastAI = Date.now();
+    if (!read('tb_ai_warn', false)) { write('tb_ai_warn', true); sys('Info: pertanyaan ** dikirim ke penyedia AI (MixRoute) memakai key kamu, walau ruangnya terenkripsi.'); }
+    sys('🤖 mikir...');
+    try {
+      const r = await fetch(C.base + '/chat/completions', {
+        method:'POST', headers:{ 'Content-Type':'application/json', 'Authorization':'Bearer ' + C.key },
+        body: JSON.stringify(Object.assign({ model:C.model, messages:[
+          { role:'system', content:'Kamu Deep Cycle, asisten crypto di chat komunitas. Jawab bahasa Indonesia, maksimal 3 kalimat pendek, tanpa markdown.' },
+          { role:'user', content:q }] }, /^(gpt-5|gpt-6|o\d)/i.test(C.model) ? {} : { temperature:0.4 }))
+      });
+      if (!r.ok) throw await httpErr(r);
+      const j = await r.json();
+      const t = (((j.choices || [])[0] || {}).message || {}).content;
+      const txt = String(t || '').replace(/\s+/g, ' ').trim().slice(0, 480);
+      if (!txt) throw new Error('jawaban kosong');
+      ('(' + nick + ') ' + txt).match(/[\s\S]{1,165}/g).forEach((p, i) => setTimeout(() => send({ user:'🤖 Deep Cycle', color:'#F0B90B', text:p, ai:1 }), i * 400));
+    } catch (e) { sys('🤖 gagal: ' + friendly(e)); }
+  }
+  function lib(done) {
+    if (window.Chess) return done();
+    const sc = document.createElement('script');
+    sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js';
+    sc.onload = done; sc.onerror = () => { sc.remove(); el('chInfo').textContent = 'Gagal memuat catur'; };
+    document.head.appendChild(sc);
+  }
+  function newGame(me, id, opp) { game = { c:new Chess(), me, id, opp, sel:null, drawn:false, offering:false }; paint(); }
+  const over = () => game.drawn || game.c.game_over();
+  function paint(note) {
+    const b = el('chBoard'), c = game.c, turn = c.turn() === game.me;
+    const mv = game.sel ? c.moves({ square:game.sel, verbose:true }).map(m => m.to) : [];
+    b.textContent = '';
+    c.board().forEach((r, y) => r.forEach((q, x) => {
+      const sq = 'abcdefgh'[x] + (8 - y), t = document.createElement('button');
+      t.type = 'button'; t.dataset.sq = sq; t.style.order = game.me === 'w' ? y * 8 + x : 63 - y * 8 - x;
+      t.className = ((x + y) % 2 ? '' : 'l ') + (q && q.color === 'b' ? 'bk ' : '') + (game.sel === sq ? 'sel ' : '') + (mv.includes(sq) ? 'mv' : '');
+      if (q) t.innerHTML = '<svg viewBox="0 0 45 45" aria-hidden="true"><use href="#cp-' + q.type + '"/></svg>';
+      t.setAttribute('aria-label', sq + (q ? ' ' + q.color + q.type : ''));
+      t.onclick = () => tap(sq); b.appendChild(t);
+    }));
+    el('chReset').textContent = !game.id ? 'Reset' : over() ? 'Main lagi' : game.offering ? 'Menunggu...' : 'Minta seri';
+    el('chInfo').textContent = note || (game.drawn ? 'Seri (disepakati)' : c.game_over() ? (c.in_checkmate() ? (turn ? 'Kamu kalah' : 'Kamu menang') : 'Seri') : game.wait ? 'Menunggu lawan...' : (game.id ? 'PvP · ' : 'Vs komputer · ') + (turn ? 'giliranmu' : 'giliran lawan'));
+  }
+  function tap(sq) {
+    const c = game.c;
+    if (game.wait || c.turn() !== game.me || over()) return;
+    if (game.sel && c.move({ from:game.sel, to:sq, promotion:'q' })) {
+      if (game.id) pub(T_GAME + game.id, { sid, from:game.sel, to:sq }); else setTimeout(cpu, 300);
+      game.sel = null;
+    } else game.sel = c.get(sq) && c.get(sq).color === game.me ? sq : null;
+    paint();
+  }
+  const val = { p:1, n:3, b:3.1, r:5, q:9, k:0 };
+  function score(c) {
+    let v = 0;
+    c.board().forEach((r, y) => r.forEach((q, x) => { if (q) v += (q.color === c.turn() ? 1 : -1) * (val[q.type] + (x > 1 && x < 6 && y > 1 && y < 6 ? .15 : 0)); }));
+    return v;
+  }
+  function search(c, depth, a, b) {
+    if (c.in_checkmate()) return -100 - depth;
+    if (c.in_draw()) return 0;
+    if (!depth) return score(c);
+    for (const m of c.moves()) {
+      c.move(m); const v = -search(c, depth - 1, -b, -a); c.undo();
+      if (v >= b) return b;
+      if (v > a) a = v;
+    }
+    return a;
+  }
+  function cpu() {
+    if (!game || game.id || over() || game.c.turn() === game.me) return;
+    const c = game.c; let best = null, top = -1e9;
+    c.moves().sort(() => Math.random() - .5).forEach(m => { c.move(m); const v = -search(c, 1, -1e9, 1e9); c.undo(); if (v > top) { top = v; best = m; } });
+    c.move(best); paint();
+  }
+  function leave() { if (game && game.id) client.unsubscribe(T_GAME + game.id); }
+  function invite() {
+    if (!client || !client.connected) return;
+    lib(() => {
+      leave();
+      const id = sid + '_' + Date.now().toString(36);
+      newGame('w', id); game.wait = true; paint();
+      client.subscribe(T_GAME + id);
+      pub(T_CH, { id, sid, user:nick });
+    });
+  }
+  function challenge(d) {
+    const row = document.createElement('div'), b = document.createElement('button');
+    row.className = 'tb-row'; row.textContent = 'Tantangan catur dari ' + String(d.user).slice(0, 18) + ' ';
+    b.type = 'button'; b.className = 'tf-btn'; b.textContent = 'Terima';
+    b.onclick = () => lib(() => {
+      b.disabled = true; leave(); newGame('b', String(d.id), d.sid); game.wait = true; showChess(true);
+      client.subscribe(T_GAME + game.id, () => pub(T_GAME + game.id, { sid, join:1 }));
+    });
+    row.appendChild(b); box.appendChild(row); box.scrollTop = box.scrollHeight;
+  }
+  function remote(d) {
+    if (d.sid === sid) return;
+    if (d.join && game.me === 'w' && !game.opp) { game.opp = d.sid; game.wait = false; pub(T_GAME + game.id, { sid, start:d.sid }); showChess(true); }
+    else if (d.start && game.me === 'b') { if (d.start === sid) { game.wait = false; paint(); } else paint('Sudah diambil pemain lain'); }
+    else if (d.draw && d.sid === game.opp && !over()) {
+      const ok = confirm((game.opp ? 'Lawan' : 'Pemain') + ' minta seri. Setuju?');
+      pub(T_GAME + game.id, { sid, [ok ? 'drawOK' : 'drawNo']:1 });
+      if (ok) { game.drawn = true; paint(); }
+    }
+    else if (d.drawOK && d.sid === game.opp) { game.drawn = true; game.offering = false; paint(); }
+    else if (d.drawNo && d.sid === game.opp) { game.offering = false; paint('Seri ditolak, lanjut main'); }
+    else if (d.from && d.sid === game.opp && game.c.turn() !== game.me && game.c.move({ from:d.from, to:d.to, promotion:'q' })) paint();
+  }
+  el('tbMenuBtn').onclick = () => { const m = el('tbMenu'); m.hidden = !m.hidden; if (!m.hidden) { connect(); menu(); } };
+  el('chCpu').onclick = () => { leave(); newGame('w', null); };
+  el('chPvp').onclick = invite;
+  el('chReset').onclick = () => {
+    if (!game || !game.id) { leave(); newGame('w', null); return; }                 // lawan komputer: langsung reset
+    if (over() || !game.opp) { invite(); return; }                                    // PvP selesai: tantang lagi
+    if (game.wait || game.offering) return;
+    game.offering = true; pub(T_GAME + game.id, { sid, draw:1 }); paint('Tawaran seri dikirim...');
+    setTimeout(() => { if (game && game.offering) { game.offering = false; paint('Tawaran seri tidak dijawab, lanjut main'); } }, 25000);
+  };
+  el('chClose').onclick = () => { showChess(false); document.dispatchEvent(new Event('ch-closed')); };
+  restore();
+
   function start() {
     client = mqtt.connect('wss://broker.emqx.io:8084/mqtt', { clean:true, connectTimeout:5000 });
-    client.on('connect', () => { client.subscribe([T_CHAT, T_PRES]); beat(); online(); });
-    client.on('message', (topic, msg) => {
+    client.on('connect', () => {
+      client.subscribe([T_CHAT, T_PRES, T_CH]);
+      if (game && game.id) client.subscribe(T_GAME + game.id);
+      beat(); online();
+      const old = read('tb_guild', null); if (old && old.id) { remember({ ...old, own:old.owner === sid }); write('tb_guild', null); }
+      myG().filter(g => g.own && g.h).forEach(g => pub(T_GL + g.h, { id:g.id, max:g.max, owner:sid, chk:g.chk }, { retain:true, qos:1 }));   // pulihkan guild bila broker kehilangan datanya
+      const rr = room === PUB && read('tb_room', null); if (rr && rr.g) joinGuild(rr);
+    });
+    client.on('message', async (topic, msg) => {
       try {
-        const d = JSON.parse(msg.toString());
-        if (topic === T_PRES && d.sid) users.set(d.sid, Date.now());
-        else if (topic === T_CHAT && d.text && d.user) append(d);
+        if (topic.startsWith(T_GL)) { const f = pend.get(topic); if (f) f(msg.length ? JSON.parse(msg.toString()) : null); return; }
+        let d = JSON.parse(msg.toString());
+        if (topic === T_PRES && d.sid) { users.set(d.sid, Date.now()); if (d.who && d.sid !== sid) beat(); }
+        else if (topic === T_CHAT) {
+          if (key) d = JSON.parse(await open(key, d));
+          if (d.text && d.user) { append(d); save(d); }
+        }
+        else if (topic === T_CH && d.id && d.sid !== sid) challenge(d);
+        else if (game && topic === T_GAME + game.id) remote(d);
       } catch (e) {}
     });
     setInterval(beat, 7000);
@@ -3876,6 +4287,7 @@ setInterval(() => {
     if (v === null) return;
     const c = v.trim().slice(0, 18);
     if (c.length < 2) return alert('Nick minimal 2 karakter.');
+    if (/🤖|deep\s*cycle/i.test(c)) return alert('Nick itu dicadangkan.');
     nick = c;
     try { localStorage.setItem('tb_anon_id', nick); } catch (e) {}
     showNick();
@@ -3885,8 +4297,9 @@ setInterval(() => {
     const text = input.value.trim(), now = Date.now();
     if (!text || now - lastSent < 1500 || !client || !client.connected) return;
     lastSent = now;
-    client.publish(T_CHAT, JSON.stringify({ user:nick, color, text }));
+    send({ user:nick, color, text });
     input.value = '';
+    if (/^\*\*\s*\S/.test(text)) askAI(text.replace(/^\*\*\s*/, ''));
   });
 })();
 </script>
@@ -3895,12 +4308,79 @@ setInterval(() => {
   const card = document.getElementById('aiLog').closest('.ai-card');
   let mode = 0;
   try { mode = +localStorage.getItem('tb_bg') || 0; } catch (e) {}
-  const apply = () => { if (mode === 1 || mode === 2) card.dataset.bg = mode; else delete card.dataset.bg; };
-  apply();
-  document.getElementById('tbBg').onclick = () => {
-    mode = (mode + 1) % 3; apply();
-    try { localStorage.setItem('tb_bg', mode); } catch (e) {}
+  if (mode > 2) mode = 0;
+  /* ---- Tetris ringan (auto-main, 8 fps, hanya jalan saat mode 1 & tab terlihat) ---- */
+  const cv = document.getElementById('tetCv'), cx = cv.getContext('2d');
+  const SH = [[[0,1],[1,1],[2,1],[3,1]], [[0,0],[0,1],[1,1],[2,1]], [[2,0],[0,1],[1,1],[2,1]], [[1,0],[2,0],[1,1],[2,1]], [[1,0],[2,0],[0,1],[1,1]], [[1,0],[0,1],[1,1],[2,1]], [[0,0],[1,0],[1,1],[2,1]]];
+  const CL = ['#F0B90B', '#949eac', '#6b7686', '#F0B90B', '#949eac', '#6b7686', '#c9d1db'];
+  const CS = 20; let W = 0, Hh = 0, G = [], cur = null, tmr = 0;
+  const rot = m => { const r = m.map(([x, y]) => [-y, x]), mx = Math.min(...r.map(p => p[0])), my = Math.min(...r.map(p => p[1])); return r.map(([x, y]) => [x - mx, y - my]); };
+  const fits = (m, x, y) => m.every(([a, b]) => { const X = x + a, Y = y + b; return X >= 0 && X < W && Y < Hh && (Y < 0 || !G[Y][X]); });
+  function size() {
+    const w = Math.max(1, Math.floor(cv.clientWidth / CS)), h = Math.max(1, Math.floor(cv.clientHeight / CS));
+    if (w === W && h === Hh) return;
+    W = w; Hh = h; cv.width = w * CS; cv.height = h * CS; G = Array.from({ length:Hh }, () => Array(W).fill(0)); cur = null;
+  }
+  function plan(k) {
+    let best = null, m = SH[k];
+    for (let r = 0; r < 4; r++, m = rot(m)) {
+      const mw = Math.max(...m.map(p => p[0])) + 1;
+      for (let x = 0; x <= W - mw; x++) {
+        let y = -2; if (!fits(m, x, y)) continue;
+        while (fits(m, x, y + 1)) y++;
+        const g = G.map(r => r.slice()); m.forEach(([a, b]) => { if (y + b >= 0) g[y + b][x + a] = 1; });
+        const full = g.filter(r => r.every(Boolean)).length, rows = g.filter(r => !r.every(Boolean));
+        const hs = Array(W).fill(0); let holes = 0;
+        for (let c = 0; c < W; c++) { let seen = false; for (let rr = 0; rr < rows.length; rr++) { if (rows[rr][c]) { if (!seen) hs[c] = rows.length - rr; seen = true; } else if (seen) holes++; } }
+        let bump = 0; for (let c = 1; c < W; c++) bump += Math.abs(hs[c] - hs[c - 1]);
+        const sc = -0.51 * hs.reduce((a, b) => a + b, 0) + 0.76 * full - 0.36 * holes - 0.18 * bump;
+        if (!best || sc > best.sc) best = { sc, r, x };
+      }
+    }
+    return best;
+  }
+  function spawn() {
+    const k = Math.floor(Math.random() * 7), pl = plan(k);
+    if (!pl) { G = G.map(r => r.map(() => 0)); return; }
+    cur = { k, col:'hsl(' + Math.floor(Math.random() * 360) + ',75%,62%)', m:SH[k], x:Math.max(0, Math.floor(W / 2) - 1), y:-2, tr:pl.r, tx:pl.x, rn:0 };
+  }
+  function step() {
+    if (!W || document.hidden) return;
+    if (!cur) spawn(); if (!cur) return;
+    if (cur.rn < cur.tr) { const n = rot(cur.m); if (fits(n, cur.x, cur.y)) cur.m = n; cur.rn++; }
+    else if (cur.x !== cur.tx) { const nx = cur.x + Math.sign(cur.tx - cur.x); if (fits(cur.m, nx, cur.y)) cur.x = nx; else cur.tx = cur.x; }
+    else if (fits(cur.m, cur.x, cur.y + 1)) cur.y++;
+    else {
+      cur.m.forEach(([a, b]) => { if (cur.y + b >= 0) G[cur.y + b][cur.x + a] = cur.col; });
+      G = G.filter(r => !r.every(Boolean)); while (G.length < Hh) G.unshift(Array(W).fill(0));
+      if (cur.y < 0) G = G.map(r => r.map(() => 0));
+      cur = null;
+    }
+    draw();
+  }
+  function draw() {
+    cx.clearRect(0, 0, cv.width, cv.height); cx.globalAlpha = .42;
+    const cell = (x, y, c) => { cx.fillStyle = c; cx.fillRect(x * CS + 1, y * CS + 1, CS - 2, CS - 2); };
+    G.forEach((r, y) => r.forEach((c, x) => { if (c) cell(x, y, c); }));
+    if (cur) cur.m.forEach(([a, b]) => cell(cur.x + a, cur.y + b, cur.col));
+  }
+  const still = window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const tetris = on => { clearInterval(tmr); tmr = 0; if (on && !still) { size(); tmr = setInterval(step, 125); } else if (on) { size(); draw(); } };
+  window.addEventListener('resize', () => { if (mode === 1) size(); });
+  /* ---- siklus klik "360": 0 polos → 1 tetris → 2 pola → 3 catur ---- */
+  const apply = () => {
+    if (mode === 1 || mode === 2) card.dataset.bg = mode; else delete card.dataset.bg;
+    tetris(mode === 1);
+    if (window.__tbChess) window.__tbChess(mode === 3);
   };
+  apply();
+  document.addEventListener('ch-closed', () => { if (mode === 3) { mode = 0; apply(); try { localStorage.setItem('tb_bg', 0); } catch (e) {} } });
+  const bg = document.getElementById('tbBg');
+  bg.addEventListener('contextmenu', e => e.preventDefault());
+  bg.addEventListener('click', () => {
+    mode = (mode + 1) % 4; apply();
+    try { localStorage.setItem('tb_bg', mode === 3 ? 0 : mode); } catch (e) {}
+  });
 })();
 </script>
 </body>
