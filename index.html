@@ -447,6 +447,8 @@ select.asset-select{background:var(--bg);color:var(--text);border:1px solid var(
 #chBoard{margin:0 auto}
 #tbPane.has-ch #tbMsgs{min-height:170px}
 @media (max-width:980px){.ai-card.ai-card.ai-chess{position:relative;inset:auto;height:auto;min-height:0;margin-bottom:14px}.ai-card.ai-chess #tbPane{flex:none}#tbPane.has-ch #tbMsgs{flex:none;height:190px}}
+#chPane .ch-opts{display:flex;gap:6px;justify-content:center}
+#chPane .ch-opts select{background:#2b1c12;color:#ecd9b4;border:1px solid #5a3a1e;border-radius:6px;padding:4px 6px;font:inherit;font-size:.74rem}
 #chClk{color:#F0B90B;font-size:.74rem;text-align:center;font-variant-numeric:tabular-nums}
 #tbPane #chPane[hidden]{display:none}
 .ch-box{pointer-events:auto;width:max-content;max-width:100%;display:flex;flex-direction:column;gap:6px;padding:8px;background:rgba(28,18,10,.9);border:1px solid #5a3a1e;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.65)}
@@ -799,7 +801,7 @@ select.asset-select{background:var(--bg);color:var(--text);border:1px solid var(
         <div id="tbPane">
         <div class="tb-head"><button type="button" class="tf-btn" id="tbMenuBtn">&gt;_</button><b id="tbRoom">Publik</b><span id="tbOnline">Belum terhubung</span></div>
         <div id="tbMenu" hidden></div>
-        <div id="chPane" hidden><div class="ch-box"><div id="chInfo"></div><div id="chClk"></div><div id="chBoard"></div><div class="ch-btns"><button type="button" class="tf-btn" id="chCpu">Lawan komputer</button><button type="button" class="tf-btn" id="chPvp">Tantang pemain</button><button type="button" class="tf-btn" id="chReset">Reset</button><button type="button" class="tf-btn" id="chClose">Tutup</button></div></div></div>
+        <div id="chPane" hidden><div class="ch-box"><div id="chInfo"></div><div id="chClk"></div><div id="chBoard"></div><div class="ch-opts"><select id="chElo" aria-label="Level komputer"><option value="800">Komputer Elo 800</option><option value="1250" selected>Komputer Elo 1250</option><option value="1800">Komputer Elo 1800</option><option value="2300">Komputer Elo 2300</option></select><select id="chTime" aria-label="Waktu"><option value="1" selected>1 menit</option><option value="2">2 menit</option><option value="3">3 menit</option></select></div><div class="ch-btns"><button type="button" class="tf-btn" id="chCpu">Lawan komputer</button><button type="button" class="tf-btn" id="chPvp">Tantang pemain</button><button type="button" class="tf-btn" id="chReset">Reset</button><button type="button" class="tf-btn" id="chClose">Tutup</button></div></div></div>
         <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="cp-p" viewBox="0 0 45 45"><circle cx="22.5" cy="13.5" r="5.5"/><path d="M15 35c0-8 3-11.5 7.5-11.5S30 27 30 35z"/><rect x="12" y="35" width="21" height="4" rx="1.8"/></symbol>
 <symbol id="cp-r" viewBox="0 0 45 45"><path d="M12.5 35h20v4h-20zM15 35V20h15v15zM12.5 20v-7h4v3h3.5v-3h5v3h3.5v-3h4v7z"/></symbol>
@@ -4173,8 +4175,8 @@ setInterval(() => {
     sc.onload = done; sc.onerror = () => { sc.remove(); el('chInfo').textContent = 'Gagal memuat catur'; };
     document.head.appendChild(sc);
   }
-  function newGame(me, id, opp) { game = { c:new Chess(), me, id, opp, sel:null, drawn:false, offering:false, out:null, t:{ w:CLOCK, b:CLOCK }, tick:Date.now() }; paint(); }
-  const CLOCK = 60000;
+  function newGame(me, id, opp, tc) { const T = tc || tcMs(); game = { c:new Chess(), me, id, opp, sel:null, drawn:false, offering:false, out:null, t:{ w:T, b:T }, tc:T, elo:+el('chElo').value, tick:Date.now() }; paint(); }
+  const tcMs = () => (+el('chTime').value || 1) * 60000;
   const over = () => game.drawn || game.out || game.c.game_over();
   const fmt = ms => { const t = Math.max(0, Math.ceil(ms / 1000)); return Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'); };
   const clk = () => { if (game) el('chClk').textContent = 'Kamu ' + fmt(game.t[game.me]) + ' · Lawan ' + fmt(game.t[game.me === 'w' ? 'b' : 'w']); };
@@ -4200,7 +4202,7 @@ setInterval(() => {
     }));
     el('chReset').textContent = !game.id ? 'Reset' : over() ? 'Main lagi' : game.offering ? 'Menunggu...' : 'Minta seri';
     clk();
-    el('chInfo').textContent = note || (game.out ? (game.out === game.me ? 'Waktu habis, kamu kalah' : 'Waktu lawan habis, kamu menang') : game.drawn ? 'Seri (disepakati)' : c.game_over() ? (c.in_checkmate() ? (turn ? 'Kamu kalah' : 'Kamu menang') : 'Seri') : game.wait ? 'Menunggu lawan...' : (game.id ? 'PvP · ' : 'Vs komputer · ') + (turn ? 'giliranmu' : 'giliran lawan'));
+    el('chInfo').textContent = note || (game.out ? (game.out === game.me ? 'Waktu habis, kamu kalah' : 'Waktu lawan habis, kamu menang') : game.drawn ? 'Seri (disepakati)' : c.game_over() ? (c.in_checkmate() ? (turn ? 'Kamu kalah' : 'Kamu menang') : 'Seri') : game.wait ? 'Menunggu lawan...' : (game.id ? 'PvP · ' : 'Vs komputer ' + game.elo + ' · ') + (turn ? 'giliranmu' : 'giliran lawan'));
   }
   function tap(sq) {
     const c = game.c;
@@ -4217,22 +4219,33 @@ setInterval(() => {
     c.board().forEach((r, y) => r.forEach((q, x) => { if (q) v += (q.color === c.turn() ? 1 : -1) * (val[q.type] + (x > 1 && x < 6 && y > 1 && y < 6 ? .15 : 0)); }));
     return v;
   }
+  const ord = c => c.moves({ verbose:true }).sort((a, b) => (b.captured ? val[b.captured] * 10 - val[b.piece] : 0) - (a.captured ? val[a.captured] * 10 - val[a.piece] : 0));
+  let dl = 0;
   function search(c, depth, a, b) {
     if (c.in_checkmate()) return -100 - depth;
     if (c.in_draw()) return 0;
-    if (!depth) return score(c);
-    for (const m of c.moves()) {
-      c.move(m); const v = -search(c, depth - 1, -b, -a); c.undo();
+    if (!depth || Date.now() > dl) return score(c);
+    for (const m of ord(c)) {
+      c.move({ from:m.from, to:m.to, promotion:'q' }); const v = -search(c, depth - 1, -b, -a); c.undo();
       if (v >= b) return b;
       if (v > a) a = v;
     }
     return a;
   }
+  const LV = { 800:{ d:1, r:.45, n:.6, ms:300 }, 1250:{ d:1, r:.12, n:.25, ms:300 }, 1800:{ d:2, r:.03, n:.05, ms:900 }, 2300:{ d:3, r:0, n:0, ms:1800 } };
   function cpu() {
     if (!game || game.id || over() || game.c.turn() === game.me) return;
-    const c = game.c; let best = null, top = -1e9;
-    c.moves().sort(() => Math.random() - .5).forEach(m => { c.move(m); const v = -search(c, 1, -1e9, 1e9); c.undo(); if (v > top) { top = v; best = m; } });
-    c.move(best); paint();
+    const c = game.c, L = LV[game.elo] || LV[1250], mv = ord(c);
+    let pick = mv[Math.floor(Math.random() * mv.length)];
+    if (Math.random() >= L.r) {
+      let top = -1e9; dl = Date.now() + L.ms;
+      mv.forEach(m => {
+        c.move({ from:m.from, to:m.to, promotion:'q' });
+        const v = -search(c, L.d - 1, -1e9, 1e9) + Math.random() * L.n; c.undo();
+        if (v > top) { top = v; pick = m; }
+      });
+    }
+    c.move({ from:pick.from, to:pick.to, promotion:'q' }); paint();
   }
   function leave() { if (game && game.id) client.unsubscribe(T_GAME + game.id); }
   function invite() {
@@ -4242,19 +4255,20 @@ setInterval(() => {
       const id = sid + '_' + Date.now().toString(36);
       newGame('w', id); game.wait = true; paint();
       client.subscribe(T_GAME + id);
-      pub(T_CH, { id, sid, user:nick, color });
+      pub(T_CH, { id, sid, user:nick, color, tc:game.tc });
     });
   }
   function challenge(d) {
     const mine = d.sid === sid, row = document.createElement('div'), body = document.createElement('span'),
       name = document.createElement('strong'), time = document.createElement('time');
     row.className = 'tb-row'; name.style.color = d.color || '#38bdf8'; name.textContent = String(d.user).slice(0, 18) + ': ';
-    body.append(name, String(d.user).slice(0, 18) + ' mencari pemain catur ');
+    const tm2 = Math.round((d.tc || 60000) / 60000);
+    body.append(name, String(d.user).slice(0, 18) + ' mencari pemain catur (' + tm2 + ' mnt) ');
     const done = () => { yes.remove(); no.remove(); clearTimeout(tm); };
     const yes = document.createElement('button'), no = document.createElement('button');
     yes.type = no.type = 'button'; yes.className = no.className = 'tf-btn'; yes.textContent = 'Join'; no.textContent = 'Tidak';
     yes.onclick = () => lib(() => {
-      done(); leave(); newGame('b', String(d.id), d.sid); game.wait = true; showChess(true);
+      done(); leave(); newGame('b', String(d.id), d.sid, +d.tc || 60000); game.wait = true; showChess(true);
       client.subscribe(T_GAME + game.id, () => pub(T_GAME + game.id, { sid, join:1 }));
     });
     no.onclick = done;
@@ -4262,7 +4276,7 @@ setInterval(() => {
     if (!mine) body.append(yes, ' ', no); else clearTimeout(tm);
     time.textContent = new Date().toLocaleTimeString('id-ID', { hour:'2-digit', minute:'2-digit' });
     row.append(body, time); box.appendChild(row); box.scrollTop = box.scrollHeight;
-    save({ user:d.user, color:d.color, text:String(d.user).slice(0, 18) + ' mencari pemain catur' });
+    save({ user:d.user, color:d.color, text:String(d.user).slice(0, 18) + ' mencari pemain catur (' + tm2 + ' mnt)' });
   }
   function remote(d) {
     if (d.sid === sid) return;
