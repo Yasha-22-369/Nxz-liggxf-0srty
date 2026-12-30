@@ -4194,18 +4194,27 @@ setInterval(() => {
       const id = sid + '_' + Date.now().toString(36);
       newGame('w', id); game.wait = true; paint();
       client.subscribe(T_GAME + id);
-      pub(T_CH, { id, sid, user:nick });
+      pub(T_CH, { id, sid, user:nick, color });
     });
   }
   function challenge(d) {
-    const row = document.createElement('div'), b = document.createElement('button');
-    row.className = 'tb-row'; row.textContent = 'Tantangan catur dari ' + String(d.user).slice(0, 18) + ' ';
-    b.type = 'button'; b.className = 'tf-btn'; b.textContent = 'Terima';
-    b.onclick = () => lib(() => {
-      b.disabled = true; leave(); newGame('b', String(d.id), d.sid); game.wait = true; showChess(true);
+    const mine = d.sid === sid, row = document.createElement('div'), body = document.createElement('span'),
+      name = document.createElement('strong'), time = document.createElement('time');
+    row.className = 'tb-row'; name.style.color = d.color || '#38bdf8'; name.textContent = String(d.user).slice(0, 18) + ': ';
+    body.append(name, String(d.user).slice(0, 18) + ' mencari pemain catur ');
+    const done = () => { yes.remove(); no.remove(); clearTimeout(tm); };
+    const yes = document.createElement('button'), no = document.createElement('button');
+    yes.type = no.type = 'button'; yes.className = no.className = 'tf-btn'; yes.textContent = 'Join'; no.textContent = 'Tidak';
+    yes.onclick = () => lib(() => {
+      done(); leave(); newGame('b', String(d.id), d.sid); game.wait = true; showChess(true);
       client.subscribe(T_GAME + game.id, () => pub(T_GAME + game.id, { sid, join:1 }));
     });
-    row.appendChild(b); box.appendChild(row); box.scrollTop = box.scrollHeight;
+    no.onclick = done;
+    const tm = setTimeout(done, 120000);              // pilihan hilang sendiri, teks tetap di chat
+    if (!mine) body.append(yes, ' ', no); else clearTimeout(tm);
+    time.textContent = new Date().toLocaleTimeString('id-ID', { hour:'2-digit', minute:'2-digit' });
+    row.append(body, time); box.appendChild(row); box.scrollTop = box.scrollHeight;
+    save({ user:d.user, color:d.color, text:String(d.user).slice(0, 18) + ' mencari pemain catur' });
   }
   function remote(d) {
     if (d.sid === sid) return;
@@ -4252,7 +4261,7 @@ setInterval(() => {
           if (key) d = JSON.parse(await open(key, d));
           if (d.text && d.user) { append(d); save(d); }
         }
-        else if (topic === T_CH && d.id && d.sid !== sid) challenge(d);
+        else if (topic === T_CH && d.id) challenge(d);
         else if (game && topic === T_GAME + game.id) remote(d);
       } catch (e) {}
     });
