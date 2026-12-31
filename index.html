@@ -3,6 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src https: data: blob:; media-src blob: data:; connect-src https: wss: blob: data:; frame-src about: blob: data:; worker-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Deep Cycle Terminal</title>
 <style>
 :root{
@@ -785,7 +787,8 @@ select.asset-select{background:var(--bg);color:var(--text);border:1px solid var(
         </div>
         <label><input type="checkbox" id="aiWeb" /> 🔎 Pakai web search saat menjawab</label>
         <label><input type="checkbox" id="aiCtx" checked /> Sertakan data terminal</label>
-        <div class="ai-row"><button class="tf-btn" id="aiSaveBtn">Simpan</button><button class="tf-btn" id="aiModelsBtn">Muat model gratis</button><button class="tf-btn" id="aiClear" title="Hapus semua API key dari browser ini">Hapus API key</button></div>
+        <div class="ai-row"><button class="tf-btn" id="aiSaveBtn">Simpan</button><button class="tf-btn" id="aiModelsBtn">Muat model gratis</button><button class="tf-btn" id="aiClear" title="Hapus semua API key dari browser ini">Hapus API key</button><button class="tf-btn" id="aiWipe" title="Hapus semua data situs ini dari browser">🧹 Hapus jejak</button></div>
+        <label>🔐 Penyimpanan key <select id="secMode"><option value="perm">Permanen di browser ini</option><option value="sess">Sesi saja (hilang saat tab ditutup)</option><option value="pin">Terkunci PIN (terenkripsi)</option></select></label>
         <div id="aiCfgMsg"></div>
         <div class="ai-note">Key cuma di browser ini. Jangan hosting publik. Model berbayar potong saldo.</div>
       </div>
@@ -1529,13 +1532,13 @@ async function loadCalendar() {
   box.innerHTML = calStatus + rows.map(ev => {
     const impact = (ev.impact || 'low').toLowerCase();
     const wib = new Date(ev.ts).toLocaleString('id-ID', { timeZone: 'Asia/Jakarta', day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit' });
-    const fiat = FIAT_FLAGS[ev.country] || ('🌐 ' + (ev.country || '-'));
-    const act = ev.actual || '-', frc = ev.forecast || '-', prv = ev.previous || '-';
+    const fiat = FIAT_FLAGS[ev.country] || ('🌐 ' + escH(ev.country || '-'));
+    const act = escH(ev.actual || '-'), frc = escH(ev.forecast || '-'), prv = escH(ev.previous || '-');
     return `<div class="cal-row ${impact}">
       <div class="cal-left">
         <span class="cal-time">${wib} WIB</span>
         <span class="cal-fiat">${fiat}</span>
-        <span class="cal-news">${(ev.title || '-').replace(/</g,'&lt;')}</span>
+        <span class="cal-news">${escH(ev.title || '-')}</span>
       </div>
       ${starsHtml(impact)}
       <div class="cal-right">
@@ -2413,20 +2416,20 @@ function renderDexTable() {
   });
   $('dexTbody').innerHTML = rows.length ? rows.map(p => {
     const net = p.estNetUsd, netCls = net > 0 ? 'pos' : net < 0 ? 'neg' : 'flat';
-    const pair = `${(p.baseToken && p.baseToken.symbol) || '?'}/${(p.quoteToken && p.quoteToken.symbol) || '?'}`;
+    const pair = escH(`${(p.baseToken && p.baseToken.symbol) || '?'}/${(p.quoteToken && p.quoteToken.symbol) || '?'}`);
     const priceDec = (+p.priceUsd || 0) < 1 ? 6 : 2;
     return `<tr>
-      <td>${p.chainId || '-'}</td>
-      <td class="dex-tag" style="color:#93c5fd">${p.dexId || '-'}</td>
-      <td>${p.coin} · ${p.assetGroup} · ${pair}</td>
+      <td>${escH(p.chainId || '-')}</td>
+      <td class="dex-tag" style="color:#93c5fd">${escH(p.dexId || '-')}</td>
+      <td>${escH(p.coin)} · ${escH(p.assetGroup)} · ${pair}</td>
       <td>${p.priceUsd ? '$' + (+p.priceUsd).toLocaleString('en-US', { maximumFractionDigits:priceDec }) : '-'}</td>
       <td>${p.liquidity && p.liquidity.usd ? fk(p.liquidity.usd) : '-'}</td>
       <td class="${p.dLiqV > 0 ? 'pos' : p.dLiqV < 0 ? 'neg' : 'flat'}" title="${p.dLiqPartial ? 'sejak halaman dibuka (riwayat belum cukup untuk window ini)' : 'arus swap bersih dari cadangan pool: + = dibeli, - = dijual'}">${p.dLiqV == null ? '-' : (p.dLiqV > 0 ? '+' : '') + fk(p.dLiqV) + (p.dLiqPartial ? '*' : '')}</td>
       <td>${fk(p.vol)}</td>
-      <td class="pos">${p.buys}</td>
-      <td class="neg">${p.sells}</td>
+      <td class="pos">${escH(p.buys)}</td>
+      <td class="neg">${escH(p.sells)}</td>
       <td class="${netCls}">${net > 0 ? '+' : ''}${fk(net)}</td>
-      <td><button class="tf-btn" data-pool="${p.chainId}|${p.pairAddress}">Tape</button></td>
+      <td><button class="tf-btn" data-pool="${escH(p.chainId)}|${escH(p.pairAddress)}">Tape</button></td>
     </tr>`;
   }).join('') : '<tr><td colspan="11" class="cal-empty" style="padding:10px">Tidak ada pool yang cocok dengan filter.</td></tr>';
   $('dexTbody').querySelectorAll('button[data-pool]').forEach(b => b.onclick = () => openDexTape(b.dataset.pool));
@@ -2480,13 +2483,13 @@ async function openDexTape(key) {
       const vol = a.volume_in_usd != null ? '$' + (+a.volume_in_usd).toLocaleString('en-US', { maximumFractionDigits:0 }) : '-';
       const time = a.block_timestamp ? new Date(a.block_timestamp).toLocaleTimeString('id-ID', { timeZone:'Asia/Jakarta' }) + ' WIB' : '-';
       return `<div class="nf-item" style="grid-template-columns:60px 1fr 90px">
-        <span class="${cls}" style="font-weight:bold;text-transform:uppercase">${side || '-'}</span>
+        <span class="${cls}" style="font-weight:bold;text-transform:uppercase">${escH(side || '-')}</span>
         <span>${vol}</span>
         <span class="nf-t">${time}</span>
       </div>`;
     }).join('');
   } catch (e) {
-    $('dexModalBody').innerHTML = 'Gagal memuat tape: ' + (e.message || e) + '. Field/endpoint GeckoTerminal bisa berubah sewaktu-waktu — kalau terus gagal, cek lewat link pool di DexScreener langsung.';
+    $('dexModalBody').innerHTML = 'Gagal memuat tape: ' + escH(e.message || e) + '. Field/endpoint GeckoTerminal bisa berubah sewaktu-waktu — kalau terus gagal, cek lewat link pool di DexScreener langsung.';
   }
 }
 $('dexModalClose').onclick = () => $('dexModalBg').classList.remove('open');
@@ -2589,7 +2592,7 @@ function l1Pills() {
   $('l1Pills').innerHTML = Object.keys(l1NetStatus).map(s => {
     const st = l1NetStatus[s];
     const cls = st === 'Live' ? 'live' : (st && st.startsWith('Error')) ? 'err' : 'warn';
-    return `<span class="pill ${cls}">${s}: ${st}</span>`;
+    return `<span class="pill ${cls}">${escH(s)}: ${escH(st)}</span>`;
   }).join('');
 }
 async function l1UpdatePrices() {
@@ -2880,12 +2883,12 @@ function renderL1Table() {
     const flowLabel = ({ CEX_INFLOW:'CEX Inflow', CEX_OUTFLOW:'CEX Outflow', MM_INFLOW:'MM → CEX', MM_OUTFLOW:'CEX → MM', MM_TRANSFER:'MM Transfer' }[it.flow] || 'Whale/P2P') + (it.whale ? ' 🐋' : '');
     const t = new Date(it.time).toLocaleTimeString('id-ID', { timeZone:'Asia/Jakarta' });
     return `<tr>
-      <td>${t} WIB</td><td><b>${it.coin}</b></td><td>${it.source}</td>
+      <td>${t} WIB</td><td><b>${escH(it.coin)}</b></td><td>${escH(it.source)}</td>
       <td class="${cls}">${flowLabel}</td>
       <td>${it.coins ? it.coins.toLocaleString('en-US',{maximumFractionDigits:6}) : '-'}</td>
       <td>$${it.usd.toLocaleString('en-US',{maximumFractionDigits:0})}</td>
       <td>${escH(it.from).replace(/\|/g, '<br>')}</td><td>${escH(it.to).replace(/\|/g, '<br>')}</td>
-      <td><a href="${it.link}" target="_blank" rel="noopener">${l1ShortAddr(it.hash)}</a></td>
+      <td><a href="${/^https:\/\//.test(it.link) ? escH(it.link) : '#'}" target="_blank" rel="noopener noreferrer">${escH(l1ShortAddr(it.hash))}</a></td>
     </tr>`;
   }).join('') : '<tr><td colspan="9" class="cal-empty" style="padding:10px">Belum ada transaksi yang cocok filter (atau masih menunggu data baseline).</td></tr>';
   const totalUsd = l1Feed.reduce((s, it) => s + it.usd, 0);
@@ -2967,11 +2970,64 @@ function aiCfg(side) {
     model: store.get('ai_model_' + p + sx) || (!b2 && p === 'mixroute' ? store.get('mx_model') : '') || (b2 && d.model2) || d.model
   };
 }
+const SEC = k => /^(ai_key_|mx_key$|ai_sk$|ai_scx$)/.test(k);
+const secMode = () => { try { return localStorage.getItem('sec_mode') || 'perm'; } catch (e) { return 'perm'; } };
 const store = {
   _m: {},
-  get(k) { try { const v = localStorage.getItem(k); return v == null ? (store._m[k] || '') : v; } catch (e) { return store._m[k] || ''; } },
-  set(k, v) { store._m[k] = v; try { localStorage.setItem(k, v); } catch (e) {} }
+  get(k) { try { const v = (SEC(k) && secMode() !== 'perm' ? sessionStorage : localStorage).getItem(k); return v == null ? (store._m[k] || '') : v; } catch (e) { return store._m[k] || ''; } },
+  set(k, v) {
+    store._m[k] = v;
+    try {
+      if (SEC(k) && secMode() !== 'perm') { sessionStorage.setItem(k, v); localStorage.removeItem(k); if (secMode() === 'pin') vaultSave(); }
+      else localStorage.setItem(k, v);
+    } catch (e) {}
+  }
 };
+const secKeys = st => { const o = {}; try { for (let i = 0; i < st.length; i++) { const k = st.key(i); if (SEC(k)) o[k] = st.getItem(k); } } catch (e) {} return o; };
+const b64e = u => btoa(String.fromCharCode(...new Uint8Array(u))), b64d = t => Uint8Array.from(atob(t), c => c.charCodeAt(0));
+const vkey = async (pin, salt) => crypto.subtle.deriveKey({ name:'PBKDF2', salt, iterations:200000, hash:'SHA-256' }, await crypto.subtle.importKey('raw', new TextEncoder().encode(pin), 'PBKDF2', false, ['deriveKey']), { name:'AES-GCM', length:256 }, false, ['encrypt', 'decrypt']);
+async function vaultSave() {
+  const pin = sessionStorage.getItem('sec_pin'); if (!pin) return;
+  const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
+  const ct = await crypto.subtle.encrypt({ name:'AES-GCM', iv }, await vkey(pin, salt), new TextEncoder().encode(JSON.stringify(secKeys(sessionStorage))));
+  localStorage.setItem('sec_vault', b64e(salt) + '.' + b64e(iv) + '.' + b64e(ct));
+}
+async function vaultOpen(pin) {
+  const [a, b, c] = localStorage.getItem('sec_vault').split('.');
+  const o = JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name:'AES-GCM', iv:b64d(b) }, await vkey(pin, b64d(a)), b64d(c))));
+  Object.keys(o).forEach(k => sessionStorage.setItem(k, o[k]));
+  sessionStorage.setItem('sec_pin', pin);
+}
+function setSecMode(m, pin) {
+  const all = Object.assign(secKeys(localStorage), secKeys(sessionStorage));
+  Object.keys(all).forEach(k => { try { localStorage.removeItem(k); sessionStorage.removeItem(k); } catch (e) {} });
+  localStorage.setItem('sec_mode', m); localStorage.removeItem('sec_vault'); sessionStorage.removeItem('sec_pin');
+  Object.keys(all).forEach(k => (m === 'perm' ? localStorage : sessionStorage).setItem(k, all[k]));
+  if (m === 'pin') { sessionStorage.setItem('sec_pin', pin); vaultSave(); }
+}
+async function wipeAll() {
+  if (!confirm('Hapus SEMUA data situs ini di browser (API key, riwayat AI, chat, progres Trainee, pengaturan)?\nCatatan: localStorage dibagi dengan semua halaman di domain github.io yang sama.')) return;
+  try { localStorage.clear(); sessionStorage.clear(); } catch (e) {}
+  try { if (indexedDB.databases) (await indexedDB.databases()).forEach(d => indexedDB.deleteDatabase(d.name)); } catch (e) {}
+  try { if (window.caches) (await caches.keys()).forEach(k => caches.delete(k)); } catch (e) {}
+  location.replace(location.pathname);
+}
+(function pinGate() {
+  if (secMode() !== 'pin' || sessionStorage.getItem('sec_pin') || !localStorage.getItem('sec_vault')) return;
+  const mk = () => {
+    const o = document.createElement('div');
+    o.style.cssText = 'position:fixed;inset:0;z-index:99999;background:rgba(5,7,10,.96);display:flex;align-items:center;justify-content:center;padding:16px';
+    o.innerHTML = '<div style="background:#181a20;border:1px solid #2b3139;border-radius:14px;padding:18px;max-width:320px;width:100%;color:#eaecef;font:14px system-ui;display:flex;flex-direction:column;gap:10px"><b style="color:#F0B90B">🔐 Buka kunci API key</b><input id="pgIn" type="password" placeholder="PIN" autocomplete="off" style="padding:10px;border-radius:8px;border:1px solid #2b3139;background:#0b0e11;color:#eaecef;font-size:16px"><div id="pgMsg" style="color:#f6465d;font-size:12px;min-height:1em"></div><div style="display:flex;gap:8px"><button id="pgOk" style="flex:1;padding:9px;border-radius:8px;border:0;background:#F0B90B;color:#0b0e11;font-weight:bold">Buka</button><button id="pgSkip" style="flex:1;padding:9px;border-radius:8px;border:1px solid #2b3139;background:transparent;color:#eaecef">Lewati</button></div><button id="pgDel" style="padding:6px;border:0;background:transparent;color:#848e9c;font-size:12px">Lupa PIN? Hapus semua key</button></div>';
+    document.body.appendChild(o);
+    const $ = id => o.querySelector('#' + id);
+    $('pgOk').onclick = async () => { try { await vaultOpen($('pgIn').value); location.reload(); } catch (e) { $('pgMsg').textContent = 'PIN salah.'; } };
+    $('pgIn').addEventListener('keydown', e => { if (e.key === 'Enter') $('pgOk').click(); });
+    $('pgSkip').onclick = () => o.remove();
+    $('pgDel').onclick = () => { if (confirm('Hapus key tersimpan dan matikan kunci PIN?')) { setSecMode('perm'); location.reload(); } };
+    $('pgIn').focus();
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mk); else mk();
+})();
 let aiHist = [], aiBusy = false;
 
 const AI_SYS = `Kamu adalah analis crypto di dalam "Deep Cycle Terminal". Jawab dalam bahasa Indonesia, ringkas dan terstruktur (poin singkat, boleh pakai **tebal**).
@@ -3647,10 +3703,22 @@ function renderModelChips2(list, current) {
   $('aiSend').onclick = () => { if (aiBusy && aiCtrl) aiCtrl.abort(); else aiSend($('aiIn').value); };
   $('aiIn').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); aiSend($('aiIn').value); } });
   $('aiClear').onclick = () => {
-    ['ai_key_mixroute','ai_key_mixroute_2','mx_key','ai_sk','ai_scx'].forEach(k => { store.set(k, ''); try { localStorage.removeItem(k); } catch (e) {} });
+    ['ai_key_mixroute','ai_key_mixroute_2','mx_key','ai_sk','ai_scx'].forEach(k => { store.set(k, ''); try { localStorage.removeItem(k); sessionStorage.removeItem(k); } catch (e) {} });
+    try { localStorage.removeItem('sec_vault'); } catch (e) {}
     ['aiKey','aiKey2','aiSk','aiScx'].forEach(id => { $(id).value = ''; });
     aiWebOn = false; $('aiWeb').checked = false; store.set('ai_web', '0');
     cfgMsg('Semua API key dihapus dari browser ini.');
+  };
+  $('aiWipe').onclick = wipeAll;
+  $('secMode').value = secMode();
+  $('secMode').onchange = e => {
+    const m = e.target.value;
+    if (m === 'pin') {
+      const p1 = prompt('Buat PIN / sandi (minimal 6 karakter). Tanpa PIN, key tidak bisa dipulihkan:');
+      if (!p1 || p1.length < 6) { e.target.value = secMode(); return cfgMsg('PIN minimal 6 karakter. Tidak diubah.'); }
+      if (prompt('Ulangi PIN:') !== p1) { e.target.value = secMode(); return cfgMsg('PIN tidak sama. Tidak diubah.'); }
+      setSecMode('pin', p1); cfgMsg('Key dikunci PIN. Saat membuka halaman baru, PIN akan diminta.');
+    } else { setSecMode(m); cfgMsg(m === 'sess' ? 'Key hanya disimpan selama tab ini terbuka.' : 'Key disimpan permanen di browser ini.'); }
   };
   $('aiNew').onclick = aiNewChat;
   $('aiHistBtn').onclick = () => { const b = $('aiHist'); b.classList.toggle('open'); if (b.classList.contains('open')) aiRenderHist(); };
@@ -3992,8 +4060,10 @@ setInterval(() => {
   const open = async (k, x) => new TextDecoder().decode(await crypto.subtle.decrypt({ name:'AES-GCM', iv:raw(x.iv) }, k, raw(x.c)));
   const read = (k, def) => { try { return JSON.parse(localStorage.getItem(k)) || def; } catch (e) { return def; } };
   const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+  const rs = (k, def) => { try { return JSON.parse(sessionStorage.getItem(k)) || def; } catch (e) { return def; } };
+  const ws = (k, v) => { try { sessionStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
   const hist = () => 'tb_h_' + (room ? room.id : 'publik');
-  const save = d => { if (read('tb_save', false)) write(hist(), read(hist(), []).concat({ user:d.user, color:d.color, text:d.text }).slice(-200)); };
+  const save = d => { if (!(room && room.priv) && read('tb_save', false)) write(hist(), read(hist(), []).concat({ user:d.user, color:d.color, text:d.text }).slice(-200)); };
   const restore = () => { box.querySelectorAll('.tb-row').forEach(r => r.remove()); if (read('tb_save', false)) read(hist(), []).forEach(append); };
   const SYM = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@%^&*()-_=~.,;:';
   const H = async t => {
@@ -4032,10 +4102,10 @@ setInterval(() => {
   async function joinGuild(g, pw) {
     let k = null;
     if (g.chk) {
-      pw = pw || read('tb_pw_' + g.id, '') || prompt('Password guild:');
+      pw = pw || rs('tb_pw_' + g.id, '') || prompt('Password guild:');
       if (!pw) return;
-      try { k = await derive(pw, g.id); await open(k, g.chk); } catch (e) { write('tb_pw_' + g.id, ''); return alert('Password salah.'); }
-      write('tb_pw_' + g.id, pw);
+      try { k = await derive(pw, g.id); await open(k, g.chk); } catch (e) { ws('tb_pw_' + g.id, ''); return alert('Password salah.'); }
+      ws('tb_pw_' + g.id, pw);
     }
     remember(g);
     await enter({ id:g.id, name:(g.chk ? '🔒 ' : '🌐 ') + g.name, root:BASE + '/g/' + await H('gr|' + g.id), pres:'/p', key:k, max:g.max, owner:g.owner, gh:g.own ? g.h : null, save:{ g:1, id:g.id, name:g.name, max:g.max, chk:g.chk, h:g.h, own:g.own, owner:g.owner } });
@@ -4066,7 +4136,7 @@ setInterval(() => {
   }
   const AL = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
   const normCode = c => String(c || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
-  const pvList = () => read('tb_pvs', []).filter(x => x && typeof x === 'object' && x.exp > Date.now());
+  const pvList = () => rs('tb_pvs', []).filter(x => x && typeof x === 'object' && x.exp > Date.now());
   const left = e => { const m = Math.max(0, Math.round((e - Date.now()) / 60000)); return m >= 60 ? Math.floor(m / 60) + ' jam ' + (m % 60) + ' mnt' : m + ' mnt'; };
   async function pvEnter(code, opt) {
     const c = normCode(code);
@@ -4075,10 +4145,10 @@ setInterval(() => {
     let exp = opt && opt.exp;
     if (!exp) {
       const loc = pvList().find(x => x.f === f), m = loc || await probeT(mt);
-      if (!m || !m.exp || m.exp < Date.now()) { write('tb_pvs', pvList().filter(x => x.f !== f)); return alert('Ruang tidak ditemukan atau sudah hilang.'); }
+      if (!m || !m.exp || m.exp < Date.now()) { ws('tb_pvs', pvList().filter(x => x.f !== f)); return alert('Ruang tidak ditemukan atau sudah hilang.'); }
       exp = m.exp;
     }
-    write('tb_pvs', [{ f, exp }].concat(pvList().filter(x => x.f !== f)).slice(0, 5));
+    ws('tb_pvs', [{ f, exp }].concat(pvList().filter(x => x.f !== f)).slice(0, 5));
     await enter({ id:'pv_' + h.slice(0, 24), name:'🔒 Private ' + f, root:BASE + '/pv/' + h, pres:'/p', key:await derive(c, 'pv' + ROOM), max:2, save:null, priv:1, exp, mt, pf:f });
   }
   async function pvNew() {
@@ -4095,7 +4165,7 @@ setInterval(() => {
     if (!r || r === PUB) return;
     if (bc && room === r) { const m = { user:'sistem', color:'#f87171', text:'__closed__', ctl:1, sid }, t = T_CHAT; try { pub(t, key ? await seal(key, JSON.stringify(m)) : m); } catch (e) {} }
     try { localStorage.removeItem('tb_h_' + r.id); } catch (e) {}
-    if (r.mt) { client.publish(r.mt, '', { retain:true, qos:1 }); write('tb_pvs', pvList().filter(x => x.f !== r.pf)); }
+    if (r.mt) { client.publish(r.mt, '', { retain:true, qos:1 }); ws('tb_pvs', pvList().filter(x => x.f !== r.pf)); }
     if (r.gh) client.publish(T_GL + r.gh, '', { retain:true, qos:1 });
     if (r.save && r.save.id) write('tb_guilds', myG().filter(x => x.id !== r.save.id));
     if (room === r) { await enter(PUB); sys(why || 'Ruang dihapus.'); }
@@ -4122,10 +4192,11 @@ setInterval(() => {
     pvList().forEach(e => {
       const r = document.createElement('div'); r.className = 'row2'; m.appendChild(r);
       add('🔒 ' + e.f + ' · ' + left(e.exp), () => pvEnter(e.f), '', r);
-      add('Hapus', () => { write('tb_pvs', pvList().filter(x => x.f !== e.f)); H('pv|' + normCode(e.f)).then(h => client.publish(BASE + '/pv/' + h + '/m', '', { retain:true, qos:1 })); menu(); }, '', r).style.flex = '0 0 auto';
+      add('Hapus', () => { ws('tb_pvs', pvList().filter(x => x.f !== e.f)); H('pv|' + normCode(e.f)).then(h => client.publish(BASE + '/pv/' + h + '/m', '', { retain:true, qos:1 })); menu(); }, '', r).style.flex = '0 0 auto';
     });
     if (room && room !== PUB && (room.priv || room.gh)) { sub('Ruang ini'); add('🗑 Hapus ruang ini (untuk semua)', () => { if (confirm('Hapus ruang ini untuk semua orang?')) closeRoom(room, 'Ruang dihapus.', true); }, 'gold'); }
     sub('Lainnya');
+    add('🧹 Hapus jejak (semua data situs)', wipeAll);
     add('Simpan chat di HP ini: ' + (read('tb_save', false) ? 'YA' : 'TIDAK'), () => {
       const on = !read('tb_save', false); write('tb_save', on);
       if (!on) try { Object.keys(localStorage).filter(k => k.startsWith('tb_h_')).forEach(k => localStorage.removeItem(k)); } catch (e) {}
