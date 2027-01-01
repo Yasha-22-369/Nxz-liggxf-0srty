@@ -70,6 +70,11 @@ body{
 .ag-bar button:disabled{opacity:.35;cursor:default}
 #agTerm{margin-top:6px;max-height:110px;overflow:auto;background:#06080a;border-radius:8px;padding:6px 8px;font:.64rem/1.45 ui-monospace,monospace;color:#0ecb81;white-space:pre-wrap;word-break:break-all}
 #agTerm[hidden]{display:none}
+.run-dots{display:inline-flex;gap:6px}
+.run-dots b{width:8px;height:8px;border-radius:50%;background:#f6465d;animation:runDot 1.2s infinite}
+.run-dots b:nth-child(2){background:#f0b90b;animation-delay:.2s}
+.run-dots b:nth-child(3){background:#0ecb81;animation-delay:.4s}
+@keyframes runDot{0%,100%{opacity:.2;transform:scale(.8)}40%{opacity:1;transform:scale(1.15)}}
 #agHud canvas{display:block;width:100%;margin-top:4px}
 #agHud pre{height:66px;overflow:hidden;background:#06080a;border-radius:8px;padding:5px 8px;font:10px/14px ui-monospace,monospace;color:#0ecb81;white-space:pre}
 #agPv{flex:1;min-height:0;margin:6px 14px;display:flex}
@@ -589,7 +594,7 @@ select.asset-select{background:var(--bg);color:var(--text);border:1px solid var(
       <div class="nf-item"><span class="metric-label">12h</span><span id="nf-12h" class="flat nf-v">Menghitung...</span><div class="nf-bar"><div class="stack mini" id="nfb-12h"></div></div><span class="nf-t" id="nft-12h"></span></div>
       <div class="nf-item"><span class="metric-label">24h</span><span id="nf-24h" class="flat nf-v">Menghitung...</span><div class="nf-bar"><div class="stack mini" id="nfb-24h"></div></div><span class="nf-t" id="nft-24h"></span></div>
     </div>
-    <div class="nf-legend"><span><i style="background:var(--green)"></i><i style="background:var(--red)"></i>Terlacak: net flow CEX + DEX + Native L1 + Whale CEX + MM + Pool LP yang searah market cap</span><span><i class="gray-dot"></i>Abu-abu: exchange lain / DEX lain / wallet (belum dilacak)</span></div>
+    <div class="nf-legend"><span class="run-dots" role="img" aria-label="Terlacak"><b></b><b></b><b></b></span><span><i class="gray-dot"></i>Abu-abu: exchange lain / DEX lain / wallet (belum dilacak)</span></div>
 
     <div class="gf" id="gf">
       <div class="gf-title"><b>Global Flow · Δ market cap <span id="gf-win">1h</span> = 100%</b><span class="tf-group" id="exWinBtns"></span><span id="gf-n">menunggu data...</span></div>
@@ -850,7 +855,7 @@ select.asset-select{background:var(--bg);color:var(--text);border:1px solid var(
           <input type="text" id="aiScx" placeholder="Search Engine ID (cx)" autocomplete="off" />
         </div>
         <label><input type="checkbox" id="aiWeb" /> 🔎 Pakai web search saat menjawab</label>
-        <label>📚 Pengetahuan AI (RAG, file .md / .txt)</label>
+        <label>📚 RAG (file.md / txt)</label>
         <input type="file" id="kbFile" accept=".md,.txt,text/markdown,text/plain" multiple />
         <label><input type="checkbox" id="kbOn" /> Pakai pengetahuan saat menjawab</label>
         <div class="ai-note" id="kbList"></div>
@@ -3690,16 +3695,16 @@ function agentOn() { return store.get('ai_agent') === '1'; }
 const AG_NODES = [
   ['Input', '<path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8"/>'],
   ['Plan', '<circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/>'],
-  ['Kode', '<path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 5l-4 14"/>'],
-  ['Tes', '<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3M7.5 15h9"/>'],
-  ['Hasil', '<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.500l8 4.500 8-4.500M12 12v9"/>']
+  ['Code', '<path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 5l-4 14"/>'],
+  ['Test', '<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3M7.5 15h9"/>'],
+  ['Result', '<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.500l8 4.500 8-4.500M12 12v9"/>']
 ];
 const AG_GRAD = ['#3b82f6', '#a855f7', '#f6465d', '#fcd535', '#0ecb81'];
 let agLines = [], agLive = '', agState = null, agFile = null;
 function agDock() {
   const d = $('agDock'); if (d.firstChild) return d;
   d.innerHTML = '<div class="ag-row">' + AG_NODES.map((n, i) => (i ? '<div class="ag-c" style="--g:linear-gradient(90deg,' + AG_GRAD[i - 1] + ',' + AG_GRAD[i] + ')"></div>' : '') + '<div class="ag-n n' + i + '"><div class="ag-o"><svg viewBox="0 0 24 24" aria-hidden="true">' + n[1] + '</svg></div>' + n[0] + '<small></small></div>').join('') +
-    '</div><div class="ag-bar"><span class="st"></span><button type="button" id="agTermBtn" aria-pressed="false">⌁ Proses</button><button type="button" id="agRunBtn" disabled>▶ Uji coba</button></div><pre id="agTerm" hidden></pre>';
+    '</div><div class="ag-bar"><span class="st"></span><button type="button" id="agTermBtn" aria-pressed="false">⌁ Process</button><button type="button" id="agRunBtn" disabled>▶ Trials</button></div><pre id="agTerm" hidden></pre>';
   $('agTermBtn').onclick = () => { const t = $('agTerm'); t.hidden = !t.hidden; $('agTermBtn').classList.toggle('on', !t.hidden); $('agTermBtn').setAttribute('aria-pressed', !t.hidden); agTermDraw(); };
   $('agRunBtn').onclick = () => { if (!$('agPv').hidden) agClosePv(); else if (agFile) agOpenPv(agFile.lang, agFile.content); };
   return d;
@@ -3754,13 +3759,20 @@ function agHudDraw(ts) {
   x.setTransform(1, 0, 0, 1, off, 0);
 
   if (d.s[1] === 'run') { // radar saat plan
-    for (const r of [14, 26, 39]) { x.beginPath(); x.strokeStyle = 'rgba(34,211,238,.35)'; x.lineWidth = 1; x.arc(72, 44, r, 0, 7); x.stroke(); }
-    for (let k = 0; k < 20; k++) { x.beginPath(); x.strokeStyle = 'rgba(34,211,238,' + (1 - k / 20) + ')'; x.moveTo(72, 44); x.lineTo(72 + 39 * Math.cos(t * 3 - k * .06), 44 + 39 * Math.sin(t * 3 - k * .06)); x.stroke(); }
+    const sweep = (t * 2.6) % (Math.PI * 2), ring = (r, a) => { x.beginPath(); x.strokeStyle = 'rgba(34,211,238,' + a + ')'; x.lineWidth = 1; x.arc(72, 44, r, 0, 7); x.stroke(); };
+    [13, 26, 40].forEach(r => ring(r, .35)); ring((t * 22) % 40, .6 * (1 - (t * 22) % 40 / 40));
+    x.strokeStyle = 'rgba(34,211,238,.2)'; x.beginPath(); x.moveTo(30, 44); x.lineTo(114, 44); x.moveTo(72, 3); x.lineTo(72, 85); x.stroke();
+    for (let k = 0; k < 28; k++) { x.beginPath(); x.fillStyle = 'rgba(34,211,238,' + .45 * (1 - k / 28) + ')'; x.moveTo(72, 44); x.arc(72, 44, 40, sweep - (k + 1) * .05, sweep - k * .05); x.fill(); }
+    x.beginPath(); x.strokeStyle = '#a5f3fc'; x.lineWidth = 2; x.moveTo(72, 44); x.lineTo(72 + 40 * Math.cos(sweep), 44 + 40 * Math.sin(sweep)); x.stroke();
+    // target menyala saat tersapu lalu memudar
+    [[.7, 27, '#0ecb81'], [2.4, 34, '#f0b90b'], [3.9, 18, '#0ecb81'], [5.3, 31, '#f6465d']].forEach(([a, r, c]) => { const age = (sweep - a + Math.PI * 2) % (Math.PI * 2); x.globalAlpha = Math.max(.08, 1 - age / 4); x.fillStyle = c; x.beginPath(); x.arc(72 + r * Math.cos(a), 44 + r * Math.sin(a), 3, 0, 7); x.fill(); });
+    x.globalAlpha = 1;
   } else if (d.s[2] === 'run') { // code rain saat code
     const chars = agCode.replace(/\s/g, '') || '{}();=<>';
-    for (let c = 0; c < 15; c++) for (let k = 0; k < 6; k++) {
+    const left = 6 - Math.min(off, 98), gap = Math.min(14, (gx - off - 60 - left) / 21);
+    for (let c = 0; c < 22; c++) for (let k = 0; k < 6; k++) {
       x.fillStyle = 'hsla(' + (170 + c * 6) + ',80%,55%,' + (1 - k / 6) + ')';
-      x.fillText(chars[(c * 13 + k + (t * 8 | 0)) % chars.length], 6 + c * 14, (t * (35 + c * 37 % 45) + c * 53) % 166 - k * 13);
+      x.fillText(chars[(c * 13 + k + (t * 8 | 0)) % chars.length], left + c * gap, (t * (35 + c * 37 % 45) + c * 53) % 166 - k * 13);
     }
   } else if (d.s[3] === 'run') { // lab test
     const fill = x.createLinearGradient(0, 80, 0, 30); fill.addColorStop(0, '#f0b90b'); fill.addColorStop(1, '#0ecb81');
@@ -3772,7 +3784,9 @@ function agHudDraw(ts) {
     x.fillStyle = 'rgba(255,255,255,.7)';
     for (let i = 0; i < 6; i++) { x.beginPath(); x.arc(36 + i * 7, 78 - (t * 22 + i * 13) % 28, 2, 0, 7); x.fill(); }
     x.restore(); flask(); x.strokeStyle = '#848e9c'; x.lineWidth = 2; x.stroke();
-    x.fillStyle = '#eaecef'; x.fillText('Menguji' + '.'.repeat((t * 3 | 0) % 4), 110, 48); x.restore();
+    x.fillStyle = '#eaecef'; x.fillText('test', 110, 48);
+    ['#f6465d', '#f0b90b', '#0ecb81'].forEach((c, i) => { x.globalAlpha = i < (t * 3 | 0) % 4 ? 1 : .18; x.fillStyle = c; x.beginPath(); x.arc(146 + i * 12, 45, 3.5, 0, 7); x.fill(); });
+    x.globalAlpha = 1; x.restore();
   } else { x.fillStyle = '#848e9c'; x.fillText(d.wait ? 'Menunggu jawaban…' : 'Menyiapkan…', 60, 48); }
 
   // editor hidup: ekor stream model
@@ -3786,7 +3800,7 @@ function agSet(d) {
   n.forEach((el, i) => { const v = d ? d.s[i] : ''; el.className = 'ag-n n' + i + ' ' + v; el.querySelector('small').textContent = d && d.t[i] ? d.t[i] + 's' : (i === 3 && d && d.tes ? d.tes : ''); });
   c.forEach((el, i) => { el.className = 'ag-c' + (!d ? '' : d.s[i + 1] === 'run' ? ' flow' : d.s[i + 1] ? ' done' : ''); });
   const run = d ? d.s.indexOf('run') : -1, bad = d && d.s.includes('fail');
-  st.textContent = !d ? 'Siap. Tulis permintaanmu.' : d.wait ? 'Menunggu jawabanmu…' : run >= 0 ? AG_NODES[run][0] + ' berjalan' + (d.loop ? ' · 🔁 auto-fix putaran ' + d.round : '…') : bad ? 'Belum lolos, cek hasil.' : 'Selesai' + (d.round ? ' · ' + d.round + ' putaran' : '') + (d.tes ? ' · tes ' + d.tes : '');
+  st.textContent = !d ? 'Siap. Tulis permintaanmu.' : d.wait ? 'Menunggu jawabanmu…' : run >= 0 ? AG_NODES[run][0] + ' berjalan' + (d.loop ? ' · 🔁 auto-fix putaran ' + d.round : '…') : bad ? 'Belum lolos, cek hasil.' : 'Selesai' + (d.round ? ' · ' + d.round + ' putaran' : '') + (d.tes ? ' · test ' + d.tes : '');
   st.className = 'st' + (d && (d.loop && run >= 0 || run < 0 && bad) ? ' loop' : '');
 }
 function agDockSync() { agDock(); $('agDock').hidden = !(agentOn() || (aiBusy && agState && agState.s.includes('run'))); if ($('agDock').hidden) agClosePv(); }
@@ -3797,14 +3811,14 @@ function agSetFile(text) {
 }
 function agOpenPv(lang, content) {
   const w = $('agPv'), f = document.createElement('iframe');
-  f.setAttribute('sandbox', 'allow-scripts'); f.setAttribute('referrerpolicy', 'no-referrer'); f.title = 'Uji coba'; f.srcdoc = pvDoc(lang, content);
+  f.setAttribute('sandbox', 'allow-scripts'); f.setAttribute('referrerpolicy', 'no-referrer'); f.title = 'Trials'; f.srcdoc = pvDoc(lang, content);
   w.textContent = ''; w.appendChild(f); w.hidden = false; document.querySelector('.ai-card').classList.add('ag-pv-on');
   $('agDock').hidden = false; $('agRunBtn').disabled = false; $('agRunBtn').textContent = '✕ Tutup'; $('agRunBtn').classList.add('on');
   agFile = { lang, content };
 }
 function agClosePv() {
   const w = $('agPv'); w.hidden = true; w.textContent = ''; document.querySelector('.ai-card').classList.remove('ag-pv-on');
-  const b = $('agRunBtn'); if (b) { b.textContent = '▶ Uji coba'; b.classList.remove('on'); }
+  const b = $('agRunBtn'); if (b) { b.textContent = '▶ Trials'; b.classList.remove('on'); }
 }
 function agRestore(c) {
   const m = c && [...c.msgs].reverse().find(x => x.dg);
@@ -4049,7 +4063,7 @@ async function agentRun(o) {
   } catch (e) { dg.wait = false; bub.parentNode.style.display = ''; clearInterval(beat); tick(); if (cur >= 0) dg.s[cur] = 'fail'; cur = -1; show(); agLog('❌ ' + (e.message || e)); return { out:'', err:e.message || String(e), aborted:signal.aborted, qa }; }
 }
 
-const kbBase = () => ({ name:'pengetahuan-kode.md', text:$('kbBuiltin').textContent });
+const kbBase = () => ({ name:'file.md', text:$('kbBuiltin').textContent });
 // RAG lokal: file disimpan di browser, dicari per potongan
 const kbLoad = () => { try { return JSON.parse(localStorage.getItem('ai_kb')) || []; } catch (e) { return []; } };
 const kbWords = t => t.toLowerCase().match(/[\p{L}\p{N}_]{3,}/gu) || [];
@@ -4075,7 +4089,7 @@ function kbContext(q, agent) {
 }
 function kbShow(msg) {
   const list = kbLoad().map(f => f.name + ' (' + Math.ceil(f.text.length / 1024) + ' KB)').join(', ');
-  $('kbList').textContent = (msg ? msg + ' · ' : '') + 'Bawaan: pengetahuan-kode.md' + (list ? ' · ' + list : '');
+  $('kbList').textContent = (msg ? msg + ' · ' : '') + 'Bawaan: file.md' + (list ? ' · ' + list : '');
 }
 $('kbOn').checked = store.get('ai_kb_on') !== '0';
 $('kbOn').onchange = () => store.set('ai_kb_on', $('kbOn').checked ? '1' : '0');
